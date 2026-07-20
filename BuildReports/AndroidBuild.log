@@ -1,0 +1,7 @@
+Gojuon Isekai Prototype 0.2 Android release status
+Current source baseline: ce57f24 plus Task 9 validation-data consistency patch
+Task 9 action: NOT REBUILT (Windows-first scope requested by user)
+Current release artifact: NOT INCLUDED
+Historical note: an earlier experimental APK was generated before the Task 8 runtime fixes. It is stale relative to the current source, had unresolved shader diagnostics, and is not evidence for this release.
+Android device install/launch/smoke test: NOT RUN
+Result: NOT PART OF CURRENT RELEASE

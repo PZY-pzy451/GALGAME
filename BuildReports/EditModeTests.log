@@ -1,0 +1,14 @@
+Gojuon Isekai Prototype 0.2 canonical EditMode evidence
+Unity: 2022.3.62f3c1
+Source baseline: ce57f24 plus Task 9 validation-data consistency patch
+Command: Unity.exe -batchmode -nographics -projectPath <isolated-project> -runTests -testPlatform EditMode -testResults <isolated-project>/BuildReports/EditModeResults.xml -logFile <private-raw-log>
+Result: Passed
+Total: 89
+Passed: 89
+Failed: 0
+Skipped: 0
+Inconclusive: 0
+Duration seconds: 1.2289621
+Started UTC: 2026-07-20T10:56:33Z
+Ended UTC: 2026-07-20T10:56:35Z
+Raw Unity log: intentionally excluded because it contains host-specific identifiers and paths.

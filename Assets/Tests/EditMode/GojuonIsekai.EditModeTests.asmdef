@@ -1,0 +1,22 @@
+{
+  "name": "GojuonIsekai.EditModeTests",
+  "rootNamespace": "GojuonIsekai.Tests",
+  "references": [
+    "GojuonIsekai.Runtime",
+    "GojuonIsekai.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

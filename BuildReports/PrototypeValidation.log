@@ -1,0 +1,20 @@
+Gojuon Isekai Prototype 0.2 validation
+UTC: 2026-07-20T10:58:42.6390379Z
+
+Errors
+- None
+Warnings
+- None
+Passed Checks
+- Bootstrap scene exists.
+- Bootstrap is the first enabled Build Settings scene.
+- Bootstrap scene has a runtime-compatible camera/listener/marker structure.
+- Required runtime script types load.
+- Question IDs, correct options and option uniqueness are valid.
+- Question audio keys have mappings.
+- Runtime CJK font fallback strategy is available.
+- Save version matches 3.
+- Programmatic placeholder catalog is present.
+- Character and background IDs are valid.
+- All deferred prototype feature flags are disabled.
+- Company footer text exactly matches the required company.

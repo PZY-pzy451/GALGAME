@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 3,
+  "projectName": "Gojuon Isekai: Lost Voices",
+  "displayName": "五十音异世界：失落的声音",
+  "packageName": "GojuonIsekai_UnityPrototype_0.2_Optimized",
+  "prototypeVersion": "0.2",
+  "unityVersion": "2022.3.62f3c1",
+  "company": "沧州旅者教育科技有限公司",
+  "generatedAt": "2026-07-20",
+  "branch": "codex/prototype-0.2-optimized",
+  "runtimeEvidenceRevision": "ce57f24",
+  "revisionNote": "Task 9 runtime evidence uses ce57f24 plus the committed validation-data consistency patch; final release commits are not self-referential.",
+  "status": "windows release built; manual playtest pending",
+  "primaryExecutable": "Builds/Windows/GojuonIsekai_Prototype_0.2/GojuonIsekai_Prototype_0.2.exe",
+  "repositoryWindowsArchive": "Releases/GojuonIsekai_Prototype_0.2_Windows.zip",
+  "entryScene": "Assets/Scenes/Bootstrap.unity",
+  "content": {
+    "storyNodes": 32,
+    "storyBudgetSeconds": 420,
+    "battleBudgetSeconds": 180,
+    "totalBudgetSeconds": 600,
+    "saveVersion": 3,
+    "localEventsImplemented": true,
+    "placeholderArtAndAudio": true
+  },
+  "validation": {
+    "overall": { "status": "partial", "detail": "Automated tests, validator and Windows build passed; manual Windows and all current Android runtime checks remain unverified." },
+    "staticChecks": { "status": "passed", "detail": "Validator 0 errors, 0 warnings, 12 passed checks." },
+    "editModeTests": { "status": "passed", "detail": "89/89 passed; sanitized XML and compact summary retained." },
+    "playModeTests": { "status": "passed", "detail": "21/21 passed; sanitized XML and compact summary retained." },
+    "windowsBuild": { "status": "passed", "detail": "Fresh Task 9 build; host-specific DoNotShip Burst debug map excluded; EXE/ZIP hashes and 156-entry archive structure verified; no staging." },
+    "androidBuild": { "status": "not_run", "detail": "Not rebuilt after Task 8 runtime fixes; historical APK excluded from current release." },
+    "manualPlaytest": { "status": "not_run", "detail": "No target-user unguided playtest or Windows full-flow manual run." }
+  },
+  "artifacts": [
+    {
+      "path": "Builds/Windows/GojuonIsekai_Prototype_0.2/GojuonIsekai_Prototype_0.2.exe",
+      "role": "primary executable",
+      "status": "passed",
+      "sizeBytes": 666624,
+      "sha256": "059c313352892718258a120b87bdc6fc7c23ce67181084abe14f86f204f5dddb"
+    },
+    {
+      "path": "Builds/Windows/GojuonIsekai_Prototype_0.2.zip",
+      "role": "primary Windows distribution archive",
+      "status": "passed",
+      "sizeBytes": 30374525,
+      "sha256": "2f6b7095724314ae0b63374ebf6c52394e9a560899f0f97abf45cf1f04086548"
+    },
+    {
+      "path": "Releases/GojuonIsekai_Prototype_0.2_Windows.zip",
+      "role": "Git-tracked Windows distribution archive",
+      "status": "passed",
+      "sizeBytes": 30374525,
+      "sha256": "2f6b7095724314ae0b63374ebf6c52394e9a560899f0f97abf45cf1f04086548"
+    }
+  ],
+  "packageContents": [
+    "Assets/",
+    "Packages/",
+    "ProjectSettings/",
+    "Docs/",
+    "BuildReports/",
+    "Builds/Windows/",
+    "Releases/",
+    "Tools/",
+    "README_启动说明.md",
+    "CHANGELOG_0.2.md",
+    "KNOWN_ISSUES.md",
+    "PACKAGE_MANIFEST.json",
+    "PACKAGE_CONTENT_SHA256SUMS.txt"
+  ],
+  "externalCompanionFiles": [
+    { "path": "GojuonIsekai_UnityPrototype_0.2_Optimized.zip", "role": "delivery archive" },
+    { "path": "GojuonIsekai_UnityPrototype_0.2_Optimized_SHA256.txt", "role": "delivery archive checksum" },
+    { "path": "SHA256SUMS.txt", "role": "aggregate external checksums" }
+  ],
+  "checksumDesign": {
+    "insideArchive": "PACKAGE_CONTENT_SHA256SUMS.txt verifies selected package members and intentionally omits the archive itself.",
+    "outsideArchive": "The two external checksum files verify the final delivery archive without a self-reference loop."
+  },
+  "excluded": ["Library/", "Temp/", "Logs/", "UserSettings/", ".git/", ".superpowers/", "Builds/Android/", "raw Unity logs", "BurstDebugInformation_DoNotShip"],
+  "deliveryArchive": "GojuonIsekai_UnityPrototype_0.2_Optimized.zip",
+  "deliveryArchiveChecksum": "GojuonIsekai_UnityPrototype_0.2_Optimized_SHA256.txt",
+  "aggregateChecksums": "SHA256SUMS.txt"
+}

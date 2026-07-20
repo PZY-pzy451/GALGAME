@@ -1,0 +1,19 @@
+{
+  "name": "GojuonIsekai.PlayModeTests",
+  "rootNamespace": "GojuonIsekai.Tests",
+  "references": [
+    "GojuonIsekai.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

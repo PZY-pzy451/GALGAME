@@ -1,0 +1,7 @@
+{
+  "prototypeVersion": "0.2",
+  "saveVersion": 3,
+  "companyFooter": "沧州旅者教育科技有限公司",
+  "fontStrategy": "Runtime OS CJK fallback with glyph validation",
+  "audioKeys": ["vocab_a_normal", "vocab_a_slow", "vocab_emergency", "sfx_correct", "sfx_wrong_circle", "sfx_wrong_board", "sfx_enemy_hit", "sfx_sound_restored", "bgm_classroom", "bgm_library", "ambience_silent_forest"]
+}

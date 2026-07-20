@@ -1,0 +1,14 @@
+Gojuon Isekai Prototype 0.2 canonical PlayMode evidence
+Unity: 2022.3.62f3c1
+Source baseline: ce57f24 plus Task 9 validation-data consistency patch
+Command: Unity.exe -batchmode -nographics -projectPath <isolated-project> -runTests -testPlatform PlayMode -testResults <isolated-project>/BuildReports/PlayModeResults.xml -logFile <private-raw-log>
+Result: Passed
+Total: 21
+Passed: 21
+Failed: 0
+Skipped: 0
+Inconclusive: 0
+Duration seconds: 67.0166522
+Started UTC: 2026-07-20T10:57:07Z
+Ended UTC: 2026-07-20T10:58:14Z
+Raw Unity log: intentionally excluded because it contains host-specific identifiers and paths.

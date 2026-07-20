@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="21" result="Passed" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:58:14Z" duration="67.0166522">
+  <test-suite type="TestSuite" id="1000" name="五十音异世界：失落的声音" fullname="五十音异世界：失落的声音" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:58:14Z" duration="67.016652" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1024" name="GojuonIsekai.PlayModeTests.dll" fullname="isolated-project/Library/ScriptAssemblies/GojuonIsekai.PlayModeTests.dll" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:58:14Z" duration="67.013074" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1025" name="GojuonIsekai" fullname="GojuonIsekai" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:58:14Z" duration="66.998169" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1026" name="Tests" fullname="GojuonIsekai.Tests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:58:14Z" duration="66.981417" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="PrototypeFlowSmokeTests" fullname="GojuonIsekai.Tests.PrototypeFlowSmokeTests" classname="GojuonIsekai.Tests.PrototypeFlowSmokeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:57:16Z" duration="8.732375" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="AudioFailureIsVisibleAndLeavesListeningRetryable" fullname="GojuonIsekai.Tests.PrototypeFlowSmokeTests.AudioFailureIsVisibleAndLeavesListeningRetryable" methodname="AudioFailureIsVisibleAndLeavesListeningRetryable" classname="GojuonIsekai.Tests.PrototypeFlowSmokeTests" runstate="Runnable" seed="1631518309" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:57:07Z" duration="0.088446" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+]]></output>
+            </test-case>
+            <test-case id="1002" name="BootstrapCreatesOneResponsiveSafeAreaApplication" fullname="GojuonIsekai.Tests.PrototypeFlowSmokeTests.BootstrapCreatesOneResponsiveSafeAreaApplication" methodname="BootstrapCreatesOneResponsiveSafeAreaApplication" classname="GojuonIsekai.Tests.PrototypeFlowSmokeTests" runstate="Runnable" seed="993045052" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:57:07Z" duration="0.039450" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="DistinctWrongMagicEscalatesAssistAndNeverBlocksCompletion" fullname="GojuonIsekai.Tests.PrototypeFlowSmokeTests.DistinctWrongMagicEscalatesAssistAndNeverBlocksCompletion" methodname="DistinctWrongMagicEscalatesAssistAndNeverBlocksCompletion" classname="GojuonIsekai.Tests.PrototypeFlowSmokeTests" runstate="Runnable" seed="1761986590" result="Passed" start-time="2026-07-20 10:57:07Z" end-time="2026-07-20 10:57:13Z" duration="5.808784" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="MenuToCompletionSmokePersistsAContinuePoint" fullname="GojuonIsekai.Tests.PrototypeFlowSmokeTests.MenuToCompletionSmokePersistsAContinuePoint" methodname="MenuToCompletionSmokePersistsAContinuePoint" classname="GojuonIsekai.Tests.PrototypeFlowSmokeTests" runstate="Runnable" seed="1878135478" result="Passed" start-time="2026-07-20 10:57:13Z" end-time="2026-07-20 10:57:16Z" duration="2.775504" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1006" name="RuntimeUiInteractionTests" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-07-20 10:57:16Z" end-time="2026-07-20 10:58:14Z" duration="58.231530" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1018" name="ActiveReplayLocksRealAnswerButtonsUntilAudioActuallyEnds" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.ActiveReplayLocksRealAnswerButtonsUntilAudioActuallyEnds" methodname="ActiveReplayLocksRealAnswerButtonsUntilAudioActuallyEnds" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1346735697" result="Passed" start-time="2026-07-20 10:57:16Z" end-time="2026-07-20 10:57:17Z" duration="1.173446" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="ActualButtonsDriveMenuStoryBattleCompletionReturnAndContinue" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.ActualButtonsDriveMenuStoryBattleCompletionReturnAndContinue" methodname="ActualButtonsDriveMenuStoryBattleCompletionReturnAndContinue" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="413876903" result="Passed" start-time="2026-07-20 10:57:17Z" end-time="2026-07-20 10:57:21Z" duration="4.249766" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="AssistEscalationResetsOnSecondQuestionUsingActualButtons" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.AssistEscalationResetsOnSecondQuestionUsingActualButtons" methodname="AssistEscalationResetsOnSecondQuestionUsingActualButtons" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="354481348" result="Passed" start-time="2026-07-20 10:57:21Z" end-time="2026-07-20 10:57:32Z" duration="10.909336" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="BootstrapDeduplicatesControllersBeforeApplicationUse" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.BootstrapDeduplicatesControllersBeforeApplicationUse" methodname="BootstrapDeduplicatesControllersBeforeApplicationUse" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="672079325" result="Passed" start-time="2026-07-20 10:57:32Z" end-time="2026-07-20 10:57:32Z" duration="0.045643" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="CompletedSaveCanReopenCompletionInSameSessionWithoutDuplicateSettlement" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.CompletedSaveCanReopenCompletionInSameSessionWithoutDuplicateSettlement" methodname="CompletedSaveCanReopenCompletionInSameSessionWithoutDuplicateSettlement" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1017044377" result="Passed" start-time="2026-07-20 10:57:32Z" end-time="2026-07-20 10:57:37Z" duration="4.757611" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="EventWriteFailureDoesNotBlockNewGame" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.EventWriteFailureDoesNotBlockNewGame" methodname="EventWriteFailureDoesNotBlockNewGame" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1507592857" result="Passed" start-time="2026-07-20 10:57:37Z" end-time="2026-07-20 10:57:37Z" duration="0.046981" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Could not append local event 'new_game_started': Access to the path '<user-profile>\AppData\Local\Temp\沧州旅者教育科技有限公司\五十音异世界：失落的声音\GojuonIsekaiRuntimeSmoke\event-log-directory' is denied.
+Could not append local event 'save_written': Access to the path '<user-profile>\AppData\Local\Temp\沧州旅者教育科技有限公司\五十音异世界：失落的声音\GojuonIsekaiRuntimeSmoke\event-log-directory' is denied.
+]]></output>
+            </test-case>
+            <test-case id="1022" name="EveryAnswerSubmissionImmediatelyPersistsCompleteLearningRecord" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.EveryAnswerSubmissionImmediatelyPersistsCompleteLearningRecord" methodname="EveryAnswerSubmissionImmediatelyPersistsCompleteLearningRecord" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="155027872" result="Passed" start-time="2026-07-20 10:57:37Z" end-time="2026-07-20 10:57:37Z" duration="0.066916" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="FinalCorrectRequiresBattleResultSoundRestoredAndPrototypeCompleteBeforeCompletion" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.FinalCorrectRequiresBattleResultSoundRestoredAndPrototypeCompleteBeforeCompletion" methodname="FinalCorrectRequiresBattleResultSoundRestoredAndPrototypeCompleteBeforeCompletion" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="245741281" result="Passed" start-time="2026-07-20 10:57:37Z" end-time="2026-07-20 10:57:41Z" duration="3.754313" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="LongEffectivePlaybackDoesNotUnlockAtLegacyCap" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.LongEffectivePlaybackDoesNotUnlockAtLegacyCap" methodname="LongEffectivePlaybackDoesNotUnlockAtLegacyCap" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="859829690" result="Passed" start-time="2026-07-20 10:57:41Z" end-time="2026-07-20 10:57:42Z" duration="1.770911" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="MissingAudioFallsBackThenActualButtonsStillComplete" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.MissingAudioFallsBackThenActualButtonsStillComplete" methodname="MissingAudioFallsBackThenActualButtonsStillComplete" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1154491077" result="Passed" start-time="2026-07-20 10:57:42Z" end-time="2026-07-20 10:57:46Z" duration="3.704638" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+]]></output>
+            </test-case>
+            <test-case id="1009" name="MissingFallbackPlaysEmergencyPlaceholderBeforeUnlockingAndCompletes" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.MissingFallbackPlaysEmergencyPlaceholderBeforeUnlockingAndCompletes" methodname="MissingFallbackPlaysEmergencyPlaceholderBeforeUnlockingAndCompletes" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1193588815" result="Passed" start-time="2026-07-20 10:57:46Z" end-time="2026-07-20 10:57:50Z" duration="3.989584" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+Audio temporarily cannot play; audioKey='vocab_a_normal'. Applying the safe listening fallback.
+]]></output>
+            </test-case>
+            <test-case id="1013" name="OneWrongWithoutAssistShowsExactVisibleRetryCopy" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.OneWrongWithoutAssistShowsExactVisibleRetryCopy" methodname="OneWrongWithoutAssistShowsExactVisibleRetryCopy" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="441427517" result="Passed" start-time="2026-07-20 10:57:50Z" end-time="2026-07-20 10:57:56Z" duration="6.370242" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="ReplayFailureKeepsAnswersLockedButAllowsAudioRetry" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.ReplayFailureKeepsAnswersLockedButAllowsAudioRetry" methodname="ReplayFailureKeepsAnswersLockedButAllowsAudioRetry" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="70500818" result="Passed" start-time="2026-07-20 10:57:56Z" end-time="2026-07-20 10:57:58Z" duration="1.573533" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <output><![CDATA[Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+No audible vocabulary fallback could be started; listening remains retryable and locked.
+Audio temporarily cannot play; audioKey='missing_audio_key'. Applying the safe listening fallback.
+]]></output>
+            </test-case>
+            <test-case id="1020" name="RuntimeEmitsRequiredPrivacySafePrototypeEventsWithoutBlockingFlow" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.RuntimeEmitsRequiredPrivacySafePrototypeEventsWithoutBlockingFlow" methodname="RuntimeEmitsRequiredPrivacySafePrototypeEventsWithoutBlockingFlow" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1567085039" result="Passed" start-time="2026-07-20 10:57:58Z" end-time="2026-07-20 10:58:04Z" duration="5.624420" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="SettingsControlsApplyAndSafeAreaUsesNormalizedAnchors" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.SettingsControlsApplyAndSafeAreaUsesNormalizedAnchors" methodname="SettingsControlsApplyAndSafeAreaUsesNormalizedAnchors" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="397072727" result="Passed" start-time="2026-07-20 10:58:04Z" end-time="2026-07-20 10:58:04Z" duration="0.071990" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="TwoWrongsShowsExactVisibleAssistCopy" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.TwoWrongsShowsExactVisibleAssistCopy" methodname="TwoWrongsShowsExactVisibleAssistCopy" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="284568430" result="Passed" start-time="2026-07-20 10:58:04Z" end-time="2026-07-20 10:58:12Z" duration="8.023548" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="WrongAnswerAutoReplayKeepsRealButtonsLockedUntilPlaybackEnds" fullname="GojuonIsekai.Tests.RuntimeUiInteractionTests.WrongAnswerAutoReplayKeepsRealButtonsLockedUntilPlaybackEnds" methodname="WrongAnswerAutoReplayKeepsRealButtonsLockedUntilPlaybackEnds" classname="GojuonIsekai.Tests.RuntimeUiInteractionTests" runstate="Runnable" seed="1441994963" result="Passed" start-time="2026-07-20 10:58:12Z" end-time="2026-07-20 10:58:14Z" duration="2.077930" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,8 @@
+{
+  "programmatic": true,
+  "marker": "PLACEHOLDER",
+  "backgrounds": ["classroom", "school_hall", "library", "silent_forest"],
+  "characters": ["mio", "marumaru", "kitsune", "teacher", "white_book"],
+  "enemies": ["silence_bug"],
+  "effects": ["correct_light", "wrong_circle", "wrong_board", "sound_barrier"]
+}

@@ -43,3 +43,21 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local Superpowers coordination artifacts
+/.superpowers/
+
+# Local TDD diagnostic attempts (successful evidence is tracked separately)
+/BuildReports/Task1-RED.log
+/BuildReports/Task1-GREEN.log
+/BuildReports/Task4-*.log
+/BuildReports/Task4-GREEN-*.xml
+/BuildReports/Task4-Review-GREEN*.xml
+/BuildReports/Task4-Review-FINAL-PlayMode-results.xml
+/BuildReports/Task4-Review2-GREEN*.xml
+/BuildReports/Task4-Haptic-Characterization-results.xml
+/BuildReports/Task4-Haptic-GREEN-results.xml
+
+# Generated player builds are local delivery artifacts, not source assets.
+/Builds/
+/GojuonIsekai_UnityPrototype_0.2_Optimized.zip

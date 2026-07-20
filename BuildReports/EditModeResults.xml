@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="89" result="Passed" total="89" passed="89" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:35Z" duration="1.2289621">
+  <test-suite type="TestSuite" id="1113" name="五十音异世界：失落的声音" fullname="五十音异世界：失落的声音" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:35Z" duration="1.228962" total="89" passed="89" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1219" name="GojuonIsekai.EditModeTests.dll" fullname="isolated-project/Library/ScriptAssemblies/GojuonIsekai.EditModeTests.dll" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:35Z" duration="1.219506" total="89" passed="89" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="6596" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1220" name="GojuonIsekai" fullname="GojuonIsekai" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:35Z" duration="1.218849" total="89" passed="89" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1221" name="Tests" fullname="GojuonIsekai.Tests" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:35Z" duration="1.218227" total="89" passed="89" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1114" name="AudioServiceTests" fullname="GojuonIsekai.Tests.AudioServiceTests" classname="GojuonIsekai.Tests.AudioServiceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:34Z" duration="0.059042" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1115" name="Constructor_CachesClearlyLabeledPlaceholderClipsForEveryRequiredKey" fullname="GojuonIsekai.Tests.AudioServiceTests.Constructor_CachesClearlyLabeledPlaceholderClipsForEveryRequiredKey" methodname="Constructor_CachesClearlyLabeledPlaceholderClipsForEveryRequiredKey" classname="GojuonIsekai.Tests.AudioServiceTests" runstate="Runnable" seed="429572227" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:33Z" duration="0.015678" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1118" name="Constructor_RejectsUseOutsideTheOwningUnityThread" fullname="GojuonIsekai.Tests.AudioServiceTests.Constructor_RejectsUseOutsideTheOwningUnityThread" methodname="Constructor_RejectsUseOutsideTheOwningUnityThread" classname="GojuonIsekai.Tests.AudioServiceTests" runstate="Runnable" seed="620810664" result="Passed" start-time="2026-07-20 10:56:33Z" end-time="2026-07-20 10:56:34Z" duration="0.010089" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1116" name="GetClip_UnknownKeySafelyReturnsNull" fullname="GojuonIsekai.Tests.AudioServiceTests.GetClip_UnknownKeySafelyReturnsNull" methodname="GetClip_UnknownKeySafelyReturnsNull" classname="GojuonIsekai.Tests.AudioServiceTests" runstate="Runnable" seed="679186294" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.008664" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1117" name="MultipleConsumers_ShareClipsUntilTheLastOwnerDisposes" fullname="GojuonIsekai.Tests.AudioServiceTests.MultipleConsumers_ShareClipsUntilTheLastOwnerDisposes" methodname="MultipleConsumers_ShareClipsUntilTheLastOwnerDisposes" classname="GojuonIsekai.Tests.AudioServiceTests" runstate="Runnable" seed="1480713981" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.017415" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1119" name="BattleStateTests" fullname="GojuonIsekai.Tests.BattleStateTests" classname="GojuonIsekai.Tests.BattleStateTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004974" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1122" name="SubmitAnswer_CompletesOnlyOnceAfterTheSecondCorrectAnswer" fullname="GojuonIsekai.Tests.BattleStateTests.SubmitAnswer_CompletesOnlyOnceAfterTheSecondCorrectAnswer" methodname="SubmitAnswer_CompletesOnlyOnceAfterTheSecondCorrectAnswer" classname="GojuonIsekai.Tests.BattleStateTests" runstate="Runnable" seed="1868240293" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.003738" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1121" name="SubmitAnswer_EnablesAndUsesAssistAfterAnIncorrectAnswer" fullname="GojuonIsekai.Tests.BattleStateTests.SubmitAnswer_EnablesAndUsesAssistAfterAnIncorrectAnswer" methodname="SubmitAnswer_EnablesAndUsesAssistAfterAnIncorrectAnswer" classname="GojuonIsekai.Tests.BattleStateTests" runstate="Runnable" seed="388053835" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000253" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1120" name="SubmitAnswer_RequiresListeningBeforeAnswersAreAccepted" fullname="GojuonIsekai.Tests.BattleStateTests.SubmitAnswer_RequiresListeningBeforeAnswersAreAccepted" methodname="SubmitAnswer_RequiresListeningBeforeAnswersAreAccepted" classname="GojuonIsekai.Tests.BattleStateTests" runstate="Runnable" seed="1179236654" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000117" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1123" name="BuildPipelineTests" fullname="GojuonIsekai.Tests.BuildPipelineTests" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.059582" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1130" name="BatchCommandOutcome_ThrowsForEveryNonSuccess" fullname="GojuonIsekai.Tests.BuildPipelineTests.BatchCommandOutcome_ThrowsForEveryNonSuccess" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.005255" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1128" name="BatchCommandOutcome_ThrowsForEveryNonSuccess(Failed)" fullname="GojuonIsekai.Tests.BuildPipelineTests.BatchCommandOutcome_ThrowsForEveryNonSuccess(Failed)" methodname="BatchCommandOutcome_ThrowsForEveryNonSuccess" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="1766747513" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.002042" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1129" name="BatchCommandOutcome_ThrowsForEveryNonSuccess(Unavailable)" fullname="GojuonIsekai.Tests.BuildPipelineTests.BatchCommandOutcome_ThrowsForEveryNonSuccess(Unavailable)" methodname="BatchCommandOutcome_ThrowsForEveryNonSuccess" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="373320407" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000240" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1127" name="DiagnosticFormatter_IncludesStepSeverityAndActionableMessage" fullname="GojuonIsekai.Tests.BuildPipelineTests.DiagnosticFormatter_IncludesStepSeverityAndActionableMessage" methodname="DiagnosticFormatter_IncludesStepSeverityAndActionableMessage" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="1313864660" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000775" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1124" name="FailedWindowsAttempt_RemovesStaleFinalAndStagingArtifacts" fullname="GojuonIsekai.Tests.BuildPipelineTests.FailedWindowsAttempt_RemovesStaleFinalAndStagingArtifacts" methodname="FailedWindowsAttempt_RemovesStaleFinalAndStagingArtifacts" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="1320966709" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.018145" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1131" name="InteractiveUnavailableAndBatchSuccess_ReturnNormally" fullname="GojuonIsekai.Tests.BuildPipelineTests.InteractiveUnavailableAndBatchSuccess_ReturnNormally" methodname="InteractiveUnavailableAndBatchSuccess_ReturnNormally" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="328444404" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000807" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1126" name="SuccessfulWindowsAttempt_AtomicallyPublishesVerifiableRelativeManifest" fullname="GojuonIsekai.Tests.BuildPipelineTests.SuccessfulWindowsAttempt_AtomicallyPublishesVerifiableRelativeManifest" methodname="SuccessfulWindowsAttempt_AtomicallyPublishesVerifiableRelativeManifest" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="1919861248" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.028543" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1125" name="UnavailableAndroidAttempt_RemovesStaleFinalAndStagingArtifacts" fullname="GojuonIsekai.Tests.BuildPipelineTests.UnavailableAndroidAttempt_RemovesStaleFinalAndStagingArtifacts" methodname="UnavailableAndroidAttempt_RemovesStaleFinalAndStagingArtifacts" classname="GojuonIsekai.Tests.BuildPipelineTests" runstate="Runnable" seed="1490242332" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004846" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1132" name="LearningServiceTests" fullname="GojuonIsekai.Tests.LearningServiceTests" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.005349" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1135" name="AnsweredQuestionIds_DoesNotExposeAMutableBackingCollection" fullname="GojuonIsekai.Tests.LearningServiceTests.AnsweredQuestionIds_DoesNotExposeAMutableBackingCollection" methodname="AnsweredQuestionIds_DoesNotExposeAMutableBackingCollection" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="1264290290" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.002103" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1139" name="AnswerResult_LegacyConstructorRemainsCompatibleWithNewSchema" fullname="GojuonIsekai.Tests.LearningServiceTests.AnswerResult_LegacyConstructorRemainsCompatibleWithNewSchema" methodname="AnswerResult_LegacyConstructorRemainsCompatibleWithNewSchema" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="1571132773" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000956" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1136" name="MasteredQuestionIds_DoesNotExposeAMutableBackingCollection" fullname="GojuonIsekai.Tests.LearningServiceTests.MasteredQuestionIds_DoesNotExposeAMutableBackingCollection" methodname="MasteredQuestionIds_DoesNotExposeAMutableBackingCollection" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="1699489002" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000439" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1137" name="RecordAnswer_AggregatesCompletePerKanaLearningProgress" fullname="GojuonIsekai.Tests.LearningServiceTests.RecordAnswer_AggregatesCompletePerKanaLearningProgress" methodname="RecordAnswer_AggregatesCompletePerKanaLearningProgress" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="1734264658" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000404" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1134" name="RecordAnswer_AllowsAnIncorrectAttemptToBecomeMasteredOnceCorrect" fullname="GojuonIsekai.Tests.LearningServiceTests.RecordAnswer_AllowsAnIncorrectAttemptToBecomeMasteredOnceCorrect" methodname="RecordAnswer_AllowsAnIncorrectAttemptToBecomeMasteredOnceCorrect" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="1585853786" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000150" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1133" name="RecordAnswer_DeduplicatesRepeatedCorrectAnswerForTheSameQuestion" fullname="GojuonIsekai.Tests.LearningServiceTests.RecordAnswer_DeduplicatesRepeatedCorrectAnswerForTheSameQuestion" methodname="RecordAnswer_DeduplicatesRepeatedCorrectAnswerForTheSameQuestion" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="674587288" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000145" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1138" name="RecordAnswer_SameAnswerResultObjectIsCountedOnlyOnce" fullname="GojuonIsekai.Tests.LearningServiceTests.RecordAnswer_SameAnswerResultObjectIsCountedOnlyOnce" methodname="RecordAnswer_SameAnswerResultObjectIsCountedOnlyOnce" classname="GojuonIsekai.Tests.LearningServiceTests" runstate="Runnable" seed="1998877474" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000139" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1140" name="PrototypeFeatureTests" fullname="GojuonIsekai.Tests.PrototypeFeatureTests" classname="GojuonIsekai.Tests.PrototypeFeatureTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001932" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1141" name="EveryMasterSpecDeferredFeature_HasAnExplicitFalseConstant" fullname="GojuonIsekai.Tests.PrototypeFeatureTests.EveryMasterSpecDeferredFeature_HasAnExplicitFalseConstant" methodname="EveryMasterSpecDeferredFeature_HasAnExplicitFalseConstant" classname="GojuonIsekai.Tests.PrototypeFeatureTests" runstate="Runnable" seed="1712310719" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001491" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1142" name="QuestionDataTests" fullname="GojuonIsekai.Tests.QuestionDataTests" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.006189" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1154" name="ShuffleOptions_ReturnsShuffledCopyWithoutMutatingQuestionData" fullname="GojuonIsekai.Tests.QuestionDataTests.ShuffleOptions_ReturnsShuffledCopyWithoutMutatingQuestionData" methodname="ShuffleOptions_ReturnsShuffledCopyWithoutMutatingQuestionData" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="1662573563" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000552" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1155" name="ShuffleOptions_UsesTheSeedToProduceARepeatableKnownOrder" fullname="GojuonIsekai.Tests.QuestionDataTests.ShuffleOptions_UsesTheSeedToProduceARepeatableKnownOrder" methodname="ShuffleOptions_UsesTheSeedToProduceARepeatableKnownOrder" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="1155299042" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000155" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1143" name="Validate_RejectsBlankQuestionId" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsBlankQuestionId" methodname="Validate_RejectsBlankQuestionId" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="1721626068" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000709" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1147" name="Validate_RejectsBlankTargetKana" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsBlankTargetKana" methodname="Validate_RejectsBlankTargetKana" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="100309498" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000163" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1145" name="Validate_RejectsDuplicateOrBlankOptions" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsDuplicateOrBlankOptions" methodname="Validate_RejectsDuplicateOrBlankOptions" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="571609417" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000129" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1146" name="Validate_RejectsMissingAudioKey" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsMissingAudioKey" methodname="Validate_RejectsMissingAudioKey" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="819061687" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000116" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1153" name="Validate_RejectsNonPositiveAssistThreshold" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsNonPositiveAssistThreshold" methodname="Validate_RejectsNonPositiveAssistThreshold" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="929524408" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000104" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1151" name="Validate_RejectsOptionCountsOutsideTwoThroughFour" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsOptionCountsOutsideTwoThroughFour" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001479" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1149" name="Validate_RejectsOptionCountsOutsideTwoThroughFour(1)" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsOptionCountsOutsideTwoThroughFour(1)" methodname="Validate_RejectsOptionCountsOutsideTwoThroughFour" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="502348142" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000166" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1150" name="Validate_RejectsOptionCountsOutsideTwoThroughFour(5)" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsOptionCountsOutsideTwoThroughFour(5)" methodname="Validate_RejectsOptionCountsOutsideTwoThroughFour" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="1779967792" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000050" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1144" name="Validate_RejectsOptionsThatDoNotContainTheCorrectAnswer" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_RejectsOptionsThatDoNotContainTheCorrectAnswer" methodname="Validate_RejectsOptionsThatDoNotContainTheCorrectAnswer" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="1039435903" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000123" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1152" name="Validate_UsesTrimmedValuesForDuplicateAndCorrectOptionChecks" fullname="GojuonIsekai.Tests.QuestionDataTests.Validate_UsesTrimmedValuesForDuplicateAndCorrectOptionChecks" methodname="Validate_UsesTrimmedValuesForDuplicateAndCorrectOptionChecks" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="2106477766" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000217" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1148" name="ValidateAndNormalize_TrimsOptionsAndCorrectAnswerWithoutChangingJapanese" fullname="GojuonIsekai.Tests.QuestionDataTests.ValidateAndNormalize_TrimsOptionsAndCorrectAnswerWithoutChangingJapanese" methodname="ValidateAndNormalize_TrimsOptionsAndCorrectAnswerWithoutChangingJapanese" classname="GojuonIsekai.Tests.QuestionDataTests" runstate="Runnable" seed="976945746" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000244" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1156" name="RuntimeCoordinatorTests" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.044648" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1158" name="AudioPlaybackPolicy_MissingKeysRequireAudibleEmergencyPlaceholder" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.AudioPlaybackPolicy_MissingKeysRequireAudibleEmergencyPlaceholder" methodname="AudioPlaybackPolicy_MissingKeysRequireAudibleEmergencyPlaceholder" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="530719525" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000461" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1157" name="AudioPlaybackPolicy_UsesPitchAdjustedDurationWithoutTruncation" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.AudioPlaybackPolicy_UsesPitchAdjustedDurationWithoutTruncation" methodname="AudioPlaybackPolicy_UsesPitchAdjustedDurationWithoutTruncation" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="196453924" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000652" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1161" name="BattleRuntimeSession_AssistEscalationResetsForEveryQuestion" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.BattleRuntimeSession_AssistEscalationResetsForEveryQuestion" methodname="BattleRuntimeSession_AssistEscalationResetsForEveryQuestion" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="931912597" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001774" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1160" name="BattleRuntimeSession_SeparatesWrongAnswerFromSecondWrongAssist" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.BattleRuntimeSession_SeparatesWrongAnswerFromSecondWrongAssist" methodname="BattleRuntimeSession_SeparatesWrongAnswerFromSecondWrongAssist" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="57966572" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000265" asserts="0">
+              <properties />
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1166" name="CompletionSummary_ReturnsExactReachableVariant" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.CompletionSummary_ReturnsExactReachableVariant" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000798" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1163" name="CompletionSummary_ReturnsExactReachableVariant(False,False,&quot;你第一次开口，声音就找到了方向。&quot;)" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.CompletionSummary_ReturnsExactReachableVariant(False,False,&quot;你第一次开口，声音就找到了方向。&quot;)" methodname="CompletionSummary_ReturnsExactReachableVariant" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="770367266" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000237" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1164" name="CompletionSummary_ReturnsExactReachableVariant(True,False,&quot;声音并不要求第一次就完美。\n你愿意再说一次，它就会再次回应。&quot;)" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.CompletionSummary_ReturnsExactReachableVariant(True,False,&quot;声音并不要求第一次就完美。\n你愿意再说一次，它就会再次回应。&quot;)" methodname="CompletionSummary_ReturnsExactReachableVariant" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="622074476" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000052" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1165" name="CompletionSummary_ReturnsExactReachableVariant(True,True,&quot;你认真听过，也愿意重新尝试。\n这同样是声音留下来的方式。&quot;)" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.CompletionSummary_ReturnsExactReachableVariant(True,True,&quot;你认真听过，也愿意重新尝试。\n这同样是声音留下来的方式。&quot;)" methodname="CompletionSummary_ReturnsExactReachableVariant" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="900076033" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000032" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-case id="1168" name="HapticService_EditorInvocationsAreSafeNoOps" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.HapticService_EditorInvocationsAreSafeNoOps" methodname="HapticService_EditorInvocationsAreSafeNoOps" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="1669507041" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000459" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1167" name="RuntimeFont_VerifiesRequiredChineseAndJapaneseGlyphs" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.RuntimeFont_VerifiesRequiredChineseAndJapaneseGlyphs" methodname="RuntimeFont_VerifiesRequiredChineseAndJapaneseGlyphs" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="1174743848" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.032877" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1162" name="RuntimeQuestionSelection_BlankTargetKanaForcesSafeFallbackSet" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.RuntimeQuestionSelection_BlankTargetKanaForcesSafeFallbackSet" methodname="RuntimeQuestionSelection_BlankTargetKanaForcesSafeFallbackSet" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="1813660446" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.002812" asserts="0">
+              <properties />
+              <output><![CDATA[Question data is missing or invalid; using the safe built-in tutorial questions.
+]]></output>
+            </test-case>
+            <test-case id="1159" name="StoryRuntimeSession_GenericChoiceFollowsDataTargetAndRecordsTendency" fullname="GojuonIsekai.Tests.RuntimeCoordinatorTests.StoryRuntimeSession_GenericChoiceFollowsDataTargetAndRecordsTendency" methodname="StoryRuntimeSession_GenericChoiceFollowsDataTargetAndRecordsTendency" classname="GojuonIsekai.Tests.RuntimeCoordinatorTests" runstate="Runnable" seed="1170594936" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001504" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1169" name="SaveServiceTests" fullname="GojuonIsekai.Tests.SaveServiceTests" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.097468" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1178" name="DeleteSave_RemovesOfficialTemporaryAndBackupFiles" fullname="GojuonIsekai.Tests.SaveServiceTests.DeleteSave_RemovesOfficialTemporaryAndBackupFiles" methodname="DeleteSave_RemovesOfficialTemporaryAndBackupFiles" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1944527322" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.008535" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1183" name="EventLogger_AllowsEmptyAndEventSpecificOptionalPayloads" fullname="GojuonIsekai.Tests.SaveServiceTests.EventLogger_AllowsEmptyAndEventSpecificOptionalPayloads" methodname="EventLogger_AllowsEmptyAndEventSpecificOptionalPayloads" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1723716774" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004314" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1182" name="EventLogger_AppendsPrivacySafeUtf8JsonLines" fullname="GojuonIsekai.Tests.SaveServiceTests.EventLogger_AppendsPrivacySafeUtf8JsonLines" methodname="EventLogger_AppendsPrivacySafeUtf8JsonLines" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="249975995" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.002940" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1186" name="EventLogger_RejectsNonAllowlistedIdentifierValues" fullname="GojuonIsekai.Tests.SaveServiceTests.EventLogger_RejectsNonAllowlistedIdentifierValues" methodname="EventLogger_RejectsNonAllowlistedIdentifierValues" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="293863840" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001149" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1185" name="EventLogger_RejectsPersonalDataAndDoesNotExposeRawPayloadApi" fullname="GojuonIsekai.Tests.SaveServiceTests.EventLogger_RejectsPersonalDataAndDoesNotExposeRawPayloadApi" methodname="EventLogger_RejectsPersonalDataAndDoesNotExposeRawPayloadApi" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="674469508" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001383" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1184" name="EventLogger_SupportsEveryRequiredPrototypeEventName" fullname="GojuonIsekai.Tests.SaveServiceTests.EventLogger_SupportsEveryRequiredPrototypeEventName" methodname="EventLogger_SupportsEveryRequiredPrototypeEventName" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="190605632" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.007377" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1172" name="Load_MigratesLegacyAnswerResultsIntoCompleteLearningSchema" fullname="GojuonIsekai.Tests.SaveServiceTests.Load_MigratesLegacyAnswerResultsIntoCompleteLearningSchema" methodname="Load_MigratesLegacyAnswerResultsIntoCompleteLearningSchema" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1463451120" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.003301" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1171" name="Load_MigratesLegacyMissingVersionAndNullListsToSafeDefaults" fullname="GojuonIsekai.Tests.SaveServiceTests.Load_MigratesLegacyMissingVersionAndNullListsToSafeDefaults" methodname="Load_MigratesLegacyMissingVersionAndNullListsToSafeDefaults" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1223358191" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.002269" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1174" name="Load_ReturnsSafeEmptyStateWhenOfficialAndBackupAreCorrupt" fullname="GojuonIsekai.Tests.SaveServiceTests.Load_ReturnsSafeEmptyStateWhenOfficialAndBackupAreCorrupt" methodname="Load_ReturnsSafeEmptyStateWhenOfficialAndBackupAreCorrupt" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="891348752" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004703" asserts="0">
+              <properties />
+              <output><![CDATA[Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\527d95dd2ec74480893c2c32c1b038dd\prototype_save.json': JSON parse error: Invalid value.
+The primary prototype save is unavailable or corrupt. Trying its backup.
+Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\527d95dd2ec74480893c2c32c1b038dd\prototype_save.json.backup': JSON parse error: Invalid value.
+Neither the primary nor backup prototype save could be loaded. Starting with a safe empty state.
+]]></output>
+            </test-case>
+            <test-case id="1175" name="Load_ReturnsSafeEmptyStateWithoutLoggingWhenNoSaveFilesExist" fullname="GojuonIsekai.Tests.SaveServiceTests.Load_ReturnsSafeEmptyStateWithoutLoggingWhenNoSaveFilesExist" methodname="Load_ReturnsSafeEmptyStateWithoutLoggingWhenNoSaveFilesExist" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1460623093" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001347" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1173" name="Load_UsesBackupWhenOfficialSaveIsCorrupt" fullname="GojuonIsekai.Tests.SaveServiceTests.Load_UsesBackupWhenOfficialSaveIsCorrupt" methodname="Load_UsesBackupWhenOfficialSaveIsCorrupt" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="2005821767" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.009745" asserts="0">
+              <properties />
+              <output><![CDATA[Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\84d2cd6bd4ba461da4ba5f67e90b0ee0\prototype_save.json': JSON parse error: Invalid value.
+The primary prototype save is unavailable or corrupt. Trying its backup.
+]]></output>
+            </test-case>
+            <test-case id="1177" name="Save_QuarantinesCorruptPrimaryWhilePreservingTheLastValidBackup" fullname="GojuonIsekai.Tests.SaveServiceTests.Save_QuarantinesCorruptPrimaryWhilePreservingTheLastValidBackup" methodname="Save_QuarantinesCorruptPrimaryWhilePreservingTheLastValidBackup" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1408508663" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.011198" asserts="0">
+              <properties />
+              <output><![CDATA[Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\1e04533a606a4ded8e60841070215ffa\prototype_save.json': JSON parse error: Invalid value.
+The primary prototype save is unavailable or corrupt. Trying its backup.
+Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\1e04533a606a4ded8e60841070215ffa\prototype_save.json': JSON parse error: Invalid value.
+]]></output>
+            </test-case>
+            <test-case id="1176" name="Save_RecoversFromCorruptPrimaryWithoutOverwritingLastValidBackup" fullname="GojuonIsekai.Tests.SaveServiceTests.Save_RecoversFromCorruptPrimaryWithoutOverwritingLastValidBackup" methodname="Save_RecoversFromCorruptPrimaryWithoutOverwritingLastValidBackup" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1557207357" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.012377" asserts="0">
+              <properties />
+              <output><![CDATA[Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\2fd760895bd943c09063ee77f95321bd\prototype_save.json': JSON parse error: Invalid value.
+The primary prototype save is unavailable or corrupt. Trying its backup.
+Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\2fd760895bd943c09063ee77f95321bd\prototype_save.json': JSON parse error: Invalid value.
+Could not read prototype save '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\2fd760895bd943c09063ee77f95321bd\prototype_save.json': JSON parse error: Invalid value.
+The primary prototype save is unavailable or corrupt. Trying its backup.
+]]></output>
+            </test-case>
+            <test-case id="1170" name="SaveAndLoad_PreservesJapaneseUnicodeAndLearningData" fullname="GojuonIsekai.Tests.SaveServiceTests.SaveAndLoad_PreservesJapaneseUnicodeAndLearningData" methodname="SaveAndLoad_PreservesJapaneseUnicodeAndLearningData" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="468631400" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.003936" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1181" name="Settings_RecoverySave_PreservesLastValidBackupWhenPrimaryIsCorrupt" fullname="GojuonIsekai.Tests.SaveServiceTests.Settings_RecoverySave_PreservesLastValidBackupWhenPrimaryIsCorrupt" methodname="Settings_RecoverySave_PreservesLastValidBackupWhenPrimaryIsCorrupt" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="903829818" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.013067" asserts="0">
+              <properties />
+              <output><![CDATA[Could not read prototype settings '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\caa91b49f94a47d39507f36ce9e9f277\prototype_settings.json': JSON parse error: Invalid value.
+The primary prototype settings are unavailable or corrupt. Trying the backup.
+Could not read prototype settings '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\caa91b49f94a47d39507f36ce9e9f277\prototype_settings.json': JSON parse error: Invalid value.
+Could not read prototype settings '<user-profile>\AppData\Local\Temp\GojuonIsekaiSaveTests\caa91b49f94a47d39507f36ce9e9f277\prototype_settings.json': JSON parse error: Invalid value.
+The primary prototype settings are unavailable or corrupt. Trying the backup.
+]]></output>
+            </test-case>
+            <test-case id="1180" name="Settings_SaveAndLoad_PreservesConfiguredValues" fullname="GojuonIsekai.Tests.SaveServiceTests.Settings_SaveAndLoad_PreservesConfiguredValues" methodname="Settings_SaveAndLoad_PreservesConfiguredValues" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="659655606" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.003185" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1179" name="Settings_UseSeparateFileAndApplyDefaultsForMissingValues" fullname="GojuonIsekai.Tests.SaveServiceTests.Settings_UseSeparateFileAndApplyDefaultsForMissingValues" methodname="Settings_UseSeparateFileAndApplyDefaultsForMissingValues" classname="GojuonIsekai.Tests.SaveServiceTests" runstate="Runnable" seed="1036355246" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004403" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1187" name="StoryDataTests" fullname="GojuonIsekai.Tests.StoryDataTests" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004839" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1189" name="Parse_MissingChoiceTarget_ReportsTheSourceNodeAndTargetId" fullname="GojuonIsekai.Tests.StoryDataTests.Parse_MissingChoiceTarget_ReportsTheSourceNodeAndTargetId" methodname="Parse_MissingChoiceTarget_ReportsTheSourceNodeAndTargetId" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" seed="1494733916" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000416" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1190" name="Parse_SemanticallyInvalidGraphs_ReturnNonTraversableEmptyFallbacks" fullname="GojuonIsekai.Tests.StoryDataTests.Parse_SemanticallyInvalidGraphs_ReturnNonTraversableEmptyFallbacks" methodname="Parse_SemanticallyInvalidGraphs_ReturnNonTraversableEmptyFallbacks" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" seed="822089235" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000318" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1188" name="Parse_ValidGraphWithChoiceAndBattleExit_IsReachable" fullname="GojuonIsekai.Tests.StoryDataTests.Parse_ValidGraphWithChoiceAndBattleExit_IsReachable" methodname="Parse_ValidGraphWithChoiceAndBattleExit_IsReachable" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" seed="2098113503" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000302" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1193" name="PrototypeQuestions_ContainTwoValidatedUnicodeTutorialRecords" fullname="GojuonIsekai.Tests.StoryDataTests.PrototypeQuestions_ContainTwoValidatedUnicodeTutorialRecords" methodname="PrototypeQuestions_ContainTwoValidatedUnicodeTutorialRecords" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" seed="274060851" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000624" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1191" name="PrototypeStory_ContainsTheCompleteConvergentTutorialGraph" fullname="GojuonIsekai.Tests.StoryDataTests.PrototypeStory_ContainsTheCompleteConvergentTutorialGraph" methodname="PrototypeStory_ContainsTheCompleteConvergentTutorialGraph" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" seed="1326170317" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000820" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1192" name="PrototypeStory_PacingSupportsAnEightToTwelveMinuteUnguidedSession" fullname="GojuonIsekai.Tests.StoryDataTests.PrototypeStory_PacingSupportsAnEightToTwelveMinuteUnguidedSession" methodname="PrototypeStory_PacingSupportsAnEightToTwelveMinuteUnguidedSession" classname="GojuonIsekai.Tests.StoryDataTests" runstate="Runnable" seed="969225740" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001372" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1194" name="StoryResultTests" fullname="GojuonIsekai.Tests.StoryResultTests" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.006946" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1202" name="CanReachTutorialBattle_IsTrueForEveryExpressionPath" fullname="GojuonIsekai.Tests.StoryResultTests.CanReachTutorialBattle_IsTrueForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.004550" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1199" name="CanReachTutorialBattle_IsTrueForEveryExpressionPath(Quiet)" fullname="GojuonIsekai.Tests.StoryResultTests.CanReachTutorialBattle_IsTrueForEveryExpressionPath(Quiet)" methodname="CanReachTutorialBattle_IsTrueForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" seed="1393086129" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001478" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1200" name="CanReachTutorialBattle_IsTrueForEveryExpressionPath(Curious)" fullname="GojuonIsekai.Tests.StoryResultTests.CanReachTutorialBattle_IsTrueForEveryExpressionPath(Curious)" methodname="CanReachTutorialBattle_IsTrueForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" seed="1729152501" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000071" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1201" name="CanReachTutorialBattle_IsTrueForEveryExpressionPath(Courageous)" fullname="GojuonIsekai.Tests.StoryResultTests.CanReachTutorialBattle_IsTrueForEveryExpressionPath(Courageous)" methodname="CanReachTutorialBattle_IsTrueForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" seed="241131257" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000035" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1198" name="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath" fullname="GojuonIsekai.Tests.StoryResultTests.ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.001965" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1195" name="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath(Quiet,&quot;forest_listen&quot;)" fullname="GojuonIsekai.Tests.StoryResultTests.ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath(Quiet,&quot;forest_listen&quot;)" methodname="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" seed="1829160049" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000304" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1196" name="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath(Curious,&quot;forest_question&quot;)" fullname="GojuonIsekai.Tests.StoryResultTests.ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath(Curious,&quot;forest_question&quot;)" methodname="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" seed="622758997" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000057" asserts="0">
+                <properties />
+              </test-case>
+              <test-case id="1197" name="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath(Courageous,&quot;forest_speak&quot;)" fullname="GojuonIsekai.Tests.StoryResultTests.ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath(Courageous,&quot;forest_speak&quot;)" methodname="ResolveExpression_ReturnsTheDeterministicNodeForEveryExpressionPath" classname="GojuonIsekai.Tests.StoryResultTests" runstate="Runnable" seed="1120035898" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000035" asserts="0">
+                <properties />
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1203" name="ValidatorTests" fullname="GojuonIsekai.Tests.ValidatorTests" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:35Z" duration="0.922738" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1214" name="ActualBootstrapAndCjkFontCapabilities_AreResolvedAtRuntime" fullname="GojuonIsekai.Tests.ValidatorTests.ActualBootstrapAndCjkFontCapabilities_AreResolvedAtRuntime" methodname="ActualBootstrapAndCjkFontCapabilities_AreResolvedAtRuntime" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1838404647" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.142147" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1215" name="ActualProjectData_PassesPrototypeValidation" fullname="GojuonIsekai.Tests.ValidatorTests.ActualProjectData_PassesPrototypeValidation" methodname="ActualProjectData_PassesPrototypeValidation" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1549298899" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.145564" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1206" name="DuplicateQuestionIds_AreAnError" fullname="GojuonIsekai.Tests.ValidatorTests.DuplicateQuestionIds_AreAnError" methodname="DuplicateQuestionIds_AreAnError" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="2094554207" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000834" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1209" name="EnabledDeferredFeature_IsAWarning" fullname="GojuonIsekai.Tests.ValidatorTests.EnabledDeferredFeature_IsAWarning" methodname="EnabledDeferredFeature_IsAWarning" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1384721356" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.000219" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1217" name="InitializerCanCreateSceneAssetWhileActiveSceneIsUnsaved" fullname="GojuonIsekai.Tests.ValidatorTests.InitializerCanCreateSceneAssetWhileActiveSceneIsUnsaved" methodname="InitializerCanCreateSceneAssetWhileActiveSceneIsUnsaved" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1244200014" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.368848" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1218" name="InitializerRefusesNonEmptyUntitledSceneWithoutLosingObjects" fullname="GojuonIsekai.Tests.ValidatorTests.InitializerRefusesNonEmptyUntitledSceneWithoutLosingObjects" methodname="InitializerRefusesNonEmptyUntitledSceneWithoutLosingObjects" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="49252310" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.015139" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1216" name="InitializerSceneRepair_IsIdempotent" fullname="GojuonIsekai.Tests.ValidatorTests.InitializerSceneRepair_IsIdempotent" methodname="InitializerSceneRepair_IsIdempotent" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1715852248" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:34Z" duration="0.005408" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1213" name="MalformedBootstrapScene_IsRejectedByActualSceneInspection" fullname="GojuonIsekai.Tests.ValidatorTests.MalformedBootstrapScene_IsRejectedByActualSceneInspection" methodname="MalformedBootstrapScene_IsRejectedByActualSceneInspection" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="63069203" result="Passed" start-time="2026-07-20 10:56:34Z" end-time="2026-07-20 10:56:35Z" duration="0.239134" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1204" name="MissingBootstrapScene_IsAnError" fullname="GojuonIsekai.Tests.ValidatorTests.MissingBootstrapScene_IsAnError" methodname="MissingBootstrapScene_IsAnError" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1722242991" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000303" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1210" name="MissingCompanyFooter_IsAnError" fullname="GojuonIsekai.Tests.ValidatorTests.MissingCompanyFooter_IsAnError" methodname="MissingCompanyFooter_IsAnError" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="979728427" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000149" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1207" name="MissingQuestionAudio_WithEmergencyPlaceholder_IsOnlyAWarning" fullname="GojuonIsekai.Tests.ValidatorTests.MissingQuestionAudio_WithEmergencyPlaceholder_IsOnlyAWarning" methodname="MissingQuestionAudio_WithEmergencyPlaceholder_IsOnlyAWarning" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1562238754" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000457" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1208" name="MissingQuestionAudio_WithoutEmergencyPlaceholder_IsAnError" fullname="GojuonIsekai.Tests.ValidatorTests.MissingQuestionAudio_WithoutEmergencyPlaceholder_IsAnError" methodname="MissingQuestionAudio_WithoutEmergencyPlaceholder_IsAnError" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="423349246" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000166" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1212" name="StoryReferenceMissingFromCatalog_IsAnError" fullname="GojuonIsekai.Tests.ValidatorTests.StoryReferenceMissingFromCatalog_IsAnError" methodname="StoryReferenceMissingFromCatalog_IsAnError" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1302802336" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000276" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1205" name="UnsupportedConfiguredAudioKey_IsAnErrorEvenWhenDeclaredInConfig" fullname="GojuonIsekai.Tests.ValidatorTests.UnsupportedConfiguredAudioKey_IsAnErrorEvenWhenDeclaredInConfig" methodname="UnsupportedConfiguredAudioKey_IsAnErrorEvenWhenDeclaredInConfig" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="1728667461" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000456" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1211" name="WrongCompanyFooter_IsAnError" fullname="GojuonIsekai.Tests.ValidatorTests.WrongCompanyFooter_IsAnError" methodname="WrongCompanyFooter_IsAnError" classname="GojuonIsekai.Tests.ValidatorTests" runstate="Runnable" seed="361390191" result="Passed" start-time="2026-07-20 10:56:35Z" end-time="2026-07-20 10:56:35Z" duration="0.000134" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

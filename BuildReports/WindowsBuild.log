@@ -1,0 +1,35 @@
+Gojuon Isekai Prototype 0.2 Windows build
+Unity version: 2022.3.62f3c1
+Started UTC: 2026-07-20T10:58:42.3564024Z
+Development build: false
+Errors
+- None
+Warnings
+- None
+Passed Checks
+- Bootstrap scene exists.
+- Bootstrap is the first enabled Build Settings scene.
+- Bootstrap scene has a runtime-compatible camera/listener/marker structure.
+- Required runtime script types load.
+- Question IDs, correct options and option uniqueness are valid.
+- Question audio keys have mappings.
+- Runtime CJK font fallback strategy is available.
+- Save version matches 3.
+- Programmatic placeholder catalog is present.
+- Character and background IDs are valid.
+- All deferred prototype feature flags are disabled.
+- Company footer text exactly matches the required company.
+Unity result: Succeeded
+Duration: 00:00:24.0432576
+Size bytes: 81150501
+Build Diagnostics
+- [Log] Prepare splash screen: Including Unity Splash Screen logo because 'Show Unity Logo' is enabled.
+- [Warning] Building scene Assets/Scenes/Bootstrap.unity: GfxDevice renderer is null. Unity cannot update the Ambient Probe and Reflection Probes that the SkyManager generates. Run the Editor without the -nographics argument or generate lighting for your scene.
+Executable SHA-256: 059c313352892718258a120b87bdc6fc7c23ce67181084abe14f86f204f5dddb
+Distribution ZIP SHA-256 (pipeline output): 8594767e3b231899e9bf0b9b5ca1b1d119fe42c0d61b27943afbf05a31510795
+Result: SUCCEEDED
+Finished UTC: 2026-07-20T10:59:09.6538901Z
+
+Release sanitation: removed the generated *BurstDebugInformation_DoNotShip directory because its debug map contained host-specific absolute paths. Runtime files and EXE were unchanged.
+Published ZIP entries: 156
+Published Distribution ZIP SHA-256: 2f6b7095724314ae0b63374ebf6c52394e9a560899f0f97abf45cf1f04086548

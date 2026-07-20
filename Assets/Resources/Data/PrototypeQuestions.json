@@ -1,0 +1,24 @@
+{
+  "questions": [
+    {
+      "Id": "tutorial_a_001",
+      "TargetKana": "あ",
+      "Prompt": "听一听，哪个是假名「あ」？",
+      "CorrectAnswer": "あ",
+      "Options": ["あ", "お", "え"],
+      "AudioKey": "vocab_a_normal",
+      "Explanation": "这是「あ」。重新听一次，注意声音开始时张开的感觉。",
+      "MaxAttemptsBeforeAssist": 2
+    },
+    {
+      "Id": "tutorial_a_002",
+      "TargetKana": "あ",
+      "Prompt": "再听一次，选择「a」的假名。",
+      "CorrectAnswer": "あ",
+      "Options": ["え", "あ", "お"],
+      "AudioKey": "vocab_a_normal",
+      "Explanation": "再确认一次这个声音。",
+      "MaxAttemptsBeforeAssist": 2
+    }
+  ]
+}
