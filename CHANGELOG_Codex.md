@@ -1,5 +1,23 @@
 # Codex Changelog
 
+## C04 — MainMenu（2026-07-27）
+
+- 按 V6.0 1920×1080 坐标规范重建标题主菜单，品牌区、四个主操作、主题预览、系统按钮、最近回声和版本信息均落在 Safe Area 内。
+- 新增独立的 `MainMenuViewModel`、`MainMenuView` 与 `MainMenuController`；View 只渲染 ViewModel 并发送 Signal，Controller 验证继续、重复导航和预览选择。
+- “继续聆听”的启用状态与“最近的回声”卡片共用同一份存档快照；存档变化时同步刷新，0–1 Mock 进度统一转为百分比。
+- 假名预览支持真实鼠标、键盘和手柄焦点选择；系统按钮提供延迟 Tooltip，主操作建立明确的循环焦点路径。
+- 最近回声整卡可点击和聚焦，并由 Controller 打开同源详情；新旅途或继续请求发出后启用局部输入锁，避免重复提交。
+- 增加 `tests/c04_main_menu_test.tscn`，自动验证关键坐标误差不超过 8px、触控区、存档联动、Controller 校验、预览选择和局部锁。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C04_MAIN_MENU_OK`。
+- `C00_PROJECT_SETUP_OK`、`C01_DESIGN_SYSTEM_OK`、`C02_COMMON_OVERLAY_OK`、`C03_BOOTSTRAP_OK`。
+- `UI_SMOKE_OK: 7 scenes`、`BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+- 1920×1080 无存档/有存档实际渲染人工检查通过；1280×720、2400×1080 无错误运行。
+
 ## C03 — Bootstrap（2026-07-27）
 
 - 新增独立的 `BootstrapViewModel`、`BootstrapView`、`BootstrapController` 与可注入失败次数的异步 Mock Loader。

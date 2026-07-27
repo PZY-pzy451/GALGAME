@@ -10,8 +10,9 @@
 - [x] C01 设计 Token 与基础组件：唯一运行时 Token、Panel、按钮五态、Tooltip、Loading/Empty/Error、独立预览和自动验收。
 - [x] C02 CommonOverlayLayer：模态栈、焦点恢复、Toast 三条上限、场景过渡、令牌式全局输入锁和自动验收。
 - [x] C03 Bootstrap：异步加载进度、Mock 成功/失败、错误恢复、重试、输入锁和统一版本显示。
-- [ ] C04 MainMenu。
-- 后续任务不得跨过 C04 提前实现。
+- [x] C04 MainMenu：参考图坐标还原、ViewModel/View/Controller、存档联动、最近回声、假名预览、焦点导航和局部输入锁。
+- [ ] C05 SaveService。
+- 后续任务不得跨过 C05 提前实现。
 
 ## 当前状态
 
@@ -49,6 +50,7 @@
 - `tests/c01_design_system_test.tscn`：`C01_DESIGN_SYSTEM_OK`。
 - `tests/c02_common_overlay_test.tscn`：`C02_COMMON_OVERLAY_OK`。
 - `tests/c03_bootstrap_test.tscn`：`C03_BOOTSTRAP_OK`，覆盖真实加载进度、Mock 失败、错误焦点、返回保护、真实鼠标重试、输入锁和成功进入主菜单。
+- `tests/c04_main_menu_test.tscn`：`C04_MAIN_MENU_OK`，覆盖关键控件 ≤8px 坐标误差、无/有存档同源联动、最近回声详情、假名选择、触控区、焦点和局部输入锁。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -61,3 +63,4 @@
 - C01 独立预览：1920×1080 实际渲染通过；1280×720、2400×1080 无错误运行。
 - C02 覆盖层：1920×1080 模态与三条 Toast 实际渲染通过；真实输入阻断、模态焦点恢复和重叠全局锁通过。
 - C03 启动页：1920×1080 加载态与错误态实际渲染通过；重试焦点、安全区版本信息和恢复说明均已人工检查。
+- C04 主菜单：1920×1080 无存档/有存档实际渲染通过；1280×720、2400×1080 无错误运行，关键控件自动测量误差均不超过 8px。
