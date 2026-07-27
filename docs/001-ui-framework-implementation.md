@@ -27,6 +27,7 @@
 首页已拆分为独立 `HomeViewModel`、`HomeView` 和 `HomeController`，存档摘要是章节、进度、词汇数与同步状态的统一来源。
 章节选择已拆分为 `ChapterSelectViewModel`、`ChapterSelectView` 和 `ChapterSelectController`；锁定章节可查看但不能进入，列表、预览、信息和解锁原因始终来自同一 ViewModel。
 剧情阅读已拆分为 `NarrativeViewModel`、`NarrativeView` 和 `NarrativeController`；剧情节点、打字机、标签选择与输入锁由 Controller 验证，View 只渲染状态和发送意图。
+单词书已拆分为 `VocabularyViewModel`、`VocabularyView` 和 `VocabularyController`；筛选、搜索、详情和单实例语音状态同源，浏览条件可通过路由 Payload 恢复。
 
 ## 场景清单
 

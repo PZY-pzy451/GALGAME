@@ -16,8 +16,9 @@
 - [x] C07 HomeScreen：ViewModel/View/Controller、完整 Mock、主 CTA、保存状态、焦点导航和局部输入锁。
 - [x] C08 ChapterSelect：8 章滚动列表、同源预览/信息、锁定原因、进入校验、焦点导航和局部输入锁。
 - [x] C09 Narrative：三角色位、打字机、选择标签路由、提交锁、节点恢复和战后分支。
-- [ ] C10 Vocabulary。
-- 后续任务不得跨过 C10 提前实现。
+- [x] C10 Vocabulary：筛选、搜索、滚动词表、同源详情、互斥语音、状态恢复和复习入口。
+- [ ] C11 Battle 静态框架。
+- 后续任务不得跨过 C11 提前实现。
 
 ## 当前状态
 
@@ -62,6 +63,7 @@
 - `tests/c07_home_screen_test.tscn`：`C07_HOME_SCREEN_OK`，覆盖九个关键矩形、完整首页 Mock、主 CTA、保存成功/失败状态、重试、真实鼠标、焦点路径和重复导航锁。
 - `tests/c08_chapter_select_test.tscn`：`C08_CHAPTER_SELECT_OK`，覆盖五个关键矩形、8 章滚动、锁定章节查看、同源解锁原因、真实鼠标、焦点路径和唯一 Narrative 导航。
 - `tests/c09_narrative_test.tscn`：`C09_NARRATIVE_OK`，覆盖九个关键矩形、三角色位、真实文本打字机、选择唯一提交、battle 标签、输入锁、节点恢复和战后分支。
+- `tests/c10_vocabulary_test.tscn`：`C10_VOCABULARY_OK`，覆盖七个关键矩形、筛选搜索、滚动词表、同源详情、标准/慢速音互斥、Loading/Empty、筛选恢复和唯一复习导航。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。

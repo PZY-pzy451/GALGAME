@@ -1,5 +1,22 @@
 # Codex Changelog
 
+## C10 — VocabularyScreen（2026-07-27）
+
+- 将单词书拆分为 `VocabularyViewModel`、`VocabularyView` 与 `VocabularyController`，筛选、搜索、选择、详情和语音状态使用同一 ViewModel。
+- 按 1920×1080 契约实现顶部导航/搜索、筛选栏、滚动词表、词条详情、标准音、慢速音和今日复习摘要。
+- 完整提供 10 条词汇 Mock 与六类筛选；搜索同时匹配假名、汉字和释义，列表选择会同步刷新详情。
+- 返回 Payload 保存筛选、搜索和词条选择，新 Controller 可恢复相同浏览状态。
+- 标准音与慢速音统一接入单实例 `AudioService`；播放期间显示文字状态并禁用第二路入口，重叠请求被拒绝。
+- 词表加载与无结果使用统一 Loading/Empty 组件；开始复习后立即锁定并唯一进入 Mock 战斗。
+- 增加 `tests/c10_vocabulary_test.tscn`，以真实鼠标覆盖筛选、搜索、详情、音频互斥、状态恢复和复习导航。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C10_VOCABULARY_OK`。
+- `C09_NARRATIVE_OK`、`UI_SMOKE_OK: 7 scenes`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C09 — NarrativeScreen（2026-07-27）
 
 - 将剧情页拆分为 `NarrativeViewModel`、`NarrativeView` 与 `NarrativeController`，View 只渲染对话/角色/选择并发出 Signal。
