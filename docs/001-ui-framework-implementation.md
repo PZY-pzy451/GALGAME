@@ -32,6 +32,7 @@
 三槽行动队列同样由 `BattleScreenController` 校验；`HandLayout` 只排列 0–8 个持有 `ActionItemViewModel` 的 `ActionItemView`。
 题目覆盖层由 `QuestionViewState` 与 `QuestionController` 驱动，选择、输入和排序共用同一音频互斥与提交锁。
 反馈覆盖层由 `FeedbackViewState` 与 `FeedbackController` 驱动，正误分支共用底层锁、资源浮字、重播白名单和单次完成边界。
+结算页由 `BattleResultViewModel` 与 `BattleResultController` 驱动；继续剧情始终经过 AppRoot 的原子保存门控，失败留页可重试。
 
 ## 场景清单
 

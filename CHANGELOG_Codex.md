@@ -1,5 +1,22 @@
 # Codex Changelog
 
+## C15 — Pause 与 Result（2026-07-27）
+
+- 暂停层按 BP-01/BP-02 固定为全屏遮罩和 720×740 面板，并显式维护暂停状态。
+- 打开声音与设置只叠加 CommonOverlay，不关闭暂停层；只有继续、重开或放弃流程能改变暂停状态。
+- 新增 `BattleResultViewModel` 与 `BattleResultController`，统一学习摘要、战斗摘要、重点词和保存门控。
+- 结算页按 BR-01–BR-08 校准背景、剧情化标题、双摘要、重点词、复习、继续剧情和保存状态。
+- 继续剧情请求必带 `save_result`；点击后显示保存中并锁定，失败留在结算、显示非纯颜色错误状态并允许重试。
+- 结算文案不包含 S/A/B/C 等评级，仅提供学习与剧情反馈。
+- 增加 `tests/c15_pause_result_test.tscn`，验证设置后仍暂停、结果坐标、无评级和保存成功前的继续门控。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C15_PAUSE_RESULT_OK`、`C14_FEEDBACK_OVERLAY_OK`。
+- `BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C14 — FeedbackOverlay（2026-07-27）
 
 - 新增 `FeedbackViewState` 与 `FeedbackController`，统一管理正误结果、纠音信息、资源变化、重播、动画和完成锁。

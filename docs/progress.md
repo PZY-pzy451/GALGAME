@@ -21,8 +21,9 @@
 - [x] C12 ActionItem 与 HandLayout：0–8 项、三槽 Controller 校验、点击/拖放、长按详情和取消回位。
 - [x] C13 QuestionOverlay：选择/输入/排序、互斥双音频、辅助提示、结构化答案和唯一提交锁。
 - [x] C14 FeedbackOverlay：正确条、三段纠音、资源浮字、底层锁、重播白名单和唯一完成。
-- [ ] C15 Pause 与 Result。
-- 后续任务不得跨过 C15 提前实现。
+- [x] C15 Pause 与 Result：设置后仍暂停、学习/战斗结算、无评级、保存状态和继续门控。
+- [ ] C16 输入与响应式。
+- 后续任务不得跨过 C16 提前实现。
 
 ## 当前状态
 
@@ -72,6 +73,7 @@
 - `tests/c12_action_item_test.tscn`：`C12_ACTION_ITEM_OK`，覆盖八个行动区矩形、0/8 项布局、三槽资源校验、未知项拒绝、拖拽取消回位和长按详情。
 - `tests/c13_question_overlay_test.tscn`：`C13_QUESTION_OVERLAY_OK`，覆盖八个题目矩形、选择/输入/排序三题型、标准/慢速音互斥、辅助状态和唯一提交锁。
 - `tests/c14_feedback_overlay_test.tscn`：`C14_FEEDBACK_OVERLAY_OK`，覆盖七个反馈矩形、底层输入阻断、正确反馈、错误三段信息、资源浮字、重播与唯一完成。
+- `tests/c15_pause_result_test.tscn`：`C15_PAUSE_RESULT_OK`，覆盖暂停遮罩/面板、设置后保持暂停、八个结算矩形、学习/战斗摘要、无评级和保存失败重试门控。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
