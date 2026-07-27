@@ -16,6 +16,7 @@ const SCREEN_SCENES := {
 
 var current_screen: Control
 var current_route: StringName = &"bootstrap"
+var current_payload: Dictionary = {}
 var route_stack: Array[StringName] = []
 var transition_running := false
 var bootstrap_view: BootstrapView
@@ -27,6 +28,11 @@ var pending_save_navigation: Dictionary = {}
 
 func _ready() -> void:
 	UIFactory.full_rect(self)
+	SceneRouter.configure_routes(
+		SCREEN_SCENES.keys(),
+		current_route,
+		current_payload
+	)
 	SceneRouter.navigation_requested.connect(_on_navigation_requested)
 	SceneRouter.back_requested.connect(_on_back_requested)
 	overlay.modal_action.connect(_on_modal_action)
@@ -55,12 +61,19 @@ func _run_bootstrap() -> void:
 
 
 func _on_bootstrap_completed() -> void:
-	await _replace_screen(&"main_menu", {}, true)
+	await _replace_screen(
+		&"main_menu",
+		{},
+		true,
+		false,
+		true
+	)
 	bootstrap_view = null
 
 
 func _on_navigation_requested(route: StringName, payload: Dictionary, replace_current: bool) -> void:
 	if transition_running or save_navigation_running:
+		SceneRouter.cancel_pending_request(&"app_busy")
 		return
 	if payload.get("new_game", false):
 		await _save_before_navigation(
@@ -109,6 +122,7 @@ func _save_before_navigation(
 
 	if not saved:
 		_set_current_save_lock(false)
+		SceneRouter.cancel_pending_request(&"save_failed")
 		_show_save_error()
 		overlay.release_global_lock(lock_token)
 		return
@@ -126,25 +140,50 @@ func _on_screen_navigation(route: StringName, payload: Dictionary) -> void:
 	SceneRouter.go(route, payload, replace_current)
 
 
-func _replace_screen(route: StringName, payload: Dictionary, replace_current: bool = false) -> void:
+func _replace_screen(
+	route: StringName,
+	payload: Dictionary,
+	replace_current: bool = false,
+	back_navigation: bool = false,
+	allow_unrequested: bool = false
+) -> void:
 	if not SCREEN_SCENES.has(route):
+		SceneRouter.cancel_pending_request(
+			SceneRouter.REASON_UNKNOWN_ROUTE
+		)
 		overlay.show_toast("未知页面：" + str(route), &"error")
 		return
+	if not SceneRouter.begin_transition(
+		route,
+		payload,
+		replace_current,
+		back_navigation,
+		allow_unrequested
+	):
+		return
 	transition_running = true
-	overlay.set_global_lock(true)
+	var lock_token := overlay.acquire_global_lock(
+		&"scene_transition"
+	)
 	await overlay.fade_to(1.0)
 	if current_screen != null:
 		current_screen.queue_free()
-	if current_route != &"bootstrap" and current_route != route and not replace_current:
-		route_stack.push_back(current_route)
 	current_route = route
+	current_payload = payload.duplicate(true)
 	current_screen = SCREEN_SCENES[route].instantiate()
-	current_screen.set_meta("route_payload", payload)
+	current_screen.set_meta(
+		"route_payload",
+		current_payload.duplicate(true)
+	)
 	_connect_screen(current_screen)
 	active_screen_root.add_child(current_screen)
 	await get_tree().process_frame
 	await overlay.fade_to(0.0)
-	overlay.set_global_lock(false)
+	SceneRouter.complete_transition()
+	current_route = SceneRouter.current_route()
+	current_payload = SceneRouter.current_payload()
+	route_stack = SceneRouter.history_routes()
+	overlay.release_global_lock(lock_token)
 	transition_running = false
 
 
@@ -165,21 +204,33 @@ func _on_overlay_requested(kind: StringName, payload: Dictionary) -> void:
 
 func _on_back_requested() -> void:
 	if transition_running:
+		SceneRouter.cancel_pending_request(&"app_busy")
 		return
 	if current_route == &"bootstrap":
+		SceneRouter.cancel_pending_request(&"bootstrap_locked")
 		return
 	if overlay.is_modal_open():
 		overlay.close_modal()
+		SceneRouter.cancel_pending_request(&"modal_closed")
 		return
 	if current_screen != null and current_screen.has_method("handle_back"):
 		if current_screen.call("handle_back"):
+			SceneRouter.cancel_pending_request(
+				&"screen_handled"
+			)
 			return
-	if not route_stack.is_empty():
-		var previous: StringName = route_stack.pop_back()
-		await _replace_screen(previous, {}, true)
+	var previous := SceneRouter.peek_back_entry()
+	if not previous.is_empty():
+		await _replace_screen(
+			StringName(previous.get("route", &"main_menu")),
+			_extract_route_payload(previous),
+			true,
+			true
+		)
 	elif current_route != &"main_menu":
-		await _replace_screen(&"main_menu", {}, true)
+		await _replace_screen(&"main_menu", {}, true, true)
 	else:
+		SceneRouter.cancel_pending_request(&"root_reached")
 		overlay.show_modal(&"help", {"title": "旅途仍在继续", "body": "可从菜单继续探索。"})
 
 
@@ -218,7 +269,13 @@ func _retry_pending_save_navigation() -> void:
 	)
 	pending_save_navigation.clear()
 	overlay.release_global_lock(lock_token)
-	await _replace_screen(route, payload, replace_current)
+	await _replace_screen(
+		route,
+		payload,
+		replace_current,
+		false,
+		true
+	)
 
 
 func _show_save_error() -> void:
@@ -238,6 +295,13 @@ func _set_current_save_lock(locked: bool) -> void:
 		and current_screen.has_method("set_save_operation_locked")
 	):
 		current_screen.call("set_save_operation_locked", locked)
+
+
+func _extract_route_payload(entry: Dictionary) -> Dictionary:
+	var payload: Variant = entry.get("payload", {})
+	if payload is Dictionary:
+		return (payload as Dictionary).duplicate(true)
+	return {}
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -1,5 +1,23 @@
 # Codex Changelog
 
+## C06 — SceneRouter（2026-07-27）
+
+- `SceneRouter` 增加已注册路由、当前 Payload、待处理请求、事务状态和包含 Payload 的返回栈；所有对外查询均返回深拷贝。
+- `go()`/`back()` 在请求发出时即占用路由事务，切换中拒绝第二次前进或返回；未知路由和当前路由重复切换会发布明确拒绝原因。
+- 路由只在淡出目标页面完成后提交；取消或保存失败不会污染当前路由与返回栈。
+- AppRoot 改为由 SceneRouter 提供返回目标并在切换成功后提交状态，仍只负责 PackedScene 实例化、Signal 连接和 CommonOverlay 过渡。
+- 每个历史项同时保存路由与深拷贝 Payload；返回时恢复原 Payload，替换到已有历史路由时压缩循环历史。
+- 场景过渡使用令牌式全局输入锁叠加淡入淡出遮罩，鼠标、键盘和手柄确认输入在整个事务期间均被阻断。
+- 增加 `tests/c06_scene_router_test.tscn`，覆盖 Payload 隔离、重复请求、真实输入阻断、两级返回、替换压栈、根页面返回和非法路由。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C06_SCENE_ROUTER_OK`。
+- `C00_PROJECT_SETUP_OK` 至 `C05_SAVE_SERVICE_OK`。
+- `UI_SMOKE_OK: 7 scenes`、`BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+
 ## C05 — SaveService（2026-07-27）
 
 - `SaveService` 增加 `IDLE/LOADING/SAVING/SUCCESS/ERROR/RECOVERED` 状态、错误信息、恢复来源和待重试快照。

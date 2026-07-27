@@ -15,10 +15,10 @@
 
 ## 架构
 
-- `SceneRouter`：只接收导航请求并广播，页面不直接替换场景。
+- `SceneRouter`：验证并串行化导航请求，在淡入淡出完成后提交当前路由；返回栈保存深拷贝 Payload，页面不直接替换场景。
 - `SaveService`：通过临时文件校验、原子替换和 `.bak` 回退读取/写入本地安全节点，并发布可重试的保存状态。
 - `AudioService`：管理互斥语音播放状态，阻止正常/慢速音频叠音。
-- `BootstrapScreen`：AppRoot、返回栈、页面 Controller 和全局覆盖层宿主。
+- `BootstrapScreen`：AppRoot、PackedScene 实例化、页面 Signal 连接和全局覆盖层宿主。
 - `CommonOverlayLayer`：模态、Toast、场景淡入淡出和全局输入锁。
 - `ScreenBase`：Safe Area、背景、默认焦点和通用 Loading/Empty/Error/Locked 状态层。
 - `ActionItemViewModel`：V5.0 规定的无类型行动项 UI 数据载体。
