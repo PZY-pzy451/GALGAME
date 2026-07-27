@@ -1,5 +1,22 @@
 # Codex Changelog
 
+## C13 — QuestionOverlay（2026-07-27）
+
+- 新增 `QuestionViewState` 与 `QuestionController`，把题型、题干、目标、音频、答案、辅助和提交锁统一为状态。
+- 按 QS-01–QS-08 校准遮罩、主面板、双音频入口、目标区、答案区、辅助状态和面板级输入锁。
+- 支持选择、文本输入和 Token 排序三种题型模板，并为后两者提供显式提交按钮。
+- 默认选择题保留 `AnswerA/I/U/EButton` 和旧 `answer_submitted` Signal，同时增加结构化答案 Signal。
+- 标准音与慢速音共用 `AudioService` 单实例状态；慢速播放记录 `assist_used` 并使用鼓励性提示。
+- 任一题型提交后立即锁定且只发出一次答案；重置题目会安全清空选择、输入、排序辅助和提交状态。
+- 增加 `tests/c13_question_overlay_test.tscn`，以真实鼠标覆盖三题型、语音互斥、辅助状态和唯一提交。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C13_QUESTION_OVERLAY_OK`、`C12_ACTION_ITEM_OK`。
+- `BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C12 — ActionItem 与 HandLayout（2026-07-27）
 
 - 扩展 `BattleScreenController`，由 Controller 统一验证三槽队列、行动资源、移动、移除、撤回、未知项和阶段锁。

@@ -30,6 +30,7 @@
 单词书已拆分为 `VocabularyViewModel`、`VocabularyView` 和 `VocabularyController`；筛选、搜索、详情和单实例语音状态同源，浏览条件可通过路由 Payload 恢复。
 战斗静态 HUD 由 `BattleViewModel` 与 `BattleScreenController` 驱动，玩家/敌人/意图/伙伴/阶段和通用行动资源均来自完整 Mock。
 三槽行动队列同样由 `BattleScreenController` 校验；`HandLayout` 只排列 0–8 个持有 `ActionItemViewModel` 的 `ActionItemView`。
+题目覆盖层由 `QuestionViewState` 与 `QuestionController` 驱动，选择、输入和排序共用同一音频互斥与提交锁。
 
 ## 场景清单
 

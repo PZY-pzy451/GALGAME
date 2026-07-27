@@ -2,19 +2,51 @@ extends Control
 class_name QuestionOverlay
 
 signal answer_submitted(option_id: StringName)
+signal answer_payload_submitted(answer: Dictionary)
 signal play_audio_requested(audio_key: StringName, slow: bool)
 
+const PANEL_RECT := Rect2(536.0, 144.0, 848.0, 458.0)
+const TARGET_RECT := Rect2(106.0, 94.0, 636.0, 110.0)
+const ANSWER_RECT := Rect2(56.0, 234.0, 736.0, 170.0)
+const ASSIST_RECT := Rect2(48.0, 410.0, 520.0, 32.0)
+
+var controller: QuestionController
 var panel: PanelContainer
+var prompt_label: Label
+var normal_button: Button
+var slow_button: Button
+var target_label: Label
+var answer_region: Control
+var selection_grid: GridContainer
 var option_buttons: Array[Button] = []
+var text_input: LineEdit
+var text_submit_button: V6Button
+var sort_row: HBoxContainer
+var sort_buttons: Array[V6Button] = []
+var sort_submit_button: V6Button
 var input_lock: Control
 var assist_label: Label
-var submitted := false
+var submitted: bool = false
 
 
 func _ready() -> void:
-	UIFactory.full_rect(self)
+	set_anchors_preset(Control.PRESET_TOP_LEFT)
+	position = Vector2.ZERO
+	size = Vector2(1920.0, 1080.0)
+	controller = QuestionController.new()
 	_build()
-	reset_question()
+	controller.view_state_changed.connect(_apply_view_state)
+	controller.answer_submitted.connect(_on_answer_payload)
+	controller.play_audio_requested.connect(
+		func(audio_key: StringName, slow: bool) -> void:
+			play_audio_requested.emit(audio_key, slow)
+	)
+	_apply_view_state(controller.current_view_state)
+
+
+func _exit_tree() -> void:
+	if controller != null:
+		controller.dispose()
 
 
 func _build() -> void:
@@ -22,82 +54,361 @@ func _build() -> void:
 	mask.name = "QuestionMask"
 	mask.color = Color("#05071299")
 	mask.mouse_filter = Control.MOUSE_FILTER_STOP
-	UIFactory.full_rect(mask)
 	add_child(mask)
-	panel = UIFactory.panel(Color("#17203CFB"), 28, Color("#8276E888"))
-	panel.name = "QuestionMainPanel"
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-424, -245)
-	panel.size = Vector2(848, 490)
-	add_child(panel)
-	var stack := UIFactory.vbox(14)
-	panel.add_child(stack)
-	var top := UIFactory.hbox(12)
-	stack.add_child(top)
-	var prompt := UIFactory.label("聆听声音，选择对应的假名", 26, UIFactory.INK, &"bold")
-	prompt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(prompt)
-	var normal := UIFactory.icon_button("▶", "正常播放")
-	normal.name = "PlayNormalButton"
-	normal.pressed.connect(func() -> void: play_audio_requested.emit(&"question_a", false))
-	top.add_child(normal)
-	var slow := UIFactory.icon_button("◷", "慢速播放")
-	slow.name = "PlaySlowButton"
-	slow.pressed.connect(func() -> void:
-		assist_label.text = "已使用慢速播放 · 继续聆听就好"
-		play_audio_requested.emit(&"question_a", true)
+	UIFactory.place(
+		mask,
+		Vector2.ZERO,
+		Vector2(1920.0, 1080.0)
 	)
-	top.add_child(slow)
-	var target := UIFactory.panel(Color("#0D1429DD"), 18, Color("#56D7C43D"))
+	panel = PanelContainer.new()
+	panel.name = "QuestionMainPanel"
+	panel.add_theme_stylebox_override(
+		&"panel",
+		DesignTokens.make_style_box(
+			Color("#17203CFB"),
+			DesignTokens.RADIUS_LARGE,
+			Color(DesignTokens.ACCENT_PURPLE, 0.58),
+			2,
+			0
+		)
+	)
+	add_child(panel)
+	UIFactory.place(panel, PANEL_RECT.position, PANEL_RECT.size)
+	var content := Control.new()
+	content.name = "QuestionContent"
+	panel.add_child(content)
+	UIFactory.place(content, Vector2.ZERO, PANEL_RECT.size)
+	prompt_label = UIFactory.label(
+		"",
+		26,
+		UIFactory.INK,
+		&"bold"
+	)
+	prompt_label.name = "QuestionPrompt"
+	prompt_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(prompt_label)
+	UIFactory.place(
+		prompt_label,
+		Vector2(28.0, 20.0),
+		Vector2(634.0, 72.0)
+	)
+	normal_button = _audio_button("▶", "PlayNormalButton")
+	normal_button.tooltip_text = "正常播放"
+	normal_button.pressed.connect(
+		func() -> void: controller.request_audio(false)
+	)
+	content.add_child(normal_button)
+	UIFactory.place(
+		normal_button,
+		Vector2(682.0, 22.0),
+		Vector2(72.0, 72.0)
+	)
+	slow_button = _audio_button("◷", "PlaySlowButton")
+	slow_button.tooltip_text = "慢速播放"
+	slow_button.pressed.connect(
+		func() -> void: controller.request_audio(true)
+	)
+	content.add_child(slow_button)
+	UIFactory.place(
+		slow_button,
+		Vector2(766.0, 22.0),
+		Vector2(54.0, 72.0)
+	)
+	var target := PanelContainer.new()
 	target.name = "TargetDisplay"
-	target.custom_minimum_size.y = 110
-	var target_label := UIFactory.label("♪　来自风铃的第一个声音　♪", 28, UIFactory.MINT, &"bold")
+	target.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	target.add_theme_stylebox_override(
+		&"panel",
+		DesignTokens.make_style_box(
+			Color("#0D1429DD"),
+			DesignTokens.RADIUS_MEDIUM,
+			Color(DesignTokens.ACCENT_CYAN, 0.30),
+			1,
+			0
+		)
+	)
+	content.add_child(target)
+	UIFactory.place(target, TARGET_RECT.position, TARGET_RECT.size)
+	target_label = UIFactory.label(
+		"",
+		28,
+		UIFactory.MINT,
+		&"bold"
+	)
 	target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	target_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	target.add_child(target_label)
-	stack.add_child(target)
-	var grid := GridContainer.new()
-	grid.name = "AnswerGrid"
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 14)
-	stack.add_child(grid)
-	var options := [{"id": &"a", "text": "あ"}, {"id": &"i", "text": "い"}, {"id": &"u", "text": "う"}, {"id": &"e", "text": "え"}]
-	for option in options:
-		var button := UIFactory.button(option.text, UIFactory.VIOLET, true)
-		button.name = "Answer%sButton" % str(option.id).to_upper()
-		button.custom_minimum_size = Vector2(360, 76)
-		button.add_theme_font_size_override("font_size", 34)
-		button.pressed.connect(_submit.bind(option.id))
-		option_buttons.append(button)
-		grid.add_child(button)
-	assist_label = UIFactory.label("", 19, UIFactory.MUTED)
+	answer_region = Control.new()
+	answer_region.name = "AnswerInputRegion"
+	content.add_child(answer_region)
+	UIFactory.place(
+		answer_region,
+		ANSWER_RECT.position,
+		ANSWER_RECT.size
+	)
+	_build_selection_input()
+	_build_text_input()
+	_build_sort_input()
+	assist_label = UIFactory.label(
+		"",
+		19,
+		UIFactory.MUTED
+	)
 	assist_label.name = "AssistStateLabel"
-	stack.add_child(assist_label)
+	assist_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(assist_label)
+	UIFactory.place(
+		assist_label,
+		ASSIST_RECT.position,
+		ASSIST_RECT.size
+	)
 	input_lock = Control.new()
 	input_lock.name = "QuestionInputLock"
+	input_lock.z_index = 10
 	input_lock.mouse_filter = Control.MOUSE_FILTER_STOP
 	input_lock.visible = false
-	UIFactory.full_rect(input_lock)
 	add_child(input_lock)
+	UIFactory.place(
+		input_lock,
+		PANEL_RECT.position,
+		PANEL_RECT.size
+	)
 
 
-func reset_question() -> void:
-	submitted = false
-	if input_lock != null:
-		input_lock.visible = false
-	for button in option_buttons:
-		button.disabled = false
-	if assist_label != null:
-		assist_label.text = "可使用慢速播放，不影响学习评价"
-	if not option_buttons.is_empty():
-		option_buttons[0].grab_focus()
+func _build_selection_input() -> void:
+	selection_grid = GridContainer.new()
+	selection_grid.name = "AnswerGrid"
+	selection_grid.columns = 2
+	selection_grid.add_theme_constant_override(&"h_separation", 16)
+	selection_grid.add_theme_constant_override(&"v_separation", 14)
+	answer_region.add_child(selection_grid)
+	UIFactory.full_rect(selection_grid)
+
+
+func _build_text_input() -> void:
+	text_input = LineEdit.new()
+	text_input.name = "AnswerTextInput"
+	text_input.placeholder_text = "输入你听见的假名"
+	text_input.add_theme_font_size_override(&"font_size", 28)
+	text_input.text_changed.connect(
+		func(value: String) -> void:
+			controller.set_input_text(value)
+	)
+	answer_region.add_child(text_input)
+	UIFactory.place(
+		text_input,
+		Vector2(0.0, 40.0),
+		Vector2(550.0, 76.0)
+	)
+	text_submit_button = V6Button.new()
+	text_submit_button.name = "SubmitTextAnswerButton"
+	text_submit_button.text = "提交"
+	text_submit_button.pressed.connect(controller.submit)
+	answer_region.add_child(text_submit_button)
+	UIFactory.place(
+		text_submit_button,
+		Vector2(570.0, 40.0),
+		Vector2(166.0, 76.0)
+	)
+
+
+func _build_sort_input() -> void:
+	sort_row = HBoxContainer.new()
+	sort_row.name = "SortAnswerRow"
+	sort_row.add_theme_constant_override(&"separation", 12)
+	answer_region.add_child(sort_row)
+	UIFactory.place(
+		sort_row,
+		Vector2(0.0, 38.0),
+		Vector2(548.0, 82.0)
+	)
+	sort_submit_button = V6Button.new()
+	sort_submit_button.name = "SubmitSortAnswerButton"
+	sort_submit_button.text = "提交排序"
+	sort_submit_button.pressed.connect(controller.submit)
+	answer_region.add_child(sort_submit_button)
+	UIFactory.place(
+		sort_submit_button,
+		Vector2(568.0, 38.0),
+		Vector2(168.0, 82.0)
+	)
+
+
+func reset_question(question: Dictionary = {}) -> void:
+	controller.reset(question)
+	call_deferred("_focus_default")
+
+
+func present_question(question: Dictionary) -> void:
+	reset_question(question)
 
 
 func _submit(option_id: StringName) -> void:
-	if submitted:
+	controller.select_and_submit(option_id)
+
+
+func _apply_view_state(view_state: QuestionViewState) -> void:
+	prompt_label.text = view_state.prompt
+	target_label.text = view_state.target_text
+	submitted = view_state.submitted
+	input_lock.visible = view_state.submitted
+	normal_button.disabled = (
+		view_state.submitted or view_state.voice_playing
+	)
+	slow_button.disabled = (
+		view_state.submitted or view_state.voice_playing
+	)
+	assist_label.text = (
+		"◇  可使用慢速播放，不影响学习评价"
+		if not view_state.assist_used
+		else "✓  已使用慢速播放 · 继续聆听就好"
+	)
+	assist_label.add_theme_color_override(
+		&"font_color",
+		UIFactory.MINT
+		if view_state.assist_used
+		else UIFactory.MUTED
+	)
+	selection_grid.visible = view_state.mode == &"SELECT"
+	text_input.visible = view_state.mode == &"INPUT"
+	text_submit_button.visible = view_state.mode == &"INPUT"
+	sort_row.visible = view_state.mode == &"SORT"
+	sort_submit_button.visible = view_state.mode == &"SORT"
+	if view_state.mode == &"SELECT":
+		_rebuild_options(view_state.options)
+		for button: Button in option_buttons:
+			button.disabled = view_state.submitted
+			button.button_pressed = (
+				StringName(button.get_meta("option_id", &""))
+				== view_state.selected_option
+			)
+	elif view_state.mode == &"INPUT":
+		if text_input.text != view_state.input_text:
+			text_input.text = view_state.input_text
+		text_input.editable = not view_state.submitted
+		text_submit_button.disabled = not view_state.submit_enabled
+	else:
+		_rebuild_sort_tokens(view_state.sort_tokens)
+		sort_submit_button.disabled = not view_state.submit_enabled
+
+
+func _rebuild_options(options: Array[Dictionary]) -> void:
+	var existing_ids: Array[StringName] = []
+	for button: Button in option_buttons:
+		existing_ids.append(
+			StringName(button.get_meta("option_id", &""))
+		)
+	var next_ids: Array[StringName] = []
+	for option: Dictionary in options:
+		next_ids.append(StringName(option.get("id", &"")))
+	if existing_ids == next_ids:
 		return
-	submitted = true
-	input_lock.visible = true
-	for button in option_buttons:
-		button.disabled = true
-	answer_submitted.emit(option_id)
+	for child: Node in selection_grid.get_children():
+		child.queue_free()
+	option_buttons.clear()
+	for option: Dictionary in options:
+		var option_id := StringName(option.get("id", &""))
+		var button := V6Button.new()
+		button.name = "Answer%sButton" % str(option_id).to_upper()
+		button.text = str(option.get("text", ""))
+		button.visual_style = V6Button.VisualStyle.SECONDARY
+		button.toggle_mode = true
+		button.set_meta("option_id", option_id)
+		button.add_theme_font_size_override(&"font_size", 34)
+		button.pressed.connect(_submit.bind(option_id))
+		selection_grid.add_child(button)
+		button.custom_minimum_size = Vector2(360.0, 76.0)
+		option_buttons.append(button)
+
+
+func _rebuild_sort_tokens(tokens: Array[String]) -> void:
+	var current: Array[String] = []
+	for button: V6Button in sort_buttons:
+		current.append(button.text)
+	if current == tokens:
+		return
+	for child: Node in sort_row.get_children():
+		child.queue_free()
+	sort_buttons.clear()
+	for index: int in range(tokens.size()):
+		var button := V6Button.new()
+		button.name = "SortToken%d" % index
+		button.text = tokens[index]
+		button.visual_style = V6Button.VisualStyle.SECONDARY
+		button.pressed.connect(_on_sort_token_pressed.bind(index))
+		sort_row.add_child(button)
+		button.custom_minimum_size = Vector2(120.0, 76.0)
+		sort_buttons.append(button)
+
+
+func _on_sort_token_pressed(index: int) -> void:
+	if controller.current_view_state.submitted:
+		return
+	var target := mini(
+		index + 1,
+		controller.current_view_state.sort_tokens.size() - 1
+	)
+	if target == index:
+		target = maxi(index - 1, 0)
+	controller.move_sort_token(index, target)
+
+
+func _on_answer_payload(answer: Dictionary) -> void:
+	answer_payload_submitted.emit(answer.duplicate(true))
+	var value: Variant = answer.get("value", &"")
+	if value is StringName:
+		answer_submitted.emit(value as StringName)
+	else:
+		answer_submitted.emit(StringName(str(value)))
+
+
+func _focus_default() -> void:
+	var state := controller.current_view_state
+	if state.submitted:
+		return
+	match state.mode:
+		&"INPUT":
+			text_input.grab_focus()
+		&"SORT":
+			if not sort_buttons.is_empty():
+				sort_buttons[0].grab_focus()
+		_:
+			if not option_buttons.is_empty():
+				option_buttons[0].grab_focus()
+
+
+func _audio_button(glyph: String, node_name: String) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.text = glyph
+	button.focus_mode = Control.FOCUS_ALL
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_font_size_override(&"font_size", 28)
+	for state: StringName in [
+		&"normal",
+		&"hover",
+		&"pressed",
+		&"focus",
+		&"disabled",
+	]:
+		var fill := Color(DesignTokens.PANEL_SECONDARY, 0.96)
+		var border := Color(DesignTokens.ACCENT_CYAN, 0.38)
+		if state == &"hover":
+			fill = fill.lightened(0.10)
+		elif state == &"pressed":
+			fill = fill.darkened(0.10)
+		elif state == &"disabled":
+			fill = Color(DesignTokens.PANEL_SECONDARY, 0.58)
+		elif state == &"focus":
+			border = DesignTokens.FOCUS_OUTLINE
+		button.add_theme_stylebox_override(
+			state,
+			DesignTokens.make_style_box(
+				fill,
+				DesignTokens.RADIUS_MEDIUM,
+				border,
+				2 if state != &"focus" else 4,
+				0
+			)
+		)
+	return button
