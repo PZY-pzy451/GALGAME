@@ -9,8 +9,9 @@
 - [x] C00 工程初始化：规范入库、Godot 4.7.1、Compatibility、1920×1080、Theme、测试入口和无插件验收。
 - [x] C01 设计 Token 与基础组件：唯一运行时 Token、Panel、按钮五态、Tooltip、Loading/Empty/Error、独立预览和自动验收。
 - [x] C02 CommonOverlayLayer：模态栈、焦点恢复、Toast 三条上限、场景过渡、令牌式全局输入锁和自动验收。
-- [ ] C03 Bootstrap。
-- 后续任务不得跨过 C03 提前实现。
+- [x] C03 Bootstrap：异步加载进度、Mock 成功/失败、错误恢复、重试、输入锁和统一版本显示。
+- [ ] C04 MainMenu。
+- 后续任务不得跨过 C04 提前实现。
 
 ## 当前状态
 
@@ -47,6 +48,7 @@
 - `tests/c00_project_setup_test.tscn`：`C00_PROJECT_SETUP_OK`。
 - `tests/c01_design_system_test.tscn`：`C01_DESIGN_SYSTEM_OK`。
 - `tests/c02_common_overlay_test.tscn`：`C02_COMMON_OVERLAY_OK`。
+- `tests/c03_bootstrap_test.tscn`：`C03_BOOTSTRAP_OK`，覆盖真实加载进度、Mock 失败、错误焦点、返回保护、真实鼠标重试、输入锁和成功进入主菜单。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -58,3 +60,4 @@
 - 实际渲染：1920×1080、2160×1080、2340×1080、1920×1200、1440×1080 均完成；接近 4:3 的首页与战斗界面已人工检查，无核心操作裁切。
 - C01 独立预览：1920×1080 实际渲染通过；1280×720、2400×1080 无错误运行。
 - C02 覆盖层：1920×1080 模态与三条 Toast 实际渲染通过；真实输入阻断、模态焦点恢复和重叠全局锁通过。
+- C03 启动页：1920×1080 加载态与错误态实际渲染通过；重试焦点、安全区版本信息和恢复说明均已人工检查。

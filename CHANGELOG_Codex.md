@@ -1,5 +1,23 @@
 # Codex Changelog
 
+## C03 — Bootstrap（2026-07-27）
+
+- 新增独立的 `BootstrapViewModel`、`BootstrapView`、`BootstrapController` 与可注入失败次数的异步 Mock Loader。
+- 启动页完整呈现加载进度、当前步骤、尝试次数、客户端版本和内容版本；加载期间使用全屏输入锁。
+- 失败后停留在 Bootstrap，展示非纯颜色错误提示、恢复说明和至少 64×64 的重试按钮，并自动把焦点交给重试操作。
+- 重试会重新进入加载态；成功后经统一淡入淡出进入 MainMenu，返回操作无法绕过启动错误。
+- 客户端/内容版本统一由 `AppVersionInfo` 和项目设置提供，Bootstrap、MainMenu 与公告共用同一版本来源。
+- 增加 `tests/c03_bootstrap_test.tscn`，通过真实 Viewport 鼠标输入覆盖 Mock 失败、错误、重试、输入锁和成功转场。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C03_BOOTSTRAP_OK`。
+- `C00_PROJECT_SETUP_OK`、`C01_DESIGN_SYSTEM_OK`、`C02_COMMON_OVERLAY_OK`。
+- `UI_SMOKE_OK: 7 scenes`、`BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+- 1920×1080 加载态和错误态实际渲染人工检查通过。
+
 ## C02 — CommonOverlayLayer（2026-07-27）
 
 - 新增非 Autoload 的 `OverlayController`，集中验证模态栈、Toast 队列和全局输入锁令牌。

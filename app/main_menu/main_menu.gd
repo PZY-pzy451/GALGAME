@@ -101,7 +101,12 @@ func _build(root: Control) -> void:
 		save_stack.add_child(UIFactory.label(str(summary.get("chapter", "序章")), 28, UIFactory.INK, &"bold"))
 		save_stack.add_child(UIFactory.label("进度 %d%%  ·  已学习 %d 词  ·  %s" % [summary.get("progress", 0), summary.get("learned", 0), summary.get("updated_at", "")], 20, UIFactory.MUTED))
 
-	var company := UIFactory.label("沧州旅者教育科技有限公司  ·  客户端 5.0.0", 18, Color("#7E89A8"))
+	var company := UIFactory.label(
+		AppVersionInfo.footer_text(),
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.TEXT_SECONDARY
+	)
+	company.name = "MainMenuVersionLabel"
 	company.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	company.position = Vector2(0, -38)
 	company.size = Vector2(720, 32)

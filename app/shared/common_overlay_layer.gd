@@ -512,7 +512,12 @@ func _build_announcement() -> void:
 		"主界面、剧情、单词书与战斗学习闭环现已开放。\n\n"
 		+ "本阶段使用通用“行动项”，不包含越界系统或付费入口。"
 	)
-	modal_content.add_child(UIFactory.badge("内容版本 6.0.0", DesignTokens.ACCENT_PURPLE))
+	modal_content.add_child(
+		UIFactory.badge(
+			"内容版本 %s" % AppVersionInfo.content_version(),
+			DesignTokens.ACCENT_PURPLE
+		)
+	)
 
 
 func _build_profile() -> void:

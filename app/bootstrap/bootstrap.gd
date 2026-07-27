@@ -1,5 +1,6 @@
 extends Control
 
+const BOOTSTRAP_VIEW_SCENE := preload("res://app/bootstrap/bootstrap_view.tscn")
 const SCREEN_SCENES := {
 	&"main_menu": preload("res://app/main_menu/main_menu.tscn"),
 	&"home": preload("res://features/home/home_screen.tscn"),
@@ -17,6 +18,9 @@ var current_screen: Control
 var current_route: StringName = &"bootstrap"
 var route_stack: Array[StringName] = []
 var transition_running := false
+var bootstrap_view: BootstrapView
+var bootstrap_loader: MockBootstrapLoader
+var bootstrap_controller: BootstrapController
 
 
 func _ready() -> void:
@@ -28,61 +32,29 @@ func _ready() -> void:
 
 
 func _run_bootstrap() -> void:
-	var loading := _create_loading_screen()
-	current_screen = loading
-	active_screen_root.add_child(loading)
-	var bar := loading.find_child("LoadingProgressBar", true, false) as ProgressBar
-	var status := loading.find_child("LoadingStatusLabel", true, false) as Label
-	var tween := create_tween()
-	tween.tween_method(func(value: float) -> void:
-		bar.value = value
-		if value < 35.0:
-			status.text = "正在校验声音档案…"
-		elif value < 72.0:
-			status.text = "正在连接异世界回声…"
-		else:
-			status.text = "正在准备旅途…"
-	, 0.0, 100.0, 1.15)
-	await tween.finished
-	await get_tree().create_timer(0.18).timeout
+	bootstrap_view = BOOTSTRAP_VIEW_SCENE.instantiate() as BootstrapView
+	current_screen = bootstrap_view
+	active_screen_root.add_child(bootstrap_view)
+
+	var step_delay := float(get_meta("bootstrap_mock_step_delay", 0.06))
+	bootstrap_loader = MockBootstrapLoader.new(get_tree(), step_delay)
+	bootstrap_loader.fail_next_attempts(
+		int(get_meta("bootstrap_mock_failures", 0))
+	)
+	bootstrap_controller = BootstrapController.new(bootstrap_loader)
+	bootstrap_controller.view_model_changed.connect(
+		bootstrap_view.apply_view_model
+	)
+	bootstrap_controller.bootstrap_completed.connect(
+		_on_bootstrap_completed
+	)
+	bootstrap_view.retry_requested.connect(bootstrap_controller.retry)
+	bootstrap_controller.start()
+
+
+func _on_bootstrap_completed() -> void:
 	await _replace_screen(&"main_menu", {}, true)
-
-
-func _create_loading_screen() -> Control:
-	var screen := Control.new()
-	screen.name = "BootstrapView"
-	UIFactory.full_rect(screen)
-	var backdrop := AuroraBackdrop.new()
-	backdrop.variant = 2
-	UIFactory.full_rect(backdrop)
-	screen.add_child(backdrop)
-	var stack := UIFactory.vbox(18)
-	stack.set_anchors_preset(Control.PRESET_CENTER)
-	stack.position = Vector2(-350, -175)
-	stack.size = Vector2(700, 350)
-	screen.add_child(stack)
-	var sigil := UIFactory.label("あ", 92, UIFactory.MINT, &"bold")
-	sigil.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack.add_child(sigil)
-	var title := UIFactory.label("五十音异世界", 54, UIFactory.INK, &"bold")
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack.add_child(title)
-	var subtitle := UIFactory.label("失 落 的 声 音", 24, UIFactory.GOLD)
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack.add_child(subtitle)
-	var bar := UIFactory.progress(0, UIFactory.MINT)
-	bar.name = "LoadingProgressBar"
-	stack.add_child(bar)
-	var status := UIFactory.label("正在校验声音档案…", 22, UIFactory.MUTED)
-	status.name = "LoadingStatusLabel"
-	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	stack.add_child(status)
-	var company := UIFactory.label("沧州旅者教育科技有限公司  ·  V5.0.0", 18, Color("#7E89A8"))
-	company.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	company.position = Vector2(48, -68)
-	company.size = Vector2(720, 36)
-	screen.add_child(company)
-	return screen
+	bootstrap_view = null
 
 
 func _on_navigation_requested(route: StringName, payload: Dictionary, replace_current: bool) -> void:
@@ -142,6 +114,8 @@ func _on_overlay_requested(kind: StringName, payload: Dictionary) -> void:
 
 func _on_back_requested() -> void:
 	if transition_running:
+		return
+	if current_route == &"bootstrap":
 		return
 	if overlay.is_modal_open():
 		overlay.close_modal()
