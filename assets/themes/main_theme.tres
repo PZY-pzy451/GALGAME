@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3]
+
+[resource]
+default_font_size = 24
+default_base_scale = 1.0
+Label/colors/font_color = Color(0.937255, 0.952941, 1, 1)
+Label/colors/font_shadow_color = Color(0.019608, 0.027451, 0.090196, 0.75)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+Button/colors/font_color = Color(0.937255, 0.952941, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_disabled_color = Color(0.584314, 0.615686, 0.705882, 0.75)
+Button/font_sizes/font_size = 24
+ProgressBar/colors/font_color = Color(0.937255, 0.952941, 1, 1)
+ProgressBar/colors/font_outline_color = Color(0.035294, 0.047059, 0.117647, 1)
+ProgressBar/constants/outline_size = 3
+ProgressBar/font_sizes/font_size = 18
+LineEdit/colors/font_color = Color(0.937255, 0.952941, 1, 1)
+LineEdit/colors/placeholder_color = Color(0.662745, 0.690196, 0.776471, 0.8)
+LineEdit/font_sizes/font_size = 24

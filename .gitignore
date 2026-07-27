@@ -1,45 +1,11 @@
-# Unity-generated directories
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
-/[Mm]emoryCaptures/
-/[Rr]ecordings/
+# Godot 4+ specific ignores
+.godot/
+/android/
 
-# Asset Store Tools
-/[Aa]ssets/AssetStoreTools*
+# Generated builds and exported game packages
+/build/
+/dist/
 
-# IDE and editor files
-.vs/
-.idea/
-.vscode/
-ExportedObj/
-*.csproj
-*.unityproj
-*.sln
-*.suo
-*.tmp
-*.user
-*.userprefs
-*.pidb
-*.booproj
-*.svd
-*.pdb
-*.mdb
-*.opendb
-*.VC.db
-
-# Unity crash reports and build artifacts
-sysinfo.txt
-crashlytics-build.properties
-*.apk
-*.aab
-*.unitypackage
-
-# OS-generated files
-.DS_Store
+# Local operating system metadata
 Thumbs.db
-Desktop.ini
+.DS_Store
