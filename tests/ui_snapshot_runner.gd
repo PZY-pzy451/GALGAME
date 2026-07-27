@@ -12,6 +12,8 @@ const SCREEN_CASES := [
 
 const SNAPSHOT_DIR := "res://tests/snapshots"
 
+var failures: Array[String] = []
+
 
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SNAPSHOT_DIR))
@@ -26,8 +28,13 @@ func _ready() -> void:
 		instance.queue_free()
 		await get_tree().process_frame
 	await _capture_common_overlay()
-	print("UI_SNAPSHOTS_OK: " + SNAPSHOT_DIR)
-	get_tree().quit(0)
+	if failures.is_empty():
+		print("UI_SNAPSHOTS_OK: 12 images at 1920x1080")
+		get_tree().quit(0)
+		return
+	for failure: String in failures:
+		push_error(failure)
+	get_tree().quit(1)
 
 
 func _capture_battle_states(battle: Control) -> void:
@@ -77,6 +84,11 @@ func _capture(file_stem: String) -> void:
 	await RenderingServer.frame_post_draw
 	var image := get_viewport().get_texture().get_image()
 	var path := "%s/%s.png" % [SNAPSHOT_DIR, file_stem]
+	if image.is_empty() or image.get_size() != Vector2i(1920, 1080):
+		failures.append(
+			"快照尺寸错误：%s，实际 %s" % [path, image.get_size()]
+		)
+		return
 	var error := image.save_png(path)
 	if error != OK:
-		push_error("快照保存失败：%s (%s)" % [path, error])
+		failures.append("快照保存失败：%s (%s)" % [path, error])

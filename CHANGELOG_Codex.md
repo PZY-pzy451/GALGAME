@@ -1,5 +1,20 @@
 # Codex Changelog
 
+## C17 — 测试与快照（2026-07-27）
+
+- 新增机器可读 `tests/test_manifest.json`，登记 21 个 headless 测试、7 个主要场景的专项/集成测试映射和 12 张 UI 状态快照。
+- 新增 `tools/run_headless_tests.ps1`，检查 Godot 4.7.1 后按清单执行全套测试；任一测试非零退出时立即让总套件非零退出。
+- 新增 C17 覆盖测试，验证测试场景可加载、主要场景均有多层测试、快照可读取且为 1920×1080。
+- 对战斗题目、反馈、暂停、确认和回合结束等关键 Signal 做精确连接数检查，并连续创建/释放 AppRoot 验证 autoload Signal 不残留、不重复。
+- 快照生成器现在会校验渲染图尺寸与保存结果并正确返回退出码；已用真实 Compatibility 渲染器刷新 12 张快照。
+
+### 验证
+
+- `HEADLESS_SUITE_OK: 21 tests`，总进程退出码为 0。
+- `C17_TEST_COVERAGE_OK: 21 tests, 7 scenes, 12 snapshots`。
+- `UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
+- 12 状态拼图目视检查通过，无明显裁切、重叠或缺失覆盖层。
+
 ## C16 — 输入与响应式（2026-07-27）
 
 - 新增统一 `InputFocusPolicy`，集中处理鼠标、触摸、键盘/手柄确认与 Android 返回键语义。

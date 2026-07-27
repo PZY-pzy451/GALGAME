@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "godot_version": "4.7.1",
+  "headless_tests": [
+    {"id": "C00", "scene": "res://tests/c00_project_setup_test.tscn"},
+    {"id": "C01", "scene": "res://tests/c01_design_system_test.tscn"},
+    {"id": "C02", "scene": "res://tests/c02_common_overlay_test.tscn"},
+    {"id": "C03", "scene": "res://tests/c03_bootstrap_test.tscn"},
+    {"id": "C04", "scene": "res://tests/c04_main_menu_test.tscn"},
+    {"id": "C05", "scene": "res://tests/c05_save_service_test.tscn"},
+    {"id": "C06", "scene": "res://tests/c06_scene_router_test.tscn"},
+    {"id": "C07", "scene": "res://tests/c07_home_screen_test.tscn"},
+    {"id": "C08", "scene": "res://tests/c08_chapter_select_test.tscn"},
+    {"id": "C09", "scene": "res://tests/c09_narrative_test.tscn"},
+    {"id": "C10", "scene": "res://tests/c10_vocabulary_test.tscn"},
+    {"id": "C11", "scene": "res://tests/c11_battle_static_test.tscn"},
+    {"id": "C12", "scene": "res://tests/c12_action_item_test.tscn"},
+    {"id": "C13", "scene": "res://tests/c13_question_overlay_test.tscn"},
+    {"id": "C14", "scene": "res://tests/c14_feedback_overlay_test.tscn"},
+    {"id": "C15", "scene": "res://tests/c15_pause_result_test.tscn"},
+    {"id": "C16", "scene": "res://tests/c16_input_responsive_test.tscn"},
+    {"id": "BATTLE_FLOW", "scene": "res://tests/battle_flow_test.tscn"},
+    {"id": "UI_SMOKE", "scene": "res://tests/ui_smoke.tscn"},
+    {"id": "APP_FULL_FLOW", "scene": "res://tests/app_full_flow_test.tscn"},
+    {"id": "C17", "scene": "res://tests/c17_test_coverage_test.tscn"}
+  ],
+  "major_scenes": [
+    {
+      "scene": "res://app/main_menu/main_menu.tscn",
+      "tests": ["C04", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "01-main-menu.png"
+    },
+    {
+      "scene": "res://features/home/home_screen.tscn",
+      "tests": ["C07", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "02-home.png"
+    },
+    {
+      "scene": "res://features/story/chapter_select_screen.tscn",
+      "tests": ["C08", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "03-chapter-select.png"
+    },
+    {
+      "scene": "res://features/narrative/narrative_screen.tscn",
+      "tests": ["C09", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "04-narrative.png"
+    },
+    {
+      "scene": "res://features/vocabulary/vocabulary_screen.tscn",
+      "tests": ["C10", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "05-vocabulary.png"
+    },
+    {
+      "scene": "res://features/battle/scenes/battle_screen.tscn",
+      "tests": ["C11", "C12", "C13", "C14", "C15", "BATTLE_FLOW", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "06-battle.png"
+    },
+    {
+      "scene": "res://features/battle/ui/battle_result_screen.tscn",
+      "tests": ["C15", "UI_SMOKE", "APP_FULL_FLOW"],
+      "snapshot": "11-result.png"
+    }
+  ],
+  "snapshots": [
+    "01-main-menu.png",
+    "02-home.png",
+    "03-chapter-select.png",
+    "04-narrative.png",
+    "05-vocabulary.png",
+    "06-battle.png",
+    "07-battle-question.png",
+    "08-battle-feedback.png",
+    "09-battle-detail.png",
+    "10-battle-pause.png",
+    "11-result.png",
+    "12-common-settings.png"
+  ]
+}
