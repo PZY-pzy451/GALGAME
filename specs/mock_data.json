@@ -1,0 +1,116 @@
+{
+  "main_menu": {
+    "has_valid_save": true,
+    "recent_echo": {
+      "chapter": "第一章·风铃镇",
+      "progress": 0.34,
+      "learned_words": 18,
+      "saved_at": "刚刚"
+    },
+    "theme_preview": {
+      "kana_rows": [
+        "あ",
+        "か",
+        "さ",
+        "た",
+        "な"
+      ],
+      "title": "风铃镇的回声正在苏醒",
+      "description": "声音化为光纹，在夜色中指向第一道裂隙。"
+    }
+  },
+  "home": {
+    "player": {
+      "name": "旅者",
+      "chapter": "第一章·风铃镇",
+      "sync": "已保存"
+    },
+    "story": {
+      "title": "回声正在苏醒",
+      "progress": 0.34,
+      "next_node": "风铃广场"
+    },
+    "review": {
+      "due": 6,
+      "estimated_minutes": 4
+    },
+    "vocabulary": {
+      "unlocked": 18,
+      "recent": [
+        "あ",
+        "いえ",
+        "うえ"
+      ]
+    }
+  },
+  "battle": {
+    "player": {
+      "name": "白音澪",
+      "hp": 48,
+      "max_hp": 60,
+      "shield": 6
+    },
+    "energy": {
+      "current": 3,
+      "max": 3
+    },
+    "resonance": {
+      "current": 2,
+      "max": 5
+    },
+    "enemy": {
+      "name": "噤声虫",
+      "hp": 26,
+      "max_hp": 32,
+      "barrier": 8,
+      "intent": {
+        "title": "吞噬声音",
+        "description": "下回合执行一次攻击。"
+      }
+    },
+    "phase": "PLANNING",
+    "queued_actions": [],
+    "hand_items": [
+      {
+        "item_id": "mock_a",
+        "display_name": "测试行动A",
+        "cost": 1,
+        "short_description": "通用行动项占位。",
+        "enabled": true,
+        "disabled_reason": ""
+      },
+      {
+        "item_id": "mock_b",
+        "display_name": "测试行动B",
+        "cost": 2,
+        "short_description": "通用行动项占位。",
+        "enabled": true,
+        "disabled_reason": ""
+      },
+      {
+        "item_id": "mock_c",
+        "display_name": "测试行动C",
+        "cost": 0,
+        "short_description": "通用行动项占位。",
+        "enabled": true,
+        "disabled_reason": ""
+      },
+      {
+        "item_id": "mock_d",
+        "display_name": "测试行动D",
+        "cost": 1,
+        "short_description": "通用行动项占位。",
+        "enabled": true,
+        "disabled_reason": ""
+      },
+      {
+        "item_id": "mock_e",
+        "display_name": "测试行动E",
+        "cost": 2,
+        "short_description": "通用行动项占位。",
+        "enabled": false,
+        "disabled_reason": "当前条件不满足"
+      }
+    ]
+  }
+}

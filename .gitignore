@@ -3,8 +3,13 @@
 /android/
 
 # Generated builds and exported game packages
-/build/
-/dist/
+/build/*
+!/build/.gdignore
+/dist/*
+!/dist/.gdignore
+/五十音异世界_Codex交付包_*.zip
+/assets/reference/*.import
+/assets/wireframes/*.import
 
 # Local operating system metadata
 Thumbs.db

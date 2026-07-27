@@ -1,0 +1,58 @@
+[
+  {
+    "id": "NAV-MENU",
+    "from": "Bootstrap",
+    "action": "load_success",
+    "to": "MainMenu",
+    "payload": "None",
+    "back": "None"
+  },
+  {
+    "id": "NAV-HOME",
+    "from": "MainMenu",
+    "action": "continue",
+    "to": "Home",
+    "payload": "SaveResumePayload",
+    "back": "MainMenu"
+  },
+  {
+    "id": "NAV-CHAPTER",
+    "from": "Home",
+    "action": "open_chapters",
+    "to": "ChapterSelect",
+    "payload": "ChapterFilterPayload",
+    "back": "Home"
+  },
+  {
+    "id": "NAV-NARRATIVE",
+    "from": "Home/Chapter/BattleResult",
+    "action": "continue_story",
+    "to": "Narrative",
+    "payload": "StoryResumePayload",
+    "back": "Home"
+  },
+  {
+    "id": "NAV-VOCAB",
+    "from": "Home",
+    "action": "open_vocabulary",
+    "to": "Vocabulary",
+    "payload": "VocabularyFilterPayload",
+    "back": "Home"
+  },
+  {
+    "id": "NAV-BATTLE",
+    "from": "Narrative/Home/Vocabulary",
+    "action": "start_session",
+    "to": "Battle",
+    "payload": "BattleLaunchPayload",
+    "back": "source"
+  },
+  {
+    "id": "NAV-RESULT",
+    "from": "Battle",
+    "action": "battle_complete",
+    "to": "BattleResult",
+    "payload": "BattleResultPayload",
+    "back": "None"
+  }
+]

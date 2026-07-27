@@ -1,0 +1,64 @@
+{
+  "main_menu": [
+    "new_journey_requested",
+    "continue_requested",
+    "settings_requested",
+    "guide_requested",
+    "announcement_requested",
+    "help_requested",
+    "kana_preview_selected"
+  ],
+  "home": [
+    "continue_story_requested",
+    "start_review_requested",
+    "vocabulary_requested",
+    "home_tab_requested",
+    "return_title_requested"
+  ],
+  "chapter": [
+    "chapter_selected",
+    "enter_chapter_requested",
+    "back_requested"
+  ],
+  "narrative": [
+    "advance_requested",
+    "choice_submitted",
+    "narrative_action_requested"
+  ],
+  "vocabulary": [
+    "vocab_selected",
+    "play_audio_requested",
+    "play_slow_audio_requested",
+    "start_review_requested"
+  ],
+  "battle": [
+    "hand_item_selected",
+    "hand_item_dragged",
+    "action_item_queued",
+    "recall_last_action_requested",
+    "confirm_actions_requested",
+    "end_turn_requested",
+    "pause_requested"
+  ],
+  "question": [
+    "play_normal_requested",
+    "play_slow_requested",
+    "answer_selected",
+    "answer_submitted"
+  ],
+  "feedback": [
+    "feedback_replay_requested",
+    "feedback_completed"
+  ],
+  "pause": [
+    "resume_requested",
+    "settings_requested",
+    "restart_requested",
+    "abandon_requested"
+  ],
+  "result": [
+    "review_mistakes_requested",
+    "continue_story_requested",
+    "save_retry_requested"
+  ]
+}

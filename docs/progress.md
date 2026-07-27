@@ -2,7 +2,13 @@
 
 ## 当前目标
 
-依据 `五十音异世界_Godot_UIUX完整框架设计_V5.0.docx`，在现有 Godot 4.7 空项目中完成可运行、可交互的 UI/UX 框架。
+依据 `五十音异世界_Codex交付包_V6.0.zip`，严格按照 `docs/IMPLEMENTATION_PLAN.md` 的 C00-C18 顺序将现有 V5 纵向切片升级到 V6.0。
+
+## V6.0 实施状态
+
+- [x] C00 工程初始化：规范入库、Godot 4.7.1、Compatibility、1920×1080、Theme、测试入口和无插件验收。
+- [ ] C01 设计 Token 与基础组件。
+- 后续任务不得跨过当前未完成任务提前实现。
 
 ## 当前状态
 
@@ -36,6 +42,7 @@
 
 ## 验证结果
 
+- `tests/c00_project_setup_test.tscn`：`C00_PROJECT_SETUP_OK`。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。

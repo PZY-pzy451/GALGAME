@@ -1,0 +1,2715 @@
+{
+  "main_menu": {
+    "id": "SCR-MENU",
+    "scene": "res://app/main_menu/main_menu.tscn",
+    "controller": "res://app/main_menu/main_menu_controller.gd",
+    "view_model": "MainMenuViewModel",
+    "wireframe": "02_main_menu.png",
+    "elements": [
+      {
+        "id": "MM-01",
+        "name": "背景底色与装饰",
+        "node": "Control",
+        "parent": "MainMenuScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "深蓝背景、圆形光斑、星点和细横线。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "theme_changed"
+        ],
+        "data": "MainMenuViewModel.theme",
+        "links": [
+          "MM-02",
+          "MM-03",
+          "MM-08"
+        ]
+      },
+      {
+        "id": "MM-02",
+        "name": "品牌标签",
+        "node": "PanelContainer",
+        "parent": "MainMenuScreen/SafeAreaRoot",
+        "rect": [
+          118,
+          105,
+          780,
+          63
+        ],
+        "anchor": "TL",
+        "z": 12,
+        "function": "显示“声音×假名×异世界物语”。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "locale_changed"
+        ],
+        "data": "Localization.menu_brand",
+        "links": [
+          "MM-03"
+        ]
+      },
+      {
+        "id": "MM-03",
+        "name": "游戏标题与承诺",
+        "node": "VBoxContainer",
+        "parent": "MainMenuScreen/SafeAreaRoot",
+        "rect": [
+          118,
+          185,
+          720,
+          180
+        ],
+        "anchor": "TL",
+        "z": 12,
+        "function": "标题、副标题和一句核心承诺。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "locale_changed"
+        ],
+        "data": "MainMenuViewModel.branding",
+        "links": [
+          "MM-04"
+        ]
+      },
+      {
+        "id": "MM-04",
+        "name": "开启新旅途",
+        "node": "Button",
+        "parent": "MainMenuScreen/SafeAreaRoot/MainActions",
+        "rect": [
+          118,
+          441,
+          400,
+          72
+        ],
+        "anchor": "TL",
+        "z": 20,
+        "function": "创建新存档并进入序章确认。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "new_journey_requested"
+        ],
+        "listen": [
+          "global_lock_changed"
+        ],
+        "data": "new_game_available",
+        "links": [
+          "OV-01",
+          "NAV-NARRATIVE"
+        ]
+      },
+      {
+        "id": "MM-05",
+        "name": "继续聆听",
+        "node": "Button",
+        "parent": "MainMenuScreen/SafeAreaRoot/MainActions",
+        "rect": [
+          118,
+          528,
+          400,
+          72
+        ],
+        "anchor": "TL",
+        "z": 20,
+        "function": "读取最近有效安全节点。",
+        "show": "有有效存档时启用",
+        "input": "pressed/focus",
+        "emit": [
+          "continue_requested"
+        ],
+        "listen": [
+          "save_summary_changed"
+        ],
+        "data": "SaveSummaryViewModel",
+        "links": [
+          "MM-11",
+          "NAV-HOME",
+          "NAV-NARRATIVE"
+        ]
+      },
+      {
+        "id": "MM-06",
+        "name": "声音与设置",
+        "node": "Button",
+        "parent": "MainMenuScreen/SafeAreaRoot/MainActions",
+        "rect": [
+          118,
+          615,
+          400,
+          72
+        ],
+        "anchor": "TL",
+        "z": 20,
+        "function": "打开音频、文本、显示和辅助设置。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "settings_requested"
+        ],
+        "listen": [
+          "overlay_closed"
+        ],
+        "data": "SettingsSummary",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "MM-07",
+        "name": "旅者指南",
+        "node": "Button",
+        "parent": "MainMenuScreen/SafeAreaRoot/MainActions",
+        "rect": [
+          118,
+          702,
+          400,
+          72
+        ],
+        "anchor": "TL",
+        "z": 20,
+        "function": "打开操作、学习和战斗指南。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "guide_requested"
+        ],
+        "listen": [
+          "overlay_closed"
+        ],
+        "data": "GuideContent",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "MM-08",
+        "name": "右侧主题面板",
+        "node": "PanelContainer",
+        "parent": "MainMenuScreen/SafeAreaRoot",
+        "rect": [
+          1112,
+          285,
+          690,
+          540
+        ],
+        "anchor": "TR",
+        "z": 10,
+        "function": "当前章节主题、假名行和声波氛围。",
+        "show": "始终",
+        "input": "PASS",
+        "emit": [],
+        "listen": [
+          "theme_preview_changed"
+        ],
+        "data": "ThemePreview",
+        "links": [
+          "MM-09",
+          "MM-10",
+          "MM-11"
+        ]
+      },
+      {
+        "id": "MM-09",
+        "name": "假名行预览",
+        "node": "HBoxContainer",
+        "parent": "MM-08",
+        "rect": [
+          1185,
+          304,
+          545,
+          112
+        ],
+        "anchor": "TC",
+        "z": 12,
+        "function": "展示あ/か/さ/た/な行，仅切换预览。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "kana_preview_selected"
+        ],
+        "listen": [
+          "theme_preview_changed"
+        ],
+        "data": "ThemePreview.kana_rows",
+        "links": [
+          "MM-10"
+        ]
+      },
+      {
+        "id": "MM-10",
+        "name": "章节主题与声波",
+        "node": "VBoxContainer",
+        "parent": "MM-08",
+        "rect": [
+          1230,
+          434,
+          540,
+          225
+        ],
+        "anchor": "TC",
+        "z": 12,
+        "function": "风铃镇主题说明和声波动画。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "theme_preview_changed"
+        ],
+        "data": "ThemePreview.content",
+        "links": [
+          "MM-09"
+        ]
+      },
+      {
+        "id": "MM-11",
+        "name": "最近的回声",
+        "node": "PanelContainer",
+        "parent": "MainMenuScreen/SafeAreaRoot",
+        "rect": [
+          1272,
+          800,
+          550,
+          210
+        ],
+        "anchor": "BR",
+        "z": 22,
+        "function": "最近章节、进度、词汇数量和保存时间。",
+        "show": "有存档",
+        "input": "pressed/focus",
+        "emit": [
+          "save_summary_opened"
+        ],
+        "listen": [
+          "save_summary_changed"
+        ],
+        "data": "SaveSummaryViewModel",
+        "links": [
+          "MM-05",
+          "OV-01"
+        ]
+      },
+      {
+        "id": "MM-12",
+        "name": "公告与帮助",
+        "node": "HBoxContainer",
+        "parent": "MainMenuScreen/SafeAreaRoot",
+        "rect": [
+          1704,
+          36,
+          156,
+          75
+        ],
+        "anchor": "TR",
+        "z": 22,
+        "function": "公告和帮助图标，必须配Tooltip。",
+        "show": "帮助始终；公告按内容",
+        "input": "pressed/focus",
+        "emit": [
+          "announcement_requested",
+          "help_requested"
+        ],
+        "listen": [
+          "announcement_changed"
+        ],
+        "data": "MainMenuActionState",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "MM-13",
+        "name": "版本与公司",
+        "node": "Label",
+        "parent": "MainMenuScreen/SafeAreaRoot",
+        "rect": [
+          48,
+          1018,
+          720,
+          28
+        ],
+        "anchor": "BL",
+        "z": 20,
+        "function": "公司、客户端和内容版本。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "version_changed"
+        ],
+        "data": "AppVersion",
+        "links": []
+      },
+      {
+        "id": "MM-14",
+        "name": "局部输入锁",
+        "node": "Control",
+        "parent": "MainMenuScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 100,
+        "function": "创建存档和切场景期间防止重复点击。",
+        "show": "锁定状态",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "local_lock_changed"
+        ],
+        "data": "MainMenuLockState",
+        "links": [
+          "MM-04",
+          "MM-05"
+        ]
+      }
+    ]
+  },
+  "home": {
+    "id": "SCR-HOME",
+    "scene": "res://features/home/home_screen.tscn",
+    "controller": "res://features/home/home_controller.gd",
+    "view_model": "HomeViewModel",
+    "wireframe": "03_home.png",
+    "elements": [
+      {
+        "id": "HM-01",
+        "name": "章节主题背景",
+        "node": "TextureRect",
+        "parent": "HomeScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "当前章节主题背景。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "chapter_theme_changed"
+        ],
+        "data": "HomeViewModel.background",
+        "links": [
+          "HM-04",
+          "HM-07"
+        ]
+      },
+      {
+        "id": "HM-02",
+        "name": "玩家摘要",
+        "node": "PanelContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          32,
+          24,
+          520,
+          96
+        ],
+        "anchor": "TL",
+        "z": 20,
+        "function": "头像、昵称、章节和存档状态。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "profile_requested"
+        ],
+        "listen": [
+          "profile_changed"
+        ],
+        "data": "PlayerSummary",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "HM-03",
+        "name": "顶部系统按钮",
+        "node": "HBoxContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          1452,
+          24,
+          420,
+          72
+        ],
+        "anchor": "TR",
+        "z": 20,
+        "function": "公告、帮助、设置和返回标题。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "overlay_requested",
+          "return_title_requested"
+        ],
+        "listen": [
+          "overlay_closed"
+        ],
+        "data": "HomeActionState",
+        "links": [
+          "OV-01",
+          "NAV-MENU"
+        ]
+      },
+      {
+        "id": "HM-04",
+        "name": "继续故事主卡",
+        "node": "PanelContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          106,
+          178,
+          680,
+          590
+        ],
+        "anchor": "TL",
+        "z": 10,
+        "function": "当前主线视觉、标题、完成度和继续。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "continue_story_requested"
+        ],
+        "listen": [
+          "story_summary_changed"
+        ],
+        "data": "StorySummary",
+        "links": [
+          "NAV-CHAPTER",
+          "NAV-NARRATIVE"
+        ]
+      },
+      {
+        "id": "HM-05",
+        "name": "今日复习卡",
+        "node": "PanelContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          838,
+          178,
+          440,
+          276
+        ],
+        "anchor": "TL",
+        "z": 10,
+        "function": "到期数量、预计时间和开始复习。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "start_review_requested"
+        ],
+        "listen": [
+          "review_summary_changed"
+        ],
+        "data": "ReviewSummary",
+        "links": [
+          "NAV-BATTLE",
+          "NAV-VOCAB"
+        ]
+      },
+      {
+        "id": "HM-06",
+        "name": "单词书卡",
+        "node": "PanelContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          1324,
+          178,
+          440,
+          276
+        ],
+        "anchor": "TR",
+        "z": 10,
+        "function": "已解锁词汇和入口。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "vocabulary_requested"
+        ],
+        "listen": [
+          "vocab_summary_changed"
+        ],
+        "data": "VocabularySummary",
+        "links": [
+          "NAV-VOCAB"
+        ]
+      },
+      {
+        "id": "HM-07",
+        "name": "角色陪伴区",
+        "node": "PanelContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          838,
+          498,
+          926,
+          330
+        ],
+        "anchor": "TL",
+        "z": 8,
+        "function": "角色立绘、短台词和剧情提醒。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "character_interaction_requested"
+        ],
+        "listen": [
+          "character_state_changed"
+        ],
+        "data": "CharacterHomeState",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "HM-08",
+        "name": "系统状态条",
+        "node": "HBoxContainer",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          838,
+          850,
+          926,
+          76
+        ],
+        "anchor": "BL",
+        "z": 10,
+        "function": "自动保存、声音和离线状态。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "status_detail_requested"
+        ],
+        "listen": [
+          "system_state_changed"
+        ],
+        "data": "SystemStatus",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "HM-09",
+        "name": "底部导航",
+        "node": "PanelContainer",
+        "parent": "HomeScreen",
+        "rect": [
+          0,
+          968,
+          1920,
+          112
+        ],
+        "anchor": "BOTTOM_WIDE",
+        "z": 30,
+        "function": "首页、主线、复习、单词书、设置。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "home_tab_requested"
+        ],
+        "listen": [
+          "home_tab_changed"
+        ],
+        "data": "HomeNavigationState",
+        "links": [
+          "HM-04",
+          "HM-05",
+          "HM-06",
+          "OV-01"
+        ]
+      },
+      {
+        "id": "HM-10",
+        "name": "自动保存提示",
+        "node": "Label",
+        "parent": "HomeScreen/SafeAreaRoot",
+        "rect": [
+          1510,
+          114,
+          320,
+          42
+        ],
+        "anchor": "TR",
+        "z": 25,
+        "function": "保存中、已保存或失败。",
+        "show": "保存中/失败",
+        "input": "pressed on error",
+        "emit": [
+          "save_retry_requested"
+        ],
+        "listen": [
+          "save_status_changed"
+        ],
+        "data": "SaveStatus",
+        "links": [
+          "HM-08"
+        ]
+      }
+    ]
+  },
+  "chapter": {
+    "id": "SCR-CHAPTER",
+    "scene": "res://features/story/chapter_select_screen.tscn",
+    "controller": "res://features/story/chapter_select_controller.gd",
+    "view_model": "ChapterSelectViewModel",
+    "wireframe": "04_chapter.png",
+    "elements": [
+      {
+        "id": "CS-01",
+        "name": "顶部导航",
+        "node": "PanelContainer",
+        "parent": "ChapterSelectScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          96
+        ],
+        "anchor": "TOP_WIDE",
+        "z": 30,
+        "function": "返回、标题和帮助。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "back_requested",
+          "help_requested"
+        ],
+        "listen": [
+          "overlay_closed"
+        ],
+        "data": "NavigationState",
+        "links": [
+          "NAV-HOME",
+          "OV-01"
+        ]
+      },
+      {
+        "id": "CS-02",
+        "name": "章节列表",
+        "node": "ScrollContainer",
+        "parent": "ChapterSelectScreen/SafeAreaRoot",
+        "rect": [
+          48,
+          126,
+          520,
+          858
+        ],
+        "anchor": "TL",
+        "z": 10,
+        "function": "章节卡列表，支持锁定、进行中和完成。",
+        "show": "始终",
+        "input": "scroll/pressed",
+        "emit": [
+          "chapter_selected"
+        ],
+        "listen": [
+          "chapter_list_changed"
+        ],
+        "data": "ChapterList",
+        "links": [
+          "CS-03",
+          "CS-04"
+        ]
+      },
+      {
+        "id": "CS-03",
+        "name": "章节预览",
+        "node": "TextureRect",
+        "parent": "ChapterSelectScreen/SafeAreaRoot",
+        "rect": [
+          606,
+          126,
+          1266,
+          548
+        ],
+        "anchor": "TR",
+        "z": 5,
+        "function": "背景、角色和氛围预览。",
+        "show": "选中章节",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "chapter_selected"
+        ],
+        "data": "ChapterSummary.preview",
+        "links": [
+          "CS-04"
+        ]
+      },
+      {
+        "id": "CS-04",
+        "name": "章节信息",
+        "node": "PanelContainer",
+        "parent": "ChapterSelectScreen/SafeAreaRoot",
+        "rect": [
+          606,
+          696,
+          1266,
+          288
+        ],
+        "anchor": "BR",
+        "z": 12,
+        "function": "标题、目标、完成度和内容范围。",
+        "show": "选中章节",
+        "input": "PASS",
+        "emit": [],
+        "listen": [
+          "chapter_selected"
+        ],
+        "data": "ChapterSummary",
+        "links": [
+          "CS-05"
+        ]
+      },
+      {
+        "id": "CS-05",
+        "name": "进入章节",
+        "node": "Button",
+        "parent": "CS-04",
+        "rect": [
+          1450,
+          858,
+          356,
+          78
+        ],
+        "anchor": "BR",
+        "z": 14,
+        "function": "进入最近节点或显示解锁条件。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "enter_chapter_requested"
+        ],
+        "listen": [
+          "chapter_access_changed"
+        ],
+        "data": "ChapterAccess",
+        "links": [
+          "NAV-NARRATIVE"
+        ]
+      }
+    ]
+  },
+  "narrative": {
+    "id": "SCR-NARRATIVE",
+    "scene": "res://features/narrative/narrative_screen.tscn",
+    "controller": "res://features/narrative/narrative_controller.gd",
+    "view_model": "NarrativeViewModel",
+    "wireframe": "05_narrative.png",
+    "elements": [
+      {
+        "id": "NV-01",
+        "name": "背景层",
+        "node": "TextureRect",
+        "parent": "NarrativeScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "剧情背景与镜头动画。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "background_changed"
+        ],
+        "data": "NarrativeViewModel.background",
+        "links": [
+          "NV-02",
+          "NV-03",
+          "NV-04"
+        ]
+      },
+      {
+        "id": "NV-02",
+        "name": "左角色位",
+        "node": "Control",
+        "parent": "NarrativeScreen/CharacterLayer",
+        "rect": [
+          72,
+          118,
+          540,
+          742
+        ],
+        "anchor": "BL",
+        "z": 5,
+        "function": "左侧角色立绘与表情。",
+        "show": "按剧情",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "portrait_changed"
+        ],
+        "data": "PortraitState.left",
+        "links": [
+          "NV-06"
+        ]
+      },
+      {
+        "id": "NV-03",
+        "name": "中角色位",
+        "node": "Control",
+        "parent": "NarrativeScreen/CharacterLayer",
+        "rect": [
+          690,
+          82,
+          540,
+          778
+        ],
+        "anchor": "BC",
+        "z": 6,
+        "function": "中央主讲或关键角色。",
+        "show": "按剧情",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "portrait_changed"
+        ],
+        "data": "PortraitState.center",
+        "links": [
+          "NV-06"
+        ]
+      },
+      {
+        "id": "NV-04",
+        "name": "右角色位",
+        "node": "Control",
+        "parent": "NarrativeScreen/CharacterLayer",
+        "rect": [
+          1308,
+          118,
+          540,
+          742
+        ],
+        "anchor": "BR",
+        "z": 5,
+        "function": "右侧角色立绘与表情。",
+        "show": "按剧情",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "portrait_changed"
+        ],
+        "data": "PortraitState.right",
+        "links": [
+          "NV-06"
+        ]
+      },
+      {
+        "id": "NV-05",
+        "name": "顶部控制",
+        "node": "HBoxContainer",
+        "parent": "NarrativeScreen/SafeAreaRoot",
+        "rect": [
+          1470,
+          24,
+          402,
+          60
+        ],
+        "anchor": "TR",
+        "z": 30,
+        "function": "历史、自动、已读跳过和菜单。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "narrative_action_requested"
+        ],
+        "listen": [
+          "narrative_state_changed"
+        ],
+        "data": "NarrativeControlState",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "NV-06",
+        "name": "对话框",
+        "node": "PanelContainer",
+        "parent": "NarrativeScreen/SafeAreaRoot",
+        "rect": [
+          90,
+          790,
+          1740,
+          240
+        ],
+        "anchor": "BC",
+        "z": 20,
+        "function": "说话人、正文和继续提示。",
+        "show": "对话状态",
+        "input": "pressed/focus",
+        "emit": [
+          "advance_requested",
+          "text_fast_forward_requested"
+        ],
+        "listen": [
+          "dialogue_changed"
+        ],
+        "data": "DialogueLine",
+        "links": [
+          "NV-08"
+        ]
+      },
+      {
+        "id": "NV-07",
+        "name": "剧情选择",
+        "node": "VBoxContainer",
+        "parent": "NarrativeScreen/SafeAreaRoot",
+        "rect": [
+          530,
+          352,
+          860,
+          378
+        ],
+        "anchor": "C",
+        "z": 40,
+        "function": "2-4个剧情选项，提交后锁定。",
+        "show": "选择状态",
+        "input": "pressed/focus",
+        "emit": [
+          "choice_submitted"
+        ],
+        "listen": [
+          "choice_state_changed"
+        ],
+        "data": "NarrativeChoiceList",
+        "links": [
+          "NV-09"
+        ]
+      },
+      {
+        "id": "NV-08",
+        "name": "继续提示",
+        "node": "TextureRect",
+        "parent": "NV-06",
+        "rect": [
+          1740,
+          954,
+          50,
+          50
+        ],
+        "anchor": "BR",
+        "z": 23,
+        "function": "文本结束后呼吸闪烁。",
+        "show": "等待继续",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "typing_state_changed"
+        ],
+        "data": "NarrativeTypingState",
+        "links": [
+          "NV-06"
+        ]
+      },
+      {
+        "id": "NV-09",
+        "name": "剧情输入锁",
+        "node": "Control",
+        "parent": "NarrativeScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 100,
+        "function": "动画、选择提交、保存和切战斗时锁定。",
+        "show": "锁定状态",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "input_lock_changed"
+        ],
+        "data": "NarrativeLockState",
+        "links": [
+          "NV-05",
+          "NV-06",
+          "NV-07"
+        ]
+      }
+    ]
+  },
+  "vocabulary": {
+    "id": "SCR-VOCAB",
+    "scene": "res://features/vocabulary/vocabulary_screen.tscn",
+    "controller": "res://features/vocabulary/vocabulary_controller.gd",
+    "view_model": "VocabularyViewModel",
+    "wireframe": "06_vocabulary.png",
+    "elements": [
+      {
+        "id": "VB-01",
+        "name": "顶部导航与搜索",
+        "node": "PanelContainer",
+        "parent": "VocabularyScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          96
+        ],
+        "anchor": "TOP_WIDE",
+        "z": 30,
+        "function": "返回、标题、搜索和筛选。",
+        "show": "始终",
+        "input": "pressed/text",
+        "emit": [
+          "back_requested",
+          "search_changed"
+        ],
+        "listen": [
+          "filter_state_changed"
+        ],
+        "data": "VocabularyFilterState",
+        "links": [
+          "VB-02",
+          "VB-03"
+        ]
+      },
+      {
+        "id": "VB-02",
+        "name": "筛选栏",
+        "node": "PanelContainer",
+        "parent": "VocabularyScreen/SafeAreaRoot",
+        "rect": [
+          34,
+          122,
+          282,
+          842
+        ],
+        "anchor": "TL",
+        "z": 10,
+        "function": "章节、假名行、掌握与到期筛选。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "filter_changed"
+        ],
+        "listen": [
+          "filter_state_changed"
+        ],
+        "data": "VocabularyFilterState",
+        "links": [
+          "VB-03"
+        ]
+      },
+      {
+        "id": "VB-03",
+        "name": "词汇列表",
+        "node": "ScrollContainer",
+        "parent": "VocabularyScreen/SafeAreaRoot",
+        "rect": [
+          336,
+          122,
+          660,
+          842
+        ],
+        "anchor": "TL",
+        "z": 10,
+        "function": "词条、释义、状态和到期标识。",
+        "show": "始终",
+        "input": "scroll/pressed",
+        "emit": [
+          "vocab_selected"
+        ],
+        "listen": [
+          "vocab_list_changed"
+        ],
+        "data": "VocabularyList",
+        "links": [
+          "VB-04"
+        ]
+      },
+      {
+        "id": "VB-04",
+        "name": "词条详情",
+        "node": "PanelContainer",
+        "parent": "VocabularyScreen/SafeAreaRoot",
+        "rect": [
+          1018,
+          122,
+          854,
+          640
+        ],
+        "anchor": "TR",
+        "z": 10,
+        "function": "读音、释义、例句和学习状态。",
+        "show": "选中词条",
+        "input": "PASS",
+        "emit": [],
+        "listen": [
+          "vocab_selected"
+        ],
+        "data": "VocabularyDetail",
+        "links": [
+          "VB-05",
+          "VB-06",
+          "VB-07"
+        ]
+      },
+      {
+        "id": "VB-05",
+        "name": "标准音",
+        "node": "Button",
+        "parent": "VB-04",
+        "rect": [
+          1064,
+          222,
+          176,
+          66
+        ],
+        "anchor": "TL",
+        "z": 12,
+        "function": "播放标准发音。",
+        "show": "有音频",
+        "input": "pressed",
+        "emit": [
+          "play_audio_requested"
+        ],
+        "listen": [
+          "voice_state_changed"
+        ],
+        "data": "VocabularyAudio.normal",
+        "links": [
+          "AudioService"
+        ]
+      },
+      {
+        "id": "VB-06",
+        "name": "慢速音",
+        "node": "Button",
+        "parent": "VB-04",
+        "rect": [
+          1260,
+          222,
+          176,
+          66
+        ],
+        "anchor": "TL",
+        "z": 12,
+        "function": "播放独立慢速录音。",
+        "show": "有慢速音频",
+        "input": "pressed",
+        "emit": [
+          "play_slow_audio_requested"
+        ],
+        "listen": [
+          "voice_state_changed"
+        ],
+        "data": "VocabularyAudio.slow",
+        "links": [
+          "AudioService"
+        ]
+      },
+      {
+        "id": "VB-07",
+        "name": "今日复习摘要",
+        "node": "PanelContainer",
+        "parent": "VocabularyScreen/SafeAreaRoot",
+        "rect": [
+          1018,
+          790,
+          854,
+          174
+        ],
+        "anchor": "BR",
+        "z": 10,
+        "function": "到期、新词、易错词数量和开始按钮。",
+        "show": "始终",
+        "input": "pressed/focus",
+        "emit": [
+          "start_review_requested"
+        ],
+        "listen": [
+          "review_queue_changed"
+        ],
+        "data": "ReviewSummary",
+        "links": [
+          "NAV-BATTLE"
+        ]
+      }
+    ]
+  },
+  "battle": {
+    "id": "SCR-BATTLE",
+    "scene": "res://features/battle/scenes/battle_screen.tscn",
+    "controller": "res://features/battle/battle_screen_controller.gd",
+    "view_model": "BattleViewState",
+    "wireframe": "08_battle.png",
+    "elements": [
+      {
+        "id": "BT-01",
+        "name": "战斗背景",
+        "node": "TextureRect",
+        "parent": "BattleScreen/WorldLayer",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "剧情战场与环境动画。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "battle_theme_changed"
+        ],
+        "data": "BattleViewState.background",
+        "links": [
+          "BT-06",
+          "BT-09"
+        ]
+      },
+      {
+        "id": "BT-02",
+        "name": "玩家HUD",
+        "node": "PanelContainer",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          24,
+          18,
+          500,
+          88
+        ],
+        "anchor": "TL",
+        "z": 30,
+        "function": "头像、心音和音盾。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "player_status_requested"
+        ],
+        "listen": [
+          "player_state_changed"
+        ],
+        "data": "BattleViewState.player",
+        "links": [
+          "BT-03"
+        ]
+      },
+      {
+        "id": "BT-03",
+        "name": "玩家状态列",
+        "node": "VBoxContainer",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          24,
+          126,
+          280,
+          230
+        ],
+        "anchor": "TL",
+        "z": 30,
+        "function": "最多5个状态图标。",
+        "show": "有状态",
+        "input": "pressed",
+        "emit": [
+          "status_effect_requested"
+        ],
+        "listen": [
+          "player_state_changed"
+        ],
+        "data": "BattleViewState.player_statuses",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "BT-04",
+        "name": "共鸣计量",
+        "node": "Control",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          760,
+          16,
+          400,
+          72
+        ],
+        "anchor": "TC",
+        "z": 30,
+        "function": "0-5层资源显示；不绑定卡牌效果。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "resonance_detail_requested"
+        ],
+        "listen": [
+          "resonance_changed"
+        ],
+        "data": "BattleViewState.resonance",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "BT-05",
+        "name": "战斗顶部功能",
+        "node": "HBoxContainer",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1608,
+          18,
+          264,
+          64
+        ],
+        "anchor": "TR",
+        "z": 30,
+        "function": "帮助、词条说明、暂停。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "battle_overlay_requested",
+          "pause_requested"
+        ],
+        "listen": [
+          "overlay_closed"
+        ],
+        "data": "BattleActionState",
+        "links": [
+          "BP-01",
+          "OV-01"
+        ]
+      },
+      {
+        "id": "BT-06",
+        "name": "玩家表现区",
+        "node": "Control",
+        "parent": "BattleScreen/WorldLayer",
+        "rect": [
+          92,
+          276,
+          520,
+          430
+        ],
+        "anchor": "BL",
+        "z": 10,
+        "function": "待机、施法、受击和胜利。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [
+          "visual_event_completed"
+        ],
+        "listen": [
+          "player_visual_requested"
+        ],
+        "data": "BattleVisualState.player",
+        "links": [
+          "FB-01"
+        ]
+      },
+      {
+        "id": "BT-07",
+        "name": "伙伴表现区",
+        "node": "Control",
+        "parent": "BattleScreen/WorldLayer",
+        "rect": [
+          32,
+          604,
+          230,
+          132
+        ],
+        "anchor": "BL",
+        "z": 15,
+        "function": "伙伴待机与短反馈。",
+        "show": "有伙伴",
+        "input": "pressed",
+        "emit": [
+          "companion_requested"
+        ],
+        "listen": [
+          "companion_state_changed"
+        ],
+        "data": "BattleViewState.companion",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "BT-08",
+        "name": "敌人HUD",
+        "node": "PanelContainer",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1240,
+          112,
+          610,
+          96
+        ],
+        "anchor": "TR",
+        "z": 30,
+        "function": "名称、生命、音障和阶段。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "enemy_status_requested"
+        ],
+        "listen": [
+          "enemy_state_changed"
+        ],
+        "data": "BattleViewState.enemy",
+        "links": [
+          "BT-09",
+          "BT-10"
+        ]
+      },
+      {
+        "id": "BT-09",
+        "name": "敌人表现区",
+        "node": "Control",
+        "parent": "BattleScreen/WorldLayer",
+        "rect": [
+          1290,
+          246,
+          520,
+          370
+        ],
+        "anchor": "BR",
+        "z": 10,
+        "function": "待机、攻击、受击和阶段表现。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [
+          "visual_event_completed"
+        ],
+        "listen": [
+          "enemy_visual_requested"
+        ],
+        "data": "BattleVisualState.enemy",
+        "links": [
+          "FB-01"
+        ]
+      },
+      {
+        "id": "BT-10",
+        "name": "敌人意图",
+        "node": "PanelContainer",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1390,
+          576,
+          420,
+          126
+        ],
+        "anchor": "CR",
+        "z": 30,
+        "function": "下一行动摘要并可展开。",
+        "show": "规划/敌人回合",
+        "input": "pressed",
+        "emit": [
+          "enemy_intent_requested"
+        ],
+        "listen": [
+          "enemy_intent_changed"
+        ],
+        "data": "BattleViewState.enemy_intent",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "BT-11",
+        "name": "通用行动队列",
+        "node": "PanelContainer",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          632,
+          620,
+          656,
+          92
+        ],
+        "anchor": "BC",
+        "z": 35,
+        "function": "3个通用行动槽，不定义卡牌类型。",
+        "show": "规划阶段",
+        "input": "drop/pressed",
+        "emit": [
+          "action_item_queued",
+          "action_item_recalled"
+        ],
+        "listen": [
+          "queue_changed",
+          "phase_changed"
+        ],
+        "data": "BattleViewState.queued_actions",
+        "links": [
+          "BT-14",
+          "BT-16",
+          "BT-18"
+        ]
+      },
+      {
+        "id": "BT-12",
+        "name": "行动资源",
+        "node": "Control",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          32,
+          820,
+          152,
+          152
+        ],
+        "anchor": "BL",
+        "z": 35,
+        "function": "当前与最大通用行动资源。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "energy_detail_requested"
+        ],
+        "listen": [
+          "energy_changed"
+        ],
+        "data": "BattleViewState.energy",
+        "links": [
+          "BT-14"
+        ]
+      },
+      {
+        "id": "BT-13",
+        "name": "抽取区",
+        "node": "Button",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          202,
+          900,
+          94,
+          132
+        ],
+        "anchor": "BL",
+        "z": 35,
+        "function": "剩余行动项和浏览入口。",
+        "show": "规划阶段",
+        "input": "pressed/long_press",
+        "emit": [
+          "draw_pile_requested"
+        ],
+        "listen": [
+          "hand_changed"
+        ],
+        "data": "BattleViewState.draw_count",
+        "links": [
+          "BT-14",
+          "BT-21"
+        ]
+      },
+      {
+        "id": "BT-14",
+        "name": "行动项容器",
+        "node": "Control",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          304,
+          742,
+          1250,
+          320
+        ],
+        "anchor": "BC",
+        "z": 40,
+        "function": "0-8个ActionItemView，选择、拖拽和详情。",
+        "show": "规划阶段",
+        "input": "pressed/drag/long_press",
+        "emit": [
+          "hand_item_selected",
+          "hand_item_dragged",
+          "action_detail_requested"
+        ],
+        "listen": [
+          "hand_changed",
+          "phase_changed"
+        ],
+        "data": "BattleViewState.hand_items",
+        "links": [
+          "BT-11",
+          "BT-16",
+          "BT-21"
+        ]
+      },
+      {
+        "id": "BT-15",
+        "name": "弃置区",
+        "node": "Button",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1572,
+          900,
+          94,
+          132
+        ],
+        "anchor": "BR",
+        "z": 35,
+        "function": "已使用行动项和浏览入口。",
+        "show": "规划阶段",
+        "input": "pressed/long_press",
+        "emit": [
+          "discard_pile_requested"
+        ],
+        "listen": [
+          "hand_changed"
+        ],
+        "data": "BattleViewState.discard_count",
+        "links": [
+          "BT-14",
+          "BT-21"
+        ]
+      },
+      {
+        "id": "BT-16",
+        "name": "确认行动",
+        "node": "Button",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1688,
+          746,
+          184,
+          82
+        ],
+        "anchor": "BR",
+        "z": 50,
+        "function": "队列合法后进入题目。",
+        "show": "规划阶段",
+        "input": "pressed",
+        "emit": [
+          "confirm_actions_requested"
+        ],
+        "listen": [
+          "queue_changed",
+          "phase_changed"
+        ],
+        "data": "can_confirm",
+        "links": [
+          "QS-01"
+        ]
+      },
+      {
+        "id": "BT-17",
+        "name": "结束回合",
+        "node": "Button",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1688,
+          842,
+          184,
+          82
+        ],
+        "anchor": "BR",
+        "z": 50,
+        "function": "反馈完成后请求结束回合。",
+        "show": "可结束回合",
+        "input": "pressed",
+        "emit": [
+          "end_turn_requested"
+        ],
+        "listen": [
+          "phase_changed"
+        ],
+        "data": "can_end_turn",
+        "links": []
+      },
+      {
+        "id": "BT-18",
+        "name": "撤回行动",
+        "node": "Button",
+        "parent": "BattleScreen/SafeAreaRoot",
+        "rect": [
+          1688,
+          938,
+          184,
+          60
+        ],
+        "anchor": "BR",
+        "z": 50,
+        "function": "撤回最后排队行动项。",
+        "show": "规划且队列非空",
+        "input": "pressed",
+        "emit": [
+          "recall_last_action_requested"
+        ],
+        "listen": [
+          "queue_changed"
+        ],
+        "data": "can_recall",
+        "links": [
+          "BT-11",
+          "BT-14"
+        ]
+      },
+      {
+        "id": "BT-19",
+        "name": "题目入口",
+        "node": "Control",
+        "parent": "BattleScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 100,
+        "function": "QUESTION阶段显示QuestionOverlay。",
+        "show": "题目阶段",
+        "input": "动态",
+        "emit": [
+          "answer_submitted"
+        ],
+        "listen": [
+          "question_state_changed"
+        ],
+        "data": "QuestionViewState",
+        "links": [
+          "QS-01"
+        ]
+      },
+      {
+        "id": "BT-20",
+        "name": "反馈入口",
+        "node": "Control",
+        "parent": "BattleScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 150,
+        "function": "正确、错误和资源变化反馈。",
+        "show": "反馈阶段",
+        "input": "动态",
+        "emit": [
+          "feedback_completed"
+        ],
+        "listen": [
+          "feedback_state_changed"
+        ],
+        "data": "FeedbackViewState",
+        "links": [
+          "FB-01"
+        ]
+      },
+      {
+        "id": "BT-21",
+        "name": "详情入口",
+        "node": "Control",
+        "parent": "BattleScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 180,
+        "function": "行动项、状态和意图详情。",
+        "show": "详情打开",
+        "input": "scroll/close",
+        "emit": [
+          "detail_closed"
+        ],
+        "listen": [
+          "detail_state_changed"
+        ],
+        "data": "DetailViewState",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "BT-22",
+        "name": "战斗输入锁",
+        "node": "Control",
+        "parent": "BattleScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 500,
+        "function": "动画、保存和结算期间阻止输入。",
+        "show": "锁定状态",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "battle_input_lock_changed"
+        ],
+        "data": "BattleLockState",
+        "links": [
+          "BT-02",
+          "BT-18"
+        ]
+      }
+    ]
+  },
+  "question": {
+    "id": "SCR-QUESTION",
+    "scene": "res://features/battle/ui/question_overlay.tscn",
+    "controller": "res://features/battle/question_controller.gd",
+    "view_model": "QuestionViewState",
+    "wireframe": "09_question.png",
+    "elements": [
+      {
+        "id": "QS-01",
+        "name": "题目遮罩",
+        "node": "ColorRect",
+        "parent": "QuestionOverlay",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "降低战场干扰并阻断底层输入。",
+        "show": "题目激活",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "question_state_changed"
+        ],
+        "data": "QuestionViewState",
+        "links": [
+          "QS-02"
+        ]
+      },
+      {
+        "id": "QS-02",
+        "name": "题目主面板",
+        "node": "PanelContainer",
+        "parent": "QuestionOverlay/SafeAreaRoot",
+        "rect": [
+          536,
+          144,
+          848,
+          458
+        ],
+        "anchor": "TC",
+        "z": 10,
+        "function": "题干、目标、答案和音频。",
+        "show": "题目激活",
+        "input": "PASS",
+        "emit": [],
+        "listen": [
+          "question_state_changed"
+        ],
+        "data": "QuestionViewState",
+        "links": [
+          "QS-03",
+          "QS-04",
+          "QS-05",
+          "QS-06"
+        ]
+      },
+      {
+        "id": "QS-03",
+        "name": "正常播放",
+        "node": "Button",
+        "parent": "QS-02",
+        "rect": [
+          1218,
+          166,
+          72,
+          72
+        ],
+        "anchor": "TR",
+        "z": 14,
+        "function": "播放标准音。",
+        "show": "有标准音",
+        "input": "pressed",
+        "emit": [
+          "play_normal_requested"
+        ],
+        "listen": [
+          "voice_state_changed"
+        ],
+        "data": "QuestionAudio.normal",
+        "links": [
+          "AudioService"
+        ]
+      },
+      {
+        "id": "QS-04",
+        "name": "慢速播放",
+        "node": "Button",
+        "parent": "QS-02",
+        "rect": [
+          1302,
+          166,
+          54,
+          72
+        ],
+        "anchor": "TR",
+        "z": 14,
+        "function": "播放慢速并记录assist_flag。",
+        "show": "允许辅助且有音频",
+        "input": "pressed",
+        "emit": [
+          "play_slow_requested"
+        ],
+        "listen": [
+          "voice_state_changed",
+          "assist_state_changed"
+        ],
+        "data": "QuestionAudio.slow",
+        "links": [
+          "AudioService",
+          "QS-07"
+        ]
+      },
+      {
+        "id": "QS-05",
+        "name": "目标显示区",
+        "node": "Control",
+        "parent": "QS-02",
+        "rect": [
+          642,
+          238,
+          636,
+          110
+        ],
+        "anchor": "TC",
+        "z": 12,
+        "function": "假名、图片、释义或听音空态。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "question_state_changed"
+        ],
+        "data": "QuestionTargetView",
+        "links": [
+          "QS-06"
+        ]
+      },
+      {
+        "id": "QS-06",
+        "name": "答案/输入区",
+        "node": "Control",
+        "parent": "QS-02",
+        "rect": [
+          592,
+          378,
+          736,
+          170
+        ],
+        "anchor": "C",
+        "z": 14,
+        "function": "选择、文本输入或排序模板。",
+        "show": "始终",
+        "input": "pressed/text/drag",
+        "emit": [
+          "answer_selected",
+          "input_changed",
+          "answer_submitted"
+        ],
+        "listen": [
+          "question_state_changed"
+        ],
+        "data": "QuestionInputViewState",
+        "links": [
+          "QS-08"
+        ]
+      },
+      {
+        "id": "QS-07",
+        "name": "辅助状态",
+        "node": "Label",
+        "parent": "QS-02",
+        "rect": [
+          584,
+          554,
+          520,
+          32
+        ],
+        "anchor": "BL",
+        "z": 15,
+        "function": "显示已使用辅助，不使用负面评价。",
+        "show": "使用辅助后",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "assist_state_changed"
+        ],
+        "data": "QuestionAssistState",
+        "links": [
+          "QS-04"
+        ]
+      },
+      {
+        "id": "QS-08",
+        "name": "题目输入锁",
+        "node": "Control",
+        "parent": "QuestionOverlay",
+        "rect": [
+          536,
+          144,
+          848,
+          458
+        ],
+        "anchor": "C",
+        "z": 100,
+        "function": "提交后立即锁定，防止重复答案。",
+        "show": "已提交/结算中",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "answer_submission_state_changed"
+        ],
+        "data": "QuestionLockState",
+        "links": [
+          "QS-06"
+        ]
+      }
+    ]
+  },
+  "feedback": {
+    "id": "SCR-FEEDBACK",
+    "scene": "res://features/battle/ui/feedback_overlay.tscn",
+    "controller": "res://features/battle/feedback_controller.gd",
+    "view_model": "FeedbackViewState",
+    "wireframe": "10_feedback.png",
+    "elements": [
+      {
+        "id": "FB-01",
+        "name": "世界特效层",
+        "node": "Control",
+        "parent": "FeedbackOverlay",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "轨迹、施法、受击和错误魔法。",
+        "show": "反馈阶段",
+        "input": "IGNORE",
+        "emit": [
+          "vfx_completed"
+        ],
+        "listen": [
+          "feedback_state_changed"
+        ],
+        "data": "FeedbackVfxState",
+        "links": [
+          "BT-06",
+          "BT-09"
+        ]
+      },
+      {
+        "id": "FB-02",
+        "name": "正确结果条",
+        "node": "PanelContainer",
+        "parent": "FeedbackOverlay/SafeAreaRoot",
+        "rect": [
+          596,
+          610,
+          728,
+          76
+        ],
+        "anchor": "BC",
+        "z": 20,
+        "function": "正确答案和简短鼓励。",
+        "show": "正确反馈",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "feedback_state_changed"
+        ],
+        "data": "FeedbackCorrectView",
+        "links": [
+          "FB-05"
+        ]
+      },
+      {
+        "id": "FB-03",
+        "name": "纠音面板",
+        "node": "PanelContainer",
+        "parent": "FeedbackOverlay/SafeAreaRoot",
+        "rect": [
+          540,
+          594,
+          840,
+          148
+        ],
+        "anchor": "BC",
+        "z": 20,
+        "function": "玩家选择、正确答案和区分提示。",
+        "show": "错误反馈",
+        "input": "PASS",
+        "emit": [],
+        "listen": [
+          "feedback_state_changed"
+        ],
+        "data": "FeedbackErrorView",
+        "links": [
+          "FB-04",
+          "FB-05"
+        ]
+      },
+      {
+        "id": "FB-04",
+        "name": "再听一次",
+        "node": "Button",
+        "parent": "FB-03",
+        "rect": [
+          1160,
+          674,
+          180,
+          54
+        ],
+        "anchor": "BR",
+        "z": 22,
+        "function": "重播标准音，不重新提交。",
+        "show": "错误且有音频",
+        "input": "pressed",
+        "emit": [
+          "feedback_replay_requested"
+        ],
+        "listen": [
+          "voice_state_changed"
+        ],
+        "data": "FeedbackAudio",
+        "links": [
+          "AudioService"
+        ]
+      },
+      {
+        "id": "FB-05",
+        "name": "继续",
+        "node": "Button",
+        "parent": "FeedbackOverlay/SafeAreaRoot",
+        "rect": [
+          900,
+          674,
+          240,
+          54
+        ],
+        "anchor": "BC",
+        "z": 22,
+        "function": "结束反馈并请求下一阶段。",
+        "show": "反馈可结束",
+        "input": "pressed",
+        "emit": [
+          "feedback_completed"
+        ],
+        "listen": [
+          "feedback_state_changed"
+        ],
+        "data": "can_continue",
+        "links": [
+          "BT-20"
+        ]
+      },
+      {
+        "id": "FB-06",
+        "name": "资源浮字",
+        "node": "Control",
+        "parent": "FeedbackOverlay",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 10,
+        "function": "心音、音盾、资源和敌人生命变化。",
+        "show": "有变化",
+        "input": "IGNORE",
+        "emit": [
+          "counter_animation_completed"
+        ],
+        "listen": [
+          "resource_delta_received"
+        ],
+        "data": "ResourceDeltaQueue",
+        "links": [
+          "BT-02",
+          "BT-08",
+          "BT-12"
+        ]
+      },
+      {
+        "id": "FB-07",
+        "name": "反馈输入锁",
+        "node": "Control",
+        "parent": "FeedbackOverlay",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 100,
+        "function": "动画期间只允许白名单按钮。",
+        "show": "反馈动画中",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "feedback_lock_changed"
+        ],
+        "data": "FeedbackLockState",
+        "links": [
+          "FB-04",
+          "FB-05"
+        ]
+      }
+    ]
+  },
+  "pause": {
+    "id": "SCR-PAUSE",
+    "scene": "res://features/battle/ui/battle_pause_overlay.tscn",
+    "controller": "res://features/battle/battle_pause_controller.gd",
+    "view_model": "PauseViewState",
+    "wireframe": "11_battle_pause.png",
+    "elements": [
+      {
+        "id": "BP-01",
+        "name": "暂停遮罩",
+        "node": "ColorRect",
+        "parent": "BattlePauseOverlay",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "阻止底层输入并降低亮度。",
+        "show": "暂停",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "pause_state_changed"
+        ],
+        "data": "PauseViewState",
+        "links": [
+          "BP-02"
+        ]
+      },
+      {
+        "id": "BP-02",
+        "name": "暂停面板",
+        "node": "PanelContainer",
+        "parent": "BattlePauseOverlay/SafeAreaRoot",
+        "rect": [
+          600,
+          170,
+          720,
+          740
+        ],
+        "anchor": "C",
+        "z": 10,
+        "function": "摘要、继续、设置、重开和放弃。",
+        "show": "暂停",
+        "input": "PASS",
+        "emit": [
+          "resume_requested",
+          "settings_requested",
+          "restart_requested",
+          "abandon_requested"
+        ],
+        "listen": [
+          "pause_state_changed"
+        ],
+        "data": "PauseViewState",
+        "links": [
+          "OV-01",
+          "NAV-NARRATIVE"
+        ]
+      }
+    ]
+  },
+  "result": {
+    "id": "SCR-RESULT",
+    "scene": "res://features/battle/ui/battle_result_screen.tscn",
+    "controller": "res://features/battle/battle_result_controller.gd",
+    "view_model": "BattleResultViewState",
+    "wireframe": "12_battle_result.png",
+    "elements": [
+      {
+        "id": "BR-01",
+        "name": "结果背景",
+        "node": "TextureRect",
+        "parent": "BattleResultScreen",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 0,
+        "function": "结果场景和角色姿态。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "result_state_changed"
+        ],
+        "data": "BattleResultViewState.background",
+        "links": [
+          "BR-02",
+          "BR-03",
+          "BR-04"
+        ]
+      },
+      {
+        "id": "BR-02",
+        "name": "结果标题",
+        "node": "Label",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          620,
+          72,
+          680,
+          86
+        ],
+        "anchor": "TC",
+        "z": 20,
+        "function": "剧情化标题，不使用S/A/B/C评级。",
+        "show": "始终",
+        "input": "IGNORE",
+        "emit": [],
+        "listen": [
+          "result_state_changed"
+        ],
+        "data": "BattleResultViewState.title",
+        "links": []
+      },
+      {
+        "id": "BR-03",
+        "name": "学习摘要",
+        "node": "PanelContainer",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          240,
+          218,
+          640,
+          492
+        ],
+        "anchor": "TL",
+        "z": 10,
+        "function": "题目、独立正确、辅助正确和错词。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "vocab_detail_requested"
+        ],
+        "listen": [
+          "result_state_changed"
+        ],
+        "data": "LearningSummary",
+        "links": [
+          "BR-05"
+        ]
+      },
+      {
+        "id": "BR-04",
+        "name": "战斗摘要",
+        "node": "PanelContainer",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          1040,
+          218,
+          640,
+          492
+        ],
+        "anchor": "TR",
+        "z": 10,
+        "function": "回合、资源和行动项使用数量。",
+        "show": "始终",
+        "input": "pressed",
+        "emit": [
+          "battle_detail_requested"
+        ],
+        "listen": [
+          "result_state_changed"
+        ],
+        "data": "BattleSummary",
+        "links": []
+      },
+      {
+        "id": "BR-05",
+        "name": "重点词条",
+        "node": "PanelContainer",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          240,
+          748,
+          1440,
+          126
+        ],
+        "anchor": "BC",
+        "z": 12,
+        "function": "最多3个重点词，可播放发音。",
+        "show": "有重点词",
+        "input": "pressed",
+        "emit": [
+          "result_vocab_action"
+        ],
+        "listen": [
+          "result_state_changed"
+        ],
+        "data": "LearningSummary.focus_words",
+        "links": [
+          "AudioService"
+        ]
+      },
+      {
+        "id": "BR-06",
+        "name": "立即复习",
+        "node": "Button",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          760,
+          916,
+          400,
+          76
+        ],
+        "anchor": "BC",
+        "z": 20,
+        "function": "进入本场错词短复习。",
+        "show": "有错词",
+        "input": "pressed",
+        "emit": [
+          "review_mistakes_requested"
+        ],
+        "listen": [
+          "save_completed"
+        ],
+        "data": "LearningSummary",
+        "links": [
+          "NAV-BATTLE"
+        ]
+      },
+      {
+        "id": "BR-07",
+        "name": "继续剧情",
+        "node": "Button",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          1240,
+          916,
+          440,
+          76
+        ],
+        "anchor": "BR",
+        "z": 20,
+        "function": "保存成功后恢复剧情。",
+        "show": "保存成功后启用",
+        "input": "pressed",
+        "emit": [
+          "continue_story_requested"
+        ],
+        "listen": [
+          "save_status_changed"
+        ],
+        "data": "StoryResumePayload",
+        "links": [
+          "NAV-NARRATIVE"
+        ]
+      },
+      {
+        "id": "BR-08",
+        "name": "保存状态",
+        "node": "Label",
+        "parent": "BattleResultScreen/SafeAreaRoot",
+        "rect": [
+          1450,
+          174,
+          230,
+          36
+        ],
+        "anchor": "TR",
+        "z": 22,
+        "function": "保存中、成功或失败。",
+        "show": "保存中/失败",
+        "input": "pressed on error",
+        "emit": [
+          "save_retry_requested"
+        ],
+        "listen": [
+          "save_status_changed"
+        ],
+        "data": "SaveStatus",
+        "links": [
+          "BR-07"
+        ]
+      }
+    ]
+  },
+  "overlay": {
+    "id": "SCR-OVERLAY",
+    "scene": "res://app/shared/common_overlay_layer.tscn",
+    "controller": "res://app/shared/overlay_controller.gd",
+    "view_model": "OverlayViewModel",
+    "wireframe": "07_common_overlay.png",
+    "elements": [
+      {
+        "id": "OV-01",
+        "name": "模态遮罩",
+        "node": "ColorRect",
+        "parent": "CommonOverlayLayer",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 900,
+        "function": "阻止底层输入。",
+        "show": "模态栈非空",
+        "input": "STOP",
+        "emit": [
+          "modal_outside_pressed"
+        ],
+        "listen": [
+          "modal_state_changed"
+        ],
+        "data": "modal_stack",
+        "links": [
+          "OV-02"
+        ]
+      },
+      {
+        "id": "OV-02",
+        "name": "模态容器",
+        "node": "PanelContainer",
+        "parent": "CommonOverlayLayer",
+        "rect": [
+          560,
+          220,
+          800,
+          640
+        ],
+        "anchor": "C",
+        "z": 910,
+        "function": "公告、帮助、确认、设置和错误。",
+        "show": "模态栈非空",
+        "input": "PASS",
+        "emit": [
+          "modal_action",
+          "modal_close_requested"
+        ],
+        "listen": [
+          "modal_state_changed"
+        ],
+        "data": "OverlayPayload",
+        "links": [
+          "OV-01"
+        ]
+      },
+      {
+        "id": "OV-03",
+        "name": "Toast容器",
+        "node": "VBoxContainer",
+        "parent": "CommonOverlayLayer",
+        "rect": [
+          1410,
+          118,
+          414,
+          360
+        ],
+        "anchor": "TR",
+        "z": 950,
+        "function": "成功、失败、保存和网络提示，最多3条。",
+        "show": "有Toast",
+        "input": "pressed",
+        "emit": [
+          "toast_dismissed"
+        ],
+        "listen": [
+          "toast_pushed"
+        ],
+        "data": "ToastQueue",
+        "links": []
+      },
+      {
+        "id": "OV-04",
+        "name": "场景过渡层",
+        "node": "ColorRect",
+        "parent": "CommonOverlayLayer",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 1000,
+        "function": "淡入淡出与加载。",
+        "show": "切场景",
+        "input": "STOP",
+        "emit": [
+          "transition_finished"
+        ],
+        "listen": [
+          "transition_requested"
+        ],
+        "data": "SceneTransitionState",
+        "links": [
+          "SceneRouter"
+        ]
+      },
+      {
+        "id": "OV-05",
+        "name": "全局输入锁",
+        "node": "Control",
+        "parent": "CommonOverlayLayer",
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "anchor": "FULL",
+        "z": 1100,
+        "function": "保存、加载和关键操作期间阻止输入。",
+        "show": "全局锁定",
+        "input": "STOP",
+        "emit": [],
+        "listen": [
+          "global_lock_changed"
+        ],
+        "data": "GlobalLockState",
+        "links": [
+          "所有界面"
+        ]
+      }
+    ]
+  }
+}

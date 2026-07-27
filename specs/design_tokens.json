@@ -1,0 +1,72 @@
+{
+  "base_resolution": {
+    "width": 1920,
+    "height": 1080,
+    "orientation": "landscape"
+  },
+  "safe_area": {
+    "left": 48,
+    "top": 32,
+    "right": 1872,
+    "bottom": 1048
+  },
+  "colors": {
+    "background_primary": "#0B1536",
+    "background_secondary": "#101B43",
+    "panel_primary": "#152143",
+    "panel_secondary": "#1B294D",
+    "accent_cyan": "#50C5BC",
+    "accent_purple": "#806CE9",
+    "accent_gold": "#F2BD4A",
+    "text_primary": "#F6F7FC",
+    "text_secondary": "#AAB4CD",
+    "success": "#55D6B1",
+    "warning": "#F2BD4A",
+    "danger": "#E66D7A",
+    "disabled": "#69728F",
+    "focus_outline": "#64E7D8"
+  },
+  "spacing": {
+    "xs": 8,
+    "s": 16,
+    "m": 24,
+    "l": 32,
+    "xl": 48,
+    "xxl": 64
+  },
+  "radius": {
+    "small": 8,
+    "medium": 16,
+    "large": 24
+  },
+  "typography": {
+    "display": 64,
+    "h1": 48,
+    "h2": 36,
+    "h3": 30,
+    "body": 28,
+    "small": 22,
+    "caption": 18,
+    "fallback": [
+      "Noto Sans CJK SC",
+      "Noto Sans CJK JP"
+    ]
+  },
+  "motion": {
+    "button": 0.15,
+    "panel": 0.24,
+    "scene_transition": 0.35,
+    "narrative_character": 0.45,
+    "feedback_min": 0.8
+  },
+  "touch": {
+    "minimum": [
+      64,
+      64
+    ],
+    "primary_recommended": [
+      88,
+      64
+    ]
+  }
+}
