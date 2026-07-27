@@ -1,16 +1,16 @@
 extends RefCounted
 class_name UIFactory
 
-const INK := Color("#F1F4FF")
-const MUTED := Color("#A7B0C9")
-const NIGHT := Color("#0B1024")
-const SURFACE := Color("#19213E")
-const SURFACE_2 := Color("#222B4C")
-const VIOLET := Color("#8276E8")
-const MINT := Color("#56D7C4")
-const CORAL := Color("#FF8E87")
-const GOLD := Color("#F4C76D")
-const DANGER := Color("#FF6978")
+const INK := DesignTokens.TEXT_PRIMARY
+const MUTED := DesignTokens.TEXT_SECONDARY
+const NIGHT := DesignTokens.BACKGROUND_PRIMARY
+const SURFACE := DesignTokens.PANEL_PRIMARY
+const SURFACE_2 := DesignTokens.PANEL_SECONDARY
+const VIOLET := DesignTokens.ACCENT_PURPLE
+const MINT := DesignTokens.ACCENT_CYAN
+const CORAL := DesignTokens.DANGER
+const GOLD := DesignTokens.ACCENT_GOLD
+const DANGER := DesignTokens.DANGER
 
 
 static func full_rect(control: Control) -> Control:

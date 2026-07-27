@@ -7,8 +7,9 @@
 ## V6.0 实施状态
 
 - [x] C00 工程初始化：规范入库、Godot 4.7.1、Compatibility、1920×1080、Theme、测试入口和无插件验收。
-- [ ] C01 设计 Token 与基础组件。
-- 后续任务不得跨过当前未完成任务提前实现。
+- [x] C01 设计 Token 与基础组件：唯一运行时 Token、Panel、按钮五态、Tooltip、Loading/Empty/Error、独立预览和自动验收。
+- [ ] C02 CommonOverlayLayer。
+- 后续任务不得跨过 C02 提前实现。
 
 ## 当前状态
 
@@ -43,6 +44,7 @@
 ## 验证结果
 
 - `tests/c00_project_setup_test.tscn`：`C00_PROJECT_SETUP_OK`。
+- `tests/c01_design_system_test.tscn`：`C01_DESIGN_SYSTEM_OK`。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -52,3 +54,4 @@
 - Windows Release EXE 独立启动并进入首页：通过。
 - V5.0.0 ZIP 清单和 SHA-256 校验：通过。
 - 实际渲染：1920×1080、2160×1080、2340×1080、1920×1200、1440×1080 均完成；接近 4:3 的首页与战斗界面已人工检查，无核心操作裁切。
+- C01 独立预览：1920×1080 实际渲染通过；1280×720、2400×1080 无错误运行。
