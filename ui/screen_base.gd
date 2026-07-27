@@ -50,11 +50,9 @@ func _background_variant() -> int:
 
 
 func _focus_default() -> void:
-	var nodes := find_children("*", "Button", true, false)
-	for node in nodes:
-		if node is Button and node.visible and not node.disabled:
-			node.grab_focus()
-			return
+	var target := InputFocusPolicy.first_focusable(self)
+	if target != null:
+		target.grab_focus()
 
 
 func emit_navigation(route: StringName, payload: Dictionary = {}) -> void:

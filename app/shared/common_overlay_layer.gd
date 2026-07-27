@@ -313,35 +313,16 @@ func _clear_modal_content() -> void:
 func _configure_focus_trap() -> void:
 	if not is_modal_open():
 		return
-	var focusable: Array[Control] = []
-	var candidates := modal_panel.find_children("*", "Control", true, false)
-	for node: Node in candidates:
-		var control := node as Control
-		if control == null or control.focus_mode == Control.FOCUS_NONE:
-			continue
-		if not control.is_visible_in_tree():
-			continue
-		if control is BaseButton and control.disabled:
-			continue
-		focusable.append(control)
+	var focusable := InputFocusPolicy.link_focus_cycle(modal_panel)
 	if focusable.is_empty():
 		return
-
-	for index: int in range(focusable.size()):
-		var control := focusable[index]
-		var previous := focusable[posmod(index - 1, focusable.size())]
-		var next := focusable[(index + 1) % focusable.size()]
-		control.focus_previous = control.get_path_to(previous)
-		control.focus_next = control.get_path_to(next)
-		control.focus_neighbor_top = control.get_path_to(previous)
-		control.focus_neighbor_bottom = control.get_path_to(next)
 
 
 func _focus_modal_default() -> void:
 	if not is_modal_open():
 		return
 	var close_button := modal_panel.find_child("ModalCloseButton", true, false) as Button
-	if close_button != null and close_button.is_visible_in_tree():
+	if InputFocusPolicy.is_focus_candidate(close_button):
 		close_button.grab_focus()
 
 
@@ -351,10 +332,7 @@ func _restore_background_focus() -> void:
 	var target := _focus_restore.get_ref() as Control
 	_focus_restore = null
 	if (
-		target != null
-		and is_instance_valid(target)
-		and target.is_visible_in_tree()
-		and target.focus_mode != Control.FOCUS_NONE
+		InputFocusPolicy.is_focus_candidate(target)
 	):
 		target.grab_focus()
 

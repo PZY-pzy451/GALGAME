@@ -15,6 +15,7 @@ var _built := false
 var _drag_origin_position := Vector2.ZERO
 var _drag_origin_rotation := 0.0
 var _drag_active := false
+var _active_pointer_id := -1
 
 
 func _ready() -> void:
@@ -90,11 +91,18 @@ func _refresh() -> void:
 func _on_gui_input(event: InputEvent) -> void:
 	if not view_model.is_enabled:
 		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
+	if InputFocusPolicy.is_primary_pointer_event(event):
+		var pointer := InputFocusPolicy.pointer_id(event)
+		if InputFocusPolicy.is_pointer_pressed(event):
+			if _active_pointer_id != -1:
+				return
+			_active_pointer_id = pointer
 			_press_started_ms = Time.get_ticks_msec()
 			accept_event()
 		else:
+			if _active_pointer_id != pointer:
+				return
+			_active_pointer_id = -1
 			var held_ms := Time.get_ticks_msec() - _press_started_ms
 			if held_ms >= 450:
 				detail_requested.emit(view_model.item_id)

@@ -40,7 +40,10 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 
 
 func _on_gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if (
+		InputFocusPolicy.is_primary_pointer_event(event)
+		and InputFocusPolicy.is_pointer_pressed(event)
+	):
 		slot_pressed.emit(slot_index)
 		accept_event()
 	elif event.is_action_pressed("ui_accept"):

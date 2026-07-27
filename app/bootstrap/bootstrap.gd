@@ -305,6 +305,6 @@ func _extract_route_payload(entry: Dictionary) -> Dictionary:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_pause"):
+	if InputFocusPolicy.is_back_event(event):
 		get_viewport().set_input_as_handled()
 		SceneRouter.back()

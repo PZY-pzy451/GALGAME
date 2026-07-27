@@ -1,5 +1,20 @@
 # Codex Changelog
 
+## C16 — 输入与响应式（2026-07-27）
+
+- 新增统一 `InputFocusPolicy`，集中处理鼠标、触摸、键盘/手柄确认与 Android 返回键语义。
+- 页面默认焦点和 CommonOverlay 焦点环统一跳过隐藏、禁用及不可聚焦控件，关闭模态时也只恢复到仍然有效的焦点目标。
+- ActionItem 点击、长按详情与 ActionSlot 点击支持 `InputEventMouseButton` 和 `InputEventScreenTouch` 同语义，并用触点 ID 阻止交叉释放。
+- 新增 `ResponsiveLayout`，明确 1920×1080、`canvas_items + expand` 与 48/32 SafeArea 的窗口映射契约。
+- 增加 `tests/c16_input_responsive_test.tscn`，覆盖 1920×1080、2160×1080、2400×1080、1920×1200、1440×1080、1280×720 六种画幅。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- 六种实际启动画幅均输出 `C16_INPUT_RESPONSIVE_OK: 6 aspect ratios`。
+- `C15_PAUSE_RESULT_OK`、`BATTLE_FLOW_OK`、`UI_SMOKE_OK: 7 scenes`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C15 — Pause 与 Result（2026-07-27）
 
 - 暂停层按 BP-01/BP-02 固定为全屏遮罩和 720×740 面板，并显式维护暂停状态。
