@@ -50,3 +50,7 @@ func _on_overlay_requested(
 	payload: Dictionary
 ) -> void:
 	emit_overlay(kind, payload)
+
+
+func set_save_operation_locked(locked: bool) -> void:
+	controller.set_navigation_locked(locked)

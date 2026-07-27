@@ -105,6 +105,10 @@ func is_locked() -> bool:
 	return _locked
 
 
+func set_navigation_locked(locked: bool) -> void:
+	_set_locked(locked)
+
+
 func _set_locked(value: bool) -> void:
 	if _locked == value:
 		return

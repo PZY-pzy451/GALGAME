@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## C05 — SaveService（2026-07-27）
+
+- `SaveService` 增加 `IDLE/LOADING/SAVING/SUCCESS/ERROR/RECOVERED` 状态、错误信息、恢复来源和待重试快照。
+- 保存流程改为临时文件写入与校验、现有主文件轮换为 `.bak`、临时文件替换主文件；任一步失败都会保留或尝试恢复原主文件。
+- 主 JSON 损坏或字段无效时自动读取 `.bak`，并用已验证的备份修复主文件；解析损坏 JSON 不再污染 Godot 错误日志。
+- 存档增加 schema 版本和安全节点，兼容旧格式并拒绝非法字段、越界进度及逃逸 `user://` 的存储路径。
+- 新旅途和战斗结算导航会等待保存成功；保存期间同时启用页面局部锁和令牌式全局锁，失败停留原页并显示可重试错误模态。
+- 保存失败保留待写快照；真实鼠标点击重试成功后才继续原导航，重复保存请求被锁定。
+- 完整流程测试改用隔离的 `user://app_full_flow_test.json`，不会覆盖玩家主存档或 `.bak`。
+- 增加 `tests/c05_save_service_test.tscn`，真实制造备份冲突、损坏 JSON 和缺失目录，验证原子性、恢复、状态流、输入锁和重试导航。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C05_SAVE_SERVICE_OK`。
+- `C00_PROJECT_SETUP_OK`、`C01_DESIGN_SYSTEM_OK`、`C02_COMMON_OVERLAY_OK`、`C03_BOOTSTRAP_OK`、`C04_MAIN_MENU_OK`。
+- `UI_SMOKE_OK: 7 scenes`、`BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+
 ## C04 — MainMenu（2026-07-27）
 
 - 按 V6.0 1920×1080 坐标规范重建标题主菜单，品牌区、四个主操作、主题预览、系统按钮、最近回声和版本信息均落在 Safe Area 内。

@@ -1,16 +1,15 @@
 extends Control
 
 const APP_SCENE := preload("res://app/bootstrap/bootstrap.tscn")
+const TEST_SAVE_PATH := "user://app_full_flow_test.json"
 
 var failures: Array[String] = []
 var steps: Array[String] = []
 var app: Control
-var original_save_existed := false
-var original_save_text := ""
 
 
 func _ready() -> void:
-	_capture_save_file()
+	_prepare_test_storage()
 	app = APP_SCENE.instantiate()
 	add_child(app)
 
@@ -151,7 +150,7 @@ func _check(condition: bool, message: String) -> void:
 
 
 func _finish() -> void:
-	_restore_save_file()
+	_restore_default_storage()
 	if failures.is_empty():
 		print("APP_FULL_FLOW_OK: %d verified steps" % steps.size())
 		for step in steps:
@@ -163,19 +162,20 @@ func _finish() -> void:
 		get_tree().quit(1)
 
 
-func _capture_save_file() -> void:
-	original_save_existed = FileAccess.file_exists(SaveService.SAVE_PATH)
-	if not original_save_existed:
-		return
-	var file := FileAccess.open(SaveService.SAVE_PATH, FileAccess.READ)
-	if file != null:
-		original_save_text = file.get_as_text()
+func _prepare_test_storage() -> void:
+	_cleanup_test_storage()
+	SaveService.configure_storage_path(TEST_SAVE_PATH)
+	SaveService.load_save()
 
 
-func _restore_save_file() -> void:
-	if original_save_existed:
-		var file := FileAccess.open(SaveService.SAVE_PATH, FileAccess.WRITE)
-		if file != null:
-			file.store_string(original_save_text)
-	else:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveService.SAVE_PATH))
+func _restore_default_storage() -> void:
+	_cleanup_test_storage()
+	SaveService.reset_storage_path()
+	SaveService.load_save()
+
+
+func _cleanup_test_storage() -> void:
+	for suffix: String in ["", ".bak", ".tmp", ".corrupt"]:
+		var path := TEST_SAVE_PATH + suffix
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

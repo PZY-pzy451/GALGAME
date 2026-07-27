@@ -21,6 +21,8 @@ var transition_running := false
 var bootstrap_view: BootstrapView
 var bootstrap_loader: MockBootstrapLoader
 var bootstrap_controller: BootstrapController
+var save_navigation_running: bool = false
+var pending_save_navigation: Dictionary = {}
 
 
 func _ready() -> void:
@@ -58,12 +60,61 @@ func _on_bootstrap_completed() -> void:
 
 
 func _on_navigation_requested(route: StringName, payload: Dictionary, replace_current: bool) -> void:
-	if transition_running:
+	if transition_running or save_navigation_running:
 		return
 	if payload.get("new_game", false):
-		SaveService.new_game()
+		await _save_before_navigation(
+			route,
+			payload,
+			replace_current,
+			&"new_game"
+		)
+		return
 	if payload.get("save_result", false):
-		SaveService.update_progress("第一章 · 风铃镇", 34, 18)
+		await _save_before_navigation(
+			route,
+			payload,
+			replace_current,
+			&"save_result"
+		)
+		return
+	await _replace_screen(route, payload, replace_current)
+
+
+func _save_before_navigation(
+	route: StringName,
+	payload: Dictionary,
+	replace_current: bool,
+	operation: StringName
+) -> void:
+	pending_save_navigation = {
+		"route": route,
+		"payload": payload.duplicate(true),
+		"replace_current": replace_current,
+	}
+	save_navigation_running = true
+	_set_current_save_lock(true)
+	var lock_token := overlay.acquire_global_lock(&"save")
+	var saved := false
+	if operation == &"new_game":
+		saved = await SaveService.new_game()
+	else:
+		saved = await SaveService.update_progress(
+			"第一章 · 风铃镇",
+			34,
+			18,
+			&"narrative"
+		)
+	save_navigation_running = false
+
+	if not saved:
+		_set_current_save_lock(false)
+		_show_save_error()
+		overlay.release_global_lock(lock_token)
+		return
+
+	pending_save_navigation.clear()
+	overlay.release_global_lock(lock_token)
 	await _replace_screen(route, payload, replace_current)
 
 
@@ -135,6 +186,58 @@ func _on_back_requested() -> void:
 func _on_modal_action(action: StringName) -> void:
 	if action == &"abandon":
 		SceneRouter.go(&"narrative", {"after_battle": false}, true)
+	elif action == &"retry_save":
+		_retry_pending_save_navigation()
+
+
+func _retry_pending_save_navigation() -> void:
+	if pending_save_navigation.is_empty() or save_navigation_running:
+		return
+	save_navigation_running = true
+	_set_current_save_lock(true)
+	overlay.close_modal()
+	var lock_token := overlay.acquire_global_lock(&"save_retry")
+	var saved: bool = await SaveService.retry_last_operation()
+	save_navigation_running = false
+
+	if not saved:
+		_set_current_save_lock(false)
+		_show_save_error()
+		overlay.release_global_lock(lock_token)
+		return
+
+	var route := StringName(
+		pending_save_navigation.get("route", &"main_menu")
+	)
+	var payload: Dictionary = pending_save_navigation.get(
+		"payload",
+		{}
+	)
+	var replace_current := bool(
+		pending_save_navigation.get("replace_current", false)
+	)
+	pending_save_navigation.clear()
+	overlay.release_global_lock(lock_token)
+	await _replace_screen(route, payload, replace_current)
+
+
+func _show_save_error() -> void:
+	overlay.show_modal(
+		&"error",
+		{
+			"title": "回声尚未保存",
+			"body": SaveService.last_error_message,
+			"action": &"retry_save",
+		}
+	)
+
+
+func _set_current_save_lock(locked: bool) -> void:
+	if (
+		current_screen != null
+		and current_screen.has_method("set_save_operation_locked")
+	):
+		current_screen.call("set_save_operation_locked", locked)
 
 
 func _unhandled_input(event: InputEvent) -> void:

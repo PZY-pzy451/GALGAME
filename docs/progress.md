@@ -11,8 +11,9 @@
 - [x] C02 CommonOverlayLayer：模态栈、焦点恢复、Toast 三条上限、场景过渡、令牌式全局输入锁和自动验收。
 - [x] C03 Bootstrap：异步加载进度、Mock 成功/失败、错误恢复、重试、输入锁和统一版本显示。
 - [x] C04 MainMenu：参考图坐标还原、ViewModel/View/Controller、存档联动、最近回声、假名预览、焦点导航和局部输入锁。
-- [ ] C05 SaveService。
-- 后续任务不得跨过 C05 提前实现。
+- [x] C05 SaveService：原子写入、`.bak` 回退、主文件恢复、安全节点、状态流、失败重试和保存输入锁。
+- [ ] C06 SceneRouter。
+- 后续任务不得跨过 C06 提前实现。
 
 ## 当前状态
 
@@ -39,7 +40,7 @@
 - 辅助流程：单词书、复习入口、公告、帮助、设置、玩家档案、状态详情。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 回合结束 → 安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
-- 持久化：`SaveService` 使用 `user://shion_save.json` 保存并恢复进度摘要。
+- 持久化：`SaveService` 使用 `user://shion_save.json`，经临时文件校验后原子替换，保留 `.bak` 并在主文件损坏时自动恢复。
 - 视觉基线：`tests/snapshots/` 中保存 12 张 1920×1080 实际运行快照。
 - 输入修复：透明通用覆盖层不再拦截底层控件；行动卡片的展示子节点不再吞掉卡片点击、长按或拖放。
 - Windows 交付：`dist/五十音异世界_Windows_x64_V5.0.0.zip`，解压后双击 `五十音异世界.exe` 即可运行。
@@ -51,6 +52,7 @@
 - `tests/c02_common_overlay_test.tscn`：`C02_COMMON_OVERLAY_OK`。
 - `tests/c03_bootstrap_test.tscn`：`C03_BOOTSTRAP_OK`，覆盖真实加载进度、Mock 失败、错误焦点、返回保护、真实鼠标重试、输入锁和成功进入主菜单。
 - `tests/c04_main_menu_test.tscn`：`C04_MAIN_MENU_OK`，覆盖关键控件 ≤8px 坐标误差、无/有存档同源联动、最近回声详情、假名选择、触控区、焦点和局部输入锁。
+- `tests/c05_save_service_test.tscn`：`C05_SAVE_SERVICE_OK`，覆盖临时文件校验、原子失败保持主文件、`.bak` 轮换/回退、损坏主文件恢复、完整状态流、创建输入锁和真实鼠标重试。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
