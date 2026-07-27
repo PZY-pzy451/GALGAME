@@ -25,6 +25,7 @@
 
 页面按钮只发出 Signal；Bootstrap 或 BattleScreen Controller 验证请求、调用服务并刷新页面状态。
 首页已拆分为独立 `HomeViewModel`、`HomeView` 和 `HomeController`，存档摘要是章节、进度、词汇数与同步状态的统一来源。
+章节选择已拆分为 `ChapterSelectViewModel`、`ChapterSelectView` 和 `ChapterSelectController`；锁定章节可查看但不能进入，列表、预览、信息和解锁原因始终来自同一 ViewModel。
 
 ## 场景清单
 

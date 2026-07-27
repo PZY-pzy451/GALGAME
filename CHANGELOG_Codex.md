@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## C08 — ChapterSelect（2026-07-27）
+
+- 将章节选择拆分为 `ChapterSelectViewModel`、`ChapterSelectView` 与 `ChapterSelectController`，以同一份章节数据刷新列表、预览、信息与解锁原因。
+- 完整提供 8 个章节 Mock；左侧列表可滚动，锁定章节仍可选中查看，但不能进入。
+- 按 1920×1080 契约还原顶部导航、章节列表、章节预览、章节信息和主操作，所有关键矩形误差不超过 8px。
+- 解锁状态使用“◆/◇ + 文字”冗余表达；锁定进入请求复用同一解锁原因，开放章节只发出一次带章节 Payload 的 Narrative 导航。
+- 主操作、章节列表与顶部导航建立键盘/手柄焦点路径；导航发出后立即启用局部输入锁。
+- 增加 `tests/c08_chapter_select_test.tscn`，以真实 Viewport 鼠标输入验证滚动、锁定选中、同源刷新、进入与重复请求保护。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C08_CHAPTER_SELECT_OK`。
+- `C06_SCENE_ROUTER_OK`、`C07_HOME_SCREEN_OK`、`UI_SMOKE_OK: 7 scenes`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+
 ## C07 — HomeScreen（2026-07-27）
 
 - 将首页拆分为 `HomeViewModel`、`HomeView` 与 `HomeController`；View 只渲染状态并发出 Signal，Controller 负责导航、覆盖层和重复请求校验。
