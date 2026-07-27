@@ -10,6 +10,8 @@ var phase := "PLANNING"
 var turn := 1
 var energy := 3
 var enemy_hp := 100
+var controller: BattleScreenController
+var battle_view_model: BattleViewModel
 var queued_items: Array[StringName] = [&"", &"", &""]
 var action_slots: Array[ActionSlot] = []
 var card_views: Dictionary = {}
@@ -19,6 +21,13 @@ var end_turn_button: Button
 var recall_button: Button
 var energy_label: Label
 var phase_label: Label
+var player_hp_bar: ProgressBar
+var player_hp_label: Label
+var player_status_list: VBoxContainer
+var resonance_orbs: Array[Label] = []
+var companion_label: Label
+var enemy_intent_title: Label
+var enemy_intent_detail: Label
 var enemy_hp_bar: ProgressBar
 var enemy_hp_label: Label
 var question_overlay: QuestionOverlay
@@ -40,36 +49,67 @@ func _background_variant() -> int:
 
 
 func _build(root: Control) -> void:
+	controller = BattleScreenController.new()
+	controller.view_model_changed.connect(_apply_battle_view_model)
 	_build_top_hud(root)
 	_build_world(root)
 	_build_action_area(root)
 	_build_overlays()
+	_apply_battle_view_model(controller.current_view_model)
 	call_deferred("_refresh_queue")
 
 
 func _build_top_hud(root: Control) -> void:
-	var player_hud := UIFactory.panel(Color("#17213DF2"), 20, Color("#56D7C455"))
+	var player_hud := Control.new()
 	player_hud.name = "PlayerHUD"
-	UIFactory.place(player_hud, Vector2(0, 0), Vector2(500, 90))
+	UIFactory.place(player_hud, Vector2(-24, -14), Vector2(500, 88))
 	root.add_child(player_hud)
-	var player_stack := UIFactory.vbox(4)
-	player_hud.add_child(player_stack)
-	var player_row := UIFactory.hbox(12)
-	player_stack.add_child(player_row)
+	var player_surface := UIFactory.panel(
+		Color("#17213DF2"),
+		20,
+		Color("#56D7C455")
+	)
+	player_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	player_hud.add_child(player_surface)
+	UIFactory.full_rect(player_surface)
 	var player_name := UIFactory.label("旅者 · 心音", 22, UIFactory.MINT, &"bold")
-	player_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	player_row.add_child(player_name)
-	var player_value := UIFactory.label("100 / 100　盾 0", 20, UIFactory.INK)
-	player_value.custom_minimum_size.x = 175
-	player_value.autowrap_mode = TextServer.AUTOWRAP_OFF
-	player_value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	player_row.add_child(player_value)
-	player_stack.add_child(UIFactory.progress(100, UIFactory.MINT))
+	player_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	player_hud.add_child(player_name)
+	UIFactory.place(player_name, Vector2(24, 10), Vector2(250, 38))
+	player_hp_label = UIFactory.label("100 / 100　盾 0", 20, UIFactory.INK)
+	player_hp_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	player_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	player_hp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	player_hud.add_child(player_hp_label)
+	UIFactory.place(
+		player_hp_label,
+		Vector2(280, 10),
+		Vector2(196, 38)
+	)
+	player_hp_bar = UIFactory.progress(100, UIFactory.MINT)
+	player_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	player_hud.add_child(player_hp_bar)
+	UIFactory.place(
+		player_hp_bar,
+		Vector2(24, 56),
+		Vector2(452, 18)
+	)
+
+	var statuses := UIFactory.panel(
+		Color("#121C34E8"),
+		18,
+		Color("#56D7C433")
+	)
+	statuses.name = "PlayerStatusPanel"
+	UIFactory.place(statuses, Vector2(-24, 94), Vector2(280, 230))
+	root.add_child(statuses)
+	player_status_list = UIFactory.vbox(8)
+	statuses.add_child(player_status_list)
 
 	var resonance := UIFactory.panel(Color("#241E43F2"), 18, Color("#8276E866"))
 	resonance.name = "ResonanceMeter"
 	resonance.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	resonance.position = Vector2(-200, 0)
+	resonance.position = Vector2(-200, -16)
 	resonance.size = Vector2(400, 72)
 	root.add_child(resonance)
 	var resonance_row := UIFactory.hbox(8)
@@ -83,63 +123,113 @@ func _build_top_hud(root: Control) -> void:
 		orb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		orb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		resonance_row.add_child(orb)
+		resonance_orbs.append(orb)
 
-	var functions := UIFactory.hbox(10)
-	functions.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	functions.position = Vector2(-250, 0)
-	functions.size = Vector2(250, 64)
+	var functions := Control.new()
+	functions.name = "BattleTopFunctions"
+	UIFactory.place(functions, Vector2(1560, -14), Vector2(264, 64))
 	root.add_child(functions)
 	var help := UIFactory.icon_button("?", "战斗帮助")
+	help.name = "BattleHelpButton"
 	help.pressed.connect(func() -> void: emit_overlay(&"help"))
 	functions.add_child(help)
+	UIFactory.place(help, Vector2(0, -5), Vector2(80, 74))
 	var terms := UIFactory.icon_button("あ", "词条说明")
+	terms.name = "BattleVocabularyButton"
 	terms.pressed.connect(func() -> void: emit_navigation(&"vocabulary"))
 	functions.add_child(terms)
+	UIFactory.place(terms, Vector2(92, -5), Vector2(80, 74))
 	var pause := UIFactory.icon_button("Ⅱ", "暂停")
 	pause.name = "PauseButton"
 	pause.pressed.connect(_open_pause)
 	functions.add_child(pause)
+	UIFactory.place(pause, Vector2(184, -5), Vector2(80, 74))
 
-	var enemy_hud := UIFactory.panel(Color("#301B32F2"), 20, Color("#FF8E8766"))
+	var enemy_hud := Control.new()
 	enemy_hud.name = "EnemyHUD"
-	enemy_hud.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	enemy_hud.position = Vector2(-610, 92)
-	enemy_hud.size = Vector2(610, 96)
+	UIFactory.place(enemy_hud, Vector2(1192, 80), Vector2(610, 96))
 	root.add_child(enemy_hud)
-	var enemy_stack := UIFactory.vbox(4)
-	enemy_hud.add_child(enemy_stack)
-	var enemy_row := UIFactory.hbox(12)
-	enemy_stack.add_child(enemy_row)
-	var enemy_name := UIFactory.label("失真回声 · 漂游体", 22, UIFactory.CORAL, &"bold")
-	enemy_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	enemy_row.add_child(enemy_name)
+	var enemy_surface := UIFactory.panel(
+		Color("#301B32F2"),
+		20,
+		Color("#FF8E8766")
+	)
+	enemy_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	enemy_hud.add_child(enemy_surface)
+	UIFactory.full_rect(enemy_surface)
+	var enemy_name := UIFactory.label(
+		"失真回声 · 漂游体",
+		22,
+		UIFactory.CORAL,
+		&"bold"
+	)
+	enemy_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	enemy_hud.add_child(enemy_name)
+	UIFactory.place(enemy_name, Vector2(24, 12), Vector2(330, 38))
 	enemy_hp_label = UIFactory.label("100 / 100", 20, UIFactory.INK)
-	enemy_hp_label.custom_minimum_size.x = 120
 	enemy_hp_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	enemy_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	enemy_row.add_child(enemy_hp_label)
+	enemy_hp_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	enemy_hud.add_child(enemy_hp_label)
+	UIFactory.place(
+		enemy_hp_label,
+		Vector2(360, 12),
+		Vector2(226, 38)
+	)
 	enemy_hp_bar = UIFactory.progress(100, UIFactory.CORAL)
-	enemy_stack.add_child(enemy_hp_bar)
+	enemy_hp_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	enemy_hud.add_child(enemy_hp_bar)
+	UIFactory.place(
+		enemy_hp_bar,
+		Vector2(24, 60),
+		Vector2(562, 18)
+	)
 
 
 func _build_world(root: Control) -> void:
 	var player := _battle_character("PlayerVisualRoot", "旅\n者", UIFactory.MINT)
-	UIFactory.place(player, Vector2(44, 236), Vector2(480, 400))
+	UIFactory.place(player, Vector2(44, 244), Vector2(520, 430))
 	root.add_child(player)
-	var companion := UIFactory.badge("希音：聆听它的开端！", UIFactory.CORAL)
+	var companion := UIFactory.panel(
+		Color(UIFactory.CORAL, 0.12),
+		24,
+		Color(UIFactory.CORAL, 0.42)
+	)
 	companion.name = "CompanionVisualRoot"
-	UIFactory.place(companion, Vector2(0, 610), Vector2(360, 54))
+	UIFactory.place(companion, Vector2(-16, 572), Vector2(230, 132))
 	root.add_child(companion)
+	companion_label = UIFactory.label(
+		"希音\n聆听它的开端！",
+		20,
+		UIFactory.CORAL,
+		&"bold"
+	)
+	companion_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	companion.add_child(companion_label)
 	var enemy := _battle_character("EnemyVisualRoot", "歪\n音", UIFactory.CORAL)
-	UIFactory.place(enemy, Vector2(1250, 204), Vector2(500, 340))
+	UIFactory.place(enemy, Vector2(1242, 214), Vector2(520, 370))
 	root.add_child(enemy)
 	var intent := UIFactory.panel(Color("#301B32E8"), 18, Color("#FF8E8755"))
 	intent.name = "EnemyIntentPanel"
-	UIFactory.place(intent, Vector2(1342, 536), Vector2(420, 118))
+	UIFactory.place(intent, Vector2(1342, 544), Vector2(420, 126))
 	root.add_child(intent)
-	var intent_text := UIFactory.label("下一行动\n噪声冲击 · 心音 -8", 20, UIFactory.CORAL)
-	intent_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	intent.add_child(intent_text)
+	var intent_stack := UIFactory.vbox(2)
+	intent.add_child(intent_stack)
+	enemy_intent_title = UIFactory.label(
+		"下一行动 · 噪声冲击",
+		20,
+		UIFactory.CORAL,
+		&"bold"
+	)
+	enemy_intent_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intent_stack.add_child(enemy_intent_title)
+	enemy_intent_detail = UIFactory.label(
+		"心音 -8",
+		18,
+		UIFactory.INK
+	)
+	enemy_intent_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intent_stack.add_child(enemy_intent_detail)
 	phase_label = UIFactory.badge("PLANNING · 规划阶段", UIFactory.GOLD).get_child(0) as Label
 	var phase_panel := phase_label.get_parent()
 	phase_panel.name = "PhaseIndicator"
@@ -178,7 +268,7 @@ func _build_action_area(root: Control) -> void:
 
 	var energy_panel := UIFactory.panel(Color("#173C43EC"), 70, Color("#56D7C477"))
 	energy_panel.name = "EnergyWidget"
-	UIFactory.place(energy_panel, Vector2(0, 760), Vector2(150, 150))
+	UIFactory.place(energy_panel, Vector2(-16, 788), Vector2(152, 152))
 	root.add_child(energy_panel)
 	energy_label = UIFactory.label("3 / 3\n声能", 30, UIFactory.MINT, &"bold")
 	energy_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -312,7 +402,7 @@ func _refresh_queue() -> void:
 		var queue_index := queued_items.find(key)
 		var card: ActionItemView = card_views[key]
 		card.set_selected(queue_index >= 0, queue_index)
-	energy_label.text = "%d / %d\n声能" % [energy - used, energy]
+	controller.set_action_resource(energy - used)
 	var queue_is_empty := queued_items.all(func(value: StringName) -> bool: return value == &"")
 	confirm_button.disabled = queue_is_empty
 	recall_button.disabled = queue_is_empty
@@ -330,7 +420,7 @@ func _confirm_actions() -> void:
 	if phase != "PLANNING" or queued_items.all(func(value: StringName) -> bool: return value == &""):
 		return
 	phase = "QUESTION"
-	phase_label.text = "QUESTION · 回应声音"
+	controller.set_phase(&"QUESTION", "回应声音")
 	confirm_button.disabled = true
 	recall_button.disabled = true
 	question_overlay.reset_question()
@@ -344,7 +434,7 @@ func _play_question_audio(audio_key: StringName, slow: bool) -> void:
 
 func _on_answer_submitted(option_id: StringName) -> void:
 	phase = "FEEDBACK"
-	phase_label.text = "FEEDBACK · 声音反馈"
+	controller.set_phase(&"FEEDBACK", "声音反馈")
 	var correct := option_id == &"a"
 	var tween := create_tween()
 	tween.tween_property(question_overlay, "modulate:a", 0.0, 0.18)
@@ -358,10 +448,9 @@ func _on_answer_submitted(option_id: StringName) -> void:
 func _on_feedback_completed() -> void:
 	feedback_overlay.visible = false
 	enemy_hp = max(enemy_hp - 40, 0)
-	enemy_hp_bar.value = enemy_hp
-	enemy_hp_label.text = "%d / 100" % enemy_hp
+	controller.set_enemy_hp(enemy_hp)
 	phase = "TURN_END"
-	phase_label.text = "TURN END · 回声稳定"
+	controller.set_phase(&"TURN_END", "回声稳定")
 	end_turn_button.disabled = false
 	emit_toast("回声已稳定，可以结束回合")
 
@@ -370,6 +459,7 @@ func _finish_battle() -> void:
 	if phase != "TURN_END":
 		return
 	phase = "RESULT"
+	controller.set_phase(&"RESULT", "正在结算", true)
 	emit_navigation(&"result", {"save_result": true, "replace": true})
 
 
@@ -403,13 +493,92 @@ func _restart_battle() -> void:
 	phase = "PLANNING"
 	turn = 1
 	enemy_hp = 100
-	enemy_hp_bar.value = 100
-	enemy_hp_label.text = "100 / 100"
-	phase_label.text = "PLANNING · 规划阶段"
+	controller.restart()
 	queued_items = [&"", &"", &""]
 	end_turn_button.disabled = true
 	_refresh_queue()
 	emit_toast("战斗已从安全检查点重新开始")
+
+
+func _apply_battle_view_model(
+	view_model: BattleViewModel
+) -> void:
+	battle_view_model = view_model
+	var player: Dictionary = view_model.player
+	var player_max := maxi(int(player.get("max_hp", 100)), 1)
+	var player_hp := clampi(
+		int(player.get("hp", player_max)),
+		0,
+		player_max
+	)
+	player_hp_bar.max_value = player_max
+	player_hp_bar.value = player_hp
+	player_hp_label.text = "%d / %d　盾 %d" % [
+		player_hp,
+		player_max,
+		int(player.get("shield", 0)),
+	]
+	for child: Node in player_status_list.get_children():
+		child.queue_free()
+	for status: Dictionary in view_model.player_statuses.slice(
+		0,
+		mini(view_model.player_statuses.size(), 5)
+	):
+		var row := UIFactory.label(
+			"%s  %s　%d回合" % [
+				str(status.get("symbol", "◇")),
+				str(status.get("name", "状态")),
+				int(status.get("turns", 0)),
+			],
+			18,
+			UIFactory.MINT
+		)
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		player_status_list.add_child(row)
+	var resonance: Dictionary = view_model.resonance
+	var resonance_value := clampi(
+		int(resonance.get("value", 0)),
+		0,
+		int(resonance.get("maximum", 5))
+	)
+	for index: int in range(resonance_orbs.size()):
+		resonance_orbs[index].add_theme_color_override(
+			&"font_color",
+			UIFactory.MINT if index < resonance_value else Color("#4B5270")
+		)
+	var enemy: Dictionary = view_model.enemy
+	var enemy_max := maxi(int(enemy.get("max_hp", 100)), 1)
+	enemy_hp = clampi(int(enemy.get("hp", enemy_max)), 0, enemy_max)
+	enemy_hp_bar.max_value = enemy_max
+	enemy_hp_bar.value = enemy_hp
+	enemy_hp_label.text = "%d / %d　障 %d" % [
+		enemy_hp,
+		enemy_max,
+		int(enemy.get("barrier", 0)),
+	]
+	var intent: Dictionary = view_model.enemy_intent
+	enemy_intent_title.text = "%s · %s %s" % [
+		str(intent.get("timing", "下一行动")),
+		str(intent.get("symbol", "!")),
+		str(intent.get("title", "未知意图")),
+	]
+	enemy_intent_detail.text = str(intent.get("detail", ""))
+	var companion: Dictionary = view_model.companion
+	companion_label.text = "%s\n%s" % [
+		str(companion.get("name", "伙伴")),
+		str(companion.get("line", "")),
+	]
+	phase_label.text = "%s · %s" % [
+		str(view_model.phase),
+		view_model.phase_label,
+	]
+	turn = view_model.turn
+	var resource: Dictionary = view_model.action_resource
+	energy_label.text = "%d / %d\n%s" % [
+		int(resource.get("current", 0)),
+		int(resource.get("maximum", 0)),
+		str(resource.get("label", "行动资源")),
+	]
 
 
 func handle_back() -> bool:

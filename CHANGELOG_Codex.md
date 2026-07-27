@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## C11 — Battle 静态框架（2026-07-27）
+
+- 新增 `BattleViewModel` 与 `BattleScreenController`，统一提供玩家、状态、共鸣、敌人、意图、伙伴、阶段和通用行动资源 Mock。
+- 按 1920×1080 契约校准玩家 HUD/状态列、共鸣、顶部功能、玩家/伙伴/敌人表现区、敌人 HUD/意图和行动资源。
+- 玩家状态列限制最多五项；共鸣只显示 0–5 层通用资源，不绑定具体行动效果。
+- 战斗阶段、敌方生命和行动资源通过 Controller 发布 ViewModel 同源刷新，安全重开恢复初始 Mock。
+- 保留现有行动项、题目、反馈、暂停和结算状态机，未在 C11 提前改动 C12–C15 范围。
+- 增加 `tests/c11_battle_static_test.tscn`，验证十个核心矩形、完整 Mock、动态 HUD 刷新和暂停系统按钮。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C11_BATTLE_STATIC_OK`、`BATTLE_FLOW_OK`。
+- `UI_SMOKE_OK: 7 scenes`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C10 — VocabularyScreen（2026-07-27）
 
 - 将单词书拆分为 `VocabularyViewModel`、`VocabularyView` 与 `VocabularyController`，筛选、搜索、选择、详情和语音状态使用同一 ViewModel。
