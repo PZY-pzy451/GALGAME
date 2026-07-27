@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## C14 — FeedbackOverlay（2026-07-27）
+
+- 新增 `FeedbackViewState` 与 `FeedbackController`，统一管理正误结果、纠音信息、资源变化、重播、动画和完成锁。
+- 按 FB-01–FB-07 实现世界特效层、正确结果条、纠音面板、重播/继续、资源浮字和全屏底层输入锁。
+- 错误反馈固定显示“你的选择”“正确答案”“区分提示”三段信息，不使用负面评级。
+- 正确反馈显示正确答案与简短鼓励；两类反馈都以资源浮字表达战斗变化。
+- 全屏锁始终阻断底层战场，重播与继续作为白名单按钮保持可用；完成后所有重复操作被拒绝。
+- 增加 `tests/c14_feedback_overlay_test.tscn`，真实验证底层阻断、正误分支、三段纠音、重播和唯一完成 Signal。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C14_FEEDBACK_OVERLAY_OK`、`C13_QUESTION_OVERLAY_OK`。
+- `BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C13 — QuestionOverlay（2026-07-27）
 
 - 新增 `QuestionViewState` 与 `QuestionController`，把题型、题干、目标、音频、答案、辅助和提交锁统一为状态。

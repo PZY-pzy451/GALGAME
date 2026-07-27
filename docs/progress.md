@@ -20,8 +20,9 @@
 - [x] C11 Battle 静态框架：HUD、状态、角色区、伙伴、敌人意图、阶段与通用行动资源 Mock。
 - [x] C12 ActionItem 与 HandLayout：0–8 项、三槽 Controller 校验、点击/拖放、长按详情和取消回位。
 - [x] C13 QuestionOverlay：选择/输入/排序、互斥双音频、辅助提示、结构化答案和唯一提交锁。
-- [ ] C14 FeedbackOverlay。
-- 后续任务不得跨过 C14 提前实现。
+- [x] C14 FeedbackOverlay：正确条、三段纠音、资源浮字、底层锁、重播白名单和唯一完成。
+- [ ] C15 Pause 与 Result。
+- 后续任务不得跨过 C15 提前实现。
 
 ## 当前状态
 
@@ -70,6 +71,7 @@
 - `tests/c11_battle_static_test.tscn`：`C11_BATTLE_STATIC_OK`，覆盖十个战斗核心矩形、完整静态 Mock、最多五个状态、阶段/生命/资源同源刷新和暂停入口。
 - `tests/c12_action_item_test.tscn`：`C12_ACTION_ITEM_OK`，覆盖八个行动区矩形、0/8 项布局、三槽资源校验、未知项拒绝、拖拽取消回位和长按详情。
 - `tests/c13_question_overlay_test.tscn`：`C13_QUESTION_OVERLAY_OK`，覆盖八个题目矩形、选择/输入/排序三题型、标准/慢速音互斥、辅助状态和唯一提交锁。
+- `tests/c14_feedback_overlay_test.tscn`：`C14_FEEDBACK_OVERLAY_OK`，覆盖七个反馈矩形、底层输入阻断、正确反馈、错误三段信息、资源浮字、重播与唯一完成。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
