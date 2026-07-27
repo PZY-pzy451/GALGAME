@@ -1,0 +1,49 @@
+extends RefCounted
+class_name NarrativeViewModel
+
+var line_index: int
+var speaker: String
+var dialogue_text: String
+var visible_characters: int
+var total_characters: int
+var is_typing: bool
+var choices_visible: bool
+var choices: Array[Dictionary]
+var input_locked: bool
+var after_battle: bool
+var background_key: StringName
+var active_portrait: StringName
+
+
+func _init(
+	line_index_value: int = 0,
+	speaker_value: String = "",
+	dialogue_text_value: String = "",
+	visible_characters_value: int = 0,
+	choices_visible_value: bool = false,
+	choices_value: Array[Dictionary] = [],
+	input_locked_value: bool = false,
+	after_battle_value: bool = false,
+	background_key_value: StringName = &"wind_tower",
+	active_portrait_value: StringName = &"left"
+) -> void:
+	line_index = line_index_value
+	speaker = speaker_value
+	dialogue_text = dialogue_text_value
+	total_characters = dialogue_text.length()
+	visible_characters = clampi(
+		visible_characters_value,
+		0,
+		total_characters
+	)
+	is_typing = (
+		visible_characters < total_characters
+		and not choices_visible_value
+		and not input_locked_value
+	)
+	choices_visible = choices_visible_value
+	choices = choices_value.duplicate(true)
+	input_locked = input_locked_value
+	after_battle = after_battle_value
+	background_key = background_key_value
+	active_portrait = active_portrait_value

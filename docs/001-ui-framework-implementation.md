@@ -26,6 +26,7 @@
 页面按钮只发出 Signal；Bootstrap 或 BattleScreen Controller 验证请求、调用服务并刷新页面状态。
 首页已拆分为独立 `HomeViewModel`、`HomeView` 和 `HomeController`，存档摘要是章节、进度、词汇数与同步状态的统一来源。
 章节选择已拆分为 `ChapterSelectViewModel`、`ChapterSelectView` 和 `ChapterSelectController`；锁定章节可查看但不能进入，列表、预览、信息和解锁原因始终来自同一 ViewModel。
+剧情阅读已拆分为 `NarrativeViewModel`、`NarrativeView` 和 `NarrativeController`；剧情节点、打字机、标签选择与输入锁由 Controller 验证，View 只渲染状态和发送意图。
 
 ## 场景清单
 
@@ -73,4 +74,4 @@ godot --path . --resolution 1920x1080 res://tests/ui_snapshot_runner.tscn
 
 `tests/snapshots/` 是 12 个主要页面/覆盖层的实际运行基线；该目录通过 `.gdignore` 排除，不会被导入成游戏资源。
 
-`app_full_flow_test.tscn` 使用 Viewport 真实鼠标命中测试完成 44 个验证步骤，并会在退出前恢复测试前的存档文件。
+`app_full_flow_test.tscn` 使用 Viewport 真实鼠标命中测试完成 49 个验证步骤，并会在退出前恢复测试前的存档文件。

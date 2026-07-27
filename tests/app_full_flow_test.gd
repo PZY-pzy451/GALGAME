@@ -47,6 +47,8 @@ func _ready() -> void:
 		return _finish()
 
 	for index in range(4):
+		if app.current_screen.controller.current_view_model.is_typing:
+			await _click_named(app.current_screen, "AdvanceButton")
 		await _click_named(app.current_screen, "AdvanceButton")
 		steps.append("剧情推进 %d/4" % (index + 1))
 	_check(app.current_screen.choice_container.visible, "剧情结束时没有显示选择")
@@ -82,6 +84,8 @@ func _ready() -> void:
 	if not await _wait_route(&"narrative", "结算继续剧情", 5000):
 		return _finish()
 	_check(app.current_screen.after_battle, "结算后的剧情未收到 after_battle ViewModel")
+	if app.current_screen.controller.current_view_model.is_typing:
+		await _click_named(app.current_screen, "AdvanceButton")
 	await _click_named(app.current_screen, "AdvanceButton")
 	await _wait_route(&"home", "战后剧情返回首页", 5000)
 	_finish()

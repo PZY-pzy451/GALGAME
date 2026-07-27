@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## C09 — NarrativeScreen（2026-07-27）
+
+- 将剧情页拆分为 `NarrativeViewModel`、`NarrativeView` 与 `NarrativeController`，View 只渲染对话/角色/选择并发出 Signal。
+- 按 1920×1080 契约实现全屏背景、左/中/右三角色位、顶部控制、对话框、继续提示、剧情选择与全屏输入锁。
+- 对话采用真实 Godot 文本逐字显示；打字期间第一次确认只完整显示当前行，下一次确认才推进节点。
+- 剧情选择由 Controller 按标签路由；battle 标签进入 Mock 战斗并携带当前节点及恢复节点，提交后立即锁定且只发送一次。
+- 返回请求携带当前 `narrative_index`，相同 Payload 可恢复到原剧情节点；战后剧情同样执行打字机并唯一返回首页。
+- 增加 `tests/c09_narrative_test.tscn`，使用真实 Viewport 鼠标覆盖打字机、选择、锁、恢复节点和战后分支。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C09_NARRATIVE_OK`。
+- `C08_CHAPTER_SELECT_OK`、`UI_SMOKE_OK: 7 scenes`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C08 — ChapterSelect（2026-07-27）
 
 - 将章节选择拆分为 `ChapterSelectViewModel`、`ChapterSelectView` 与 `ChapterSelectController`，以同一份章节数据刷新列表、预览、信息与解锁原因。

@@ -15,8 +15,9 @@
 - [x] C06 SceneRouter：事务式 Payload、深拷贝返回栈、重复请求拒绝、替换历史压缩和全程过渡输入锁。
 - [x] C07 HomeScreen：ViewModel/View/Controller、完整 Mock、主 CTA、保存状态、焦点导航和局部输入锁。
 - [x] C08 ChapterSelect：8 章滚动列表、同源预览/信息、锁定原因、进入校验、焦点导航和局部输入锁。
-- [ ] C09 Narrative。
-- 后续任务不得跨过 C09 提前实现。
+- [x] C09 Narrative：三角色位、打字机、选择标签路由、提交锁、节点恢复和战后分支。
+- [ ] C10 Vocabulary。
+- 后续任务不得跨过 C10 提前实现。
 
 ## 当前状态
 
@@ -60,10 +61,11 @@
 - `tests/c06_scene_router_test.tscn`：`C06_SCENE_ROUTER_OK`，覆盖 Payload 深拷贝、重复切换拒绝、真实鼠标/确认键输入阻断、两级返回与 Payload 恢复、替换历史压缩、根页面返回和非法路由。
 - `tests/c07_home_screen_test.tscn`：`C07_HOME_SCREEN_OK`，覆盖九个关键矩形、完整首页 Mock、主 CTA、保存成功/失败状态、重试、真实鼠标、焦点路径和重复导航锁。
 - `tests/c08_chapter_select_test.tscn`：`C08_CHAPTER_SELECT_OK`，覆盖五个关键矩形、8 章滚动、锁定章节查看、同源解锁原因、真实鼠标、焦点路径和唯一 Narrative 导航。
+- `tests/c09_narrative_test.tscn`：`C09_NARRATIVE_OK`，覆盖九个关键矩形、三角色位、真实文本打字机、选择唯一提交、battle 标签、输入锁、节点恢复和战后分支。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 44 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情、暂停、行动卡、错误答案反馈、结算与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 49 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情打字机、暂停、行动卡、错误答案反馈、结算与返回首页。
 - 主场景无交互启动 240 帧：通过。
 - `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK`。
 - Windows Release EXE 独立启动并进入首页：通过。
