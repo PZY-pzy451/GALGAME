@@ -13,8 +13,9 @@
 - [x] C04 MainMenu：参考图坐标还原、ViewModel/View/Controller、存档联动、最近回声、假名预览、焦点导航和局部输入锁。
 - [x] C05 SaveService：原子写入、`.bak` 回退、主文件恢复、安全节点、状态流、失败重试和保存输入锁。
 - [x] C06 SceneRouter：事务式 Payload、深拷贝返回栈、重复请求拒绝、替换历史压缩和全程过渡输入锁。
-- [ ] C07 HomeScreen。
-- 后续任务不得跨过 C07 提前实现。
+- [x] C07 HomeScreen：ViewModel/View/Controller、完整 Mock、主 CTA、保存状态、焦点导航和局部输入锁。
+- [ ] C08 ChapterSelect。
+- 后续任务不得跨过 C08 提前实现。
 
 ## 当前状态
 
@@ -56,6 +57,7 @@
 - `tests/c04_main_menu_test.tscn`：`C04_MAIN_MENU_OK`，覆盖关键控件 ≤8px 坐标误差、无/有存档同源联动、最近回声详情、假名选择、触控区、焦点和局部输入锁。
 - `tests/c05_save_service_test.tscn`：`C05_SAVE_SERVICE_OK`，覆盖临时文件校验、原子失败保持主文件、`.bak` 轮换/回退、损坏主文件恢复、完整状态流、创建输入锁和真实鼠标重试。
 - `tests/c06_scene_router_test.tscn`：`C06_SCENE_ROUTER_OK`，覆盖 Payload 深拷贝、重复切换拒绝、真实鼠标/确认键输入阻断、两级返回与 Payload 恢复、替换历史压缩、根页面返回和非法路由。
+- `tests/c07_home_screen_test.tscn`：`C07_HOME_SCREEN_OK`，覆盖九个关键矩形、完整首页 Mock、主 CTA、保存成功/失败状态、重试、真实鼠标、焦点路径和重复导航锁。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。

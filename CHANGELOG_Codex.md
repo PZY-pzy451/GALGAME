@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## C07 — HomeScreen（2026-07-27）
+
+- 将首页拆分为 `HomeViewModel`、`HomeView` 与 `HomeController`；View 只渲染状态并发出 Signal，Controller 负责导航、覆盖层和重复请求校验。
+- 按 1920×1080 契约还原玩家摘要、系统按钮、主线主卡、今日复习、单词书、角色陪伴、系统状态、保存状态和底部导航。
+- 首页使用完整 Mock 数据，同时用 `SaveService` 摘要统一章节进度、已学习词数和同步状态。
+- “继续主线”作为唯一主 CTA，默认获得焦点；主要入口建立键盘/手柄方向导航，所有交互目标满足最小触控区。
+- 保存状态使用图标与文字冗余表达；失败时显示可聚焦重试入口，导航请求后立即启用局部输入锁。
+- 增加 `tests/c07_home_screen_test.tscn`，验证九个关键矩形、完整 Mock、主 CTA、保存状态、真实鼠标、焦点路径和重复导航锁。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C07_HOME_SCREEN_OK`。
+- `C06_SCENE_ROUTER_OK`、`UI_SMOKE_OK: 7 scenes`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+
 ## C06 — SceneRouter（2026-07-27）
 
 - `SceneRouter` 增加已注册路由、当前 Payload、待处理请求、事务状态和包含 Payload 的返回栈；所有对外查询均返回深拷贝。

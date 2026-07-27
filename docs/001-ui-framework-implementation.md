@@ -24,6 +24,7 @@
 - `ActionItemViewModel`：V5.0 规定的无类型行动项 UI 数据载体。
 
 页面按钮只发出 Signal；Bootstrap 或 BattleScreen Controller 验证请求、调用服务并刷新页面状态。
+首页已拆分为独立 `HomeViewModel`、`HomeView` 和 `HomeController`，存档摘要是章节、进度、词汇数与同步状态的统一来源。
 
 ## 场景清单
 
