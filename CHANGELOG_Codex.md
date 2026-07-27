@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## C12 — ActionItem 与 HandLayout（2026-07-27）
+
+- 扩展 `BattleScreenController`，由 Controller 统一验证三槽队列、行动资源、移动、移除、撤回、未知项和阶段锁。
+- 行动区按 BT-11–BT-18 校准队列、资源、抽取区、0–8 项 HandLayout、历史区和三个操作按钮。
+- `HandLayout` 支持明确的 0 项空态和最多 8 个可见行动项；边缘留白与轻微扇形旋转不会越出容器。
+- `ActionItemView` 只持有 `ActionItemViewModel`，支持点击选择、键盘确认、原生拖放 Payload、480ms 长按详情和取消拖拽回位。
+- 无效或资源超限的放置不会破坏原队列；同一行动项移动到新槽会从旧槽移除。
+- 增加 `tests/c12_action_item_test.tscn`，覆盖八个关键矩形、0/8 项、三槽校验、拖拽取消、长按详情和输入一致性。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C12_ACTION_ITEM_OK`、`C11_BATTLE_STATIC_OK`。
+- `BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 49 verified steps`。
+
 ## C11 — Battle 静态框架（2026-07-27）
 
 - 新增 `BattleViewModel` 与 `BattleScreenController`，统一提供玩家、状态、共鸣、敌人、意图、伙伴、阶段和通用行动资源 Mock。

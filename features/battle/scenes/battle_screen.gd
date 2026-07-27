@@ -35,7 +35,7 @@ var feedback_overlay: FeedbackOverlay
 var detail_overlay: ActionItemDetailOverlay
 var pause_overlay: BattlePauseOverlay
 
-const HAND_ITEMS := [
+const HAND_ITEMS: Array[Dictionary] = [
 	{"item_id": &"echo_step", "display_name": "回声步", "cost": 1, "short_description": "让脚步与声音同步，准备回应。"},
 	{"item_id": &"wind_guard", "display_name": "风音屏障", "cost": 1, "short_description": "聚拢风中的声音，形成短暂保护。"},
 	{"item_id": &"clear_tone", "display_name": "澄澈音", "cost": 1, "short_description": "把失真的音节还原为清晰轮廓。"},
@@ -51,9 +51,17 @@ func _background_variant() -> int:
 func _build(root: Control) -> void:
 	controller = BattleScreenController.new()
 	controller.view_model_changed.connect(_apply_battle_view_model)
+	controller.action_queue_changed.connect(
+		_on_action_queue_changed
+	)
+	controller.action_rejected.connect(
+		func(reason: String) -> void:
+			emit_toast(reason, &"warning")
+	)
 	_build_top_hud(root)
 	_build_world(root)
 	_build_action_area(root)
+	controller.configure_action_items(HAND_ITEMS, 3, energy)
 	_build_overlays()
 	_apply_battle_view_model(controller.current_view_model)
 	call_deferred("_refresh_queue")
@@ -249,21 +257,30 @@ func _battle_character(node_name: String, glyph: String, color: Color) -> PanelC
 
 
 func _build_action_area(root: Control) -> void:
-	var queue_panel := UIFactory.panel(Color("#11182EF2"), 18, Color("#8276E866"))
+	var queue_panel := Control.new()
 	queue_panel.name = "ActionQueuePanel"
-	UIFactory.place(queue_panel, Vector2(584, 570), Vector2(656, 104))
+	UIFactory.place(queue_panel, Vector2(584, 588), Vector2(656, 92))
 	root.add_child(queue_panel)
-	var queue_row := UIFactory.hbox(14)
-	queue_panel.add_child(queue_row)
+	var queue_surface := UIFactory.panel(
+		Color("#11182EF2"),
+		18,
+		Color("#8276E866")
+	)
+	queue_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	queue_panel.add_child(queue_surface)
+	UIFactory.full_rect(queue_surface)
 	for i in range(3):
 		var slot := ActionSlot.new()
 		slot.name = "ActionSlot%s" % ["A", "B", "C"][i]
 		slot.slot_index = i
-		slot.custom_minimum_size = Vector2(190, 72)
-		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		slot.item_dropped.connect(_queue_item)
 		slot.slot_pressed.connect(_on_slot_pressed)
-		queue_row.add_child(slot)
+		queue_panel.add_child(slot)
+		UIFactory.place(
+			slot,
+			Vector2(19.0 + float(i) * 206.0, 10.0),
+			Vector2(190.0, 72.0)
+		)
 		action_slots.append(slot)
 
 	var energy_panel := UIFactory.panel(Color("#173C43EC"), 70, Color("#56D7C477"))
@@ -275,18 +292,18 @@ func _build_action_area(root: Control) -> void:
 	energy_panel.add_child(energy_label)
 	var draw_button := UIFactory.button("抽取\n12", UIFactory.VIOLET, true)
 	draw_button.name = "DrawPileButton"
-	UIFactory.place(draw_button, Vector2(168, 838), Vector2(100, 132))
+	UIFactory.place(draw_button, Vector2(154, 868), Vector2(94, 132))
 	draw_button.pressed.connect(func() -> void: emit_toast("剩余 12 个行动项"))
 	root.add_child(draw_button)
 	var discard_button := UIFactory.button("历史\n0", UIFactory.VIOLET, true)
 	discard_button.name = "DiscardPileButton"
-	UIFactory.place(discard_button, Vector2(1518, 838), Vector2(100, 132))
+	UIFactory.place(discard_button, Vector2(1524, 868), Vector2(94, 132))
 	discard_button.pressed.connect(func() -> void: emit_toast("尚无行动历史"))
 	root.add_child(discard_button)
 
 	var hand := HandLayout.new()
 	hand.name = "HandPanel"
-	UIFactory.place(hand, Vector2(256, 694), Vector2(1250, 300))
+	UIFactory.place(hand, Vector2(256, 710), Vector2(1250, 320))
 	root.add_child(hand)
 	for data in HAND_ITEMS:
 		var card := ACTION_ITEM_SCENE.instantiate() as ActionItemView
@@ -298,25 +315,45 @@ func _build_action_area(root: Control) -> void:
 		card_views[data.item_id] = card
 		item_data[data.item_id] = data
 
-	var action_buttons := UIFactory.vbox(12)
+	var action_buttons := Control.new()
 	action_buttons.name = "ActionButtonGroup"
-	UIFactory.place(action_buttons, Vector2(1640, 690), Vector2(184, 280))
+	UIFactory.place(action_buttons, Vector2(1640, 714), Vector2(184, 252))
 	root.add_child(action_buttons)
-	confirm_button = UIFactory.button("确认行动", UIFactory.MINT)
+	confirm_button = V6Button.new()
 	confirm_button.name = "ConfirmActionsButton"
+	confirm_button.text = "确认行动"
 	confirm_button.disabled = true
 	confirm_button.pressed.connect(_confirm_actions)
 	action_buttons.add_child(confirm_button)
-	end_turn_button = UIFactory.button("结束回合", UIFactory.CORAL)
+	UIFactory.place(
+		confirm_button,
+		Vector2.ZERO,
+		Vector2(184, 82)
+	)
+	end_turn_button = V6Button.new()
 	end_turn_button.name = "EndTurnButton"
+	end_turn_button.text = "结束回合"
+	end_turn_button.visual_style = V6Button.VisualStyle.DANGER
 	end_turn_button.disabled = true
 	end_turn_button.pressed.connect(_finish_battle)
 	action_buttons.add_child(end_turn_button)
-	recall_button = UIFactory.button("撤回", UIFactory.VIOLET, true)
+	UIFactory.place(
+		end_turn_button,
+		Vector2(0, 96),
+		Vector2(184, 82)
+	)
+	recall_button = V6Button.new()
 	recall_button.name = "RecallButton"
+	recall_button.text = "撤回"
+	recall_button.visual_style = V6Button.VisualStyle.SECONDARY
 	recall_button.disabled = true
 	recall_button.pressed.connect(_recall_last)
 	action_buttons.add_child(recall_button)
+	UIFactory.place(
+		recall_button,
+		Vector2(0, 192),
+		Vector2(184, 60)
+	)
 
 
 func _build_overlays() -> void:
@@ -338,82 +375,46 @@ func _build_overlays() -> void:
 
 
 func _on_hand_item_selected(item_id: StringName) -> void:
-	if phase != "PLANNING":
-		return
-	var existing := queued_items.find(item_id)
-	if existing >= 0:
-		queued_items[existing] = &""
-	else:
-		var empty_slot := queued_items.find(&"")
-		if empty_slot < 0:
-			emit_toast("三个行动槽已经排满", &"warning")
-			return
-		var data: Dictionary = item_data[item_id]
-		var spent := _queued_cost() + int(data.cost)
-		if spent > energy:
-			emit_toast("声能不足", &"warning")
-			return
-		queued_items[empty_slot] = item_id
-	_refresh_queue()
+	controller.toggle_action(item_id)
 
 
 func _queue_item(item_id: StringName, slot_index: int) -> void:
-	if phase != "PLANNING":
-		return
-	var existing := queued_items.find(item_id)
-	if existing >= 0:
-		queued_items[existing] = &""
-	var displaced := queued_items[slot_index]
-	if displaced != &"":
-		queued_items[slot_index] = &""
-	var projected_cost := _queued_cost() + int(item_data[item_id].cost)
-	if projected_cost > energy:
-		emit_toast("声能不足，无法放入该槽", &"warning")
-		if displaced != &"":
-			queued_items[slot_index] = displaced
-		return
-	queued_items[slot_index] = item_id
-	_refresh_queue()
+	controller.drop_action(item_id, slot_index)
 
 
 func _on_slot_pressed(slot_index: int) -> void:
-	if queued_items[slot_index] != &"":
-		queued_items[slot_index] = &""
-		_refresh_queue()
+	controller.remove_action_at(slot_index)
 
 
 func _recall_last() -> void:
-	for index in range(queued_items.size() - 1, -1, -1):
-		if queued_items[index] != &"":
-			queued_items[index] = &""
-			break
+	controller.recall_last_action()
+
+
+func _on_action_queue_changed(
+	queue: Array[StringName],
+	_used_resource: int,
+	_available_resource: int
+) -> void:
+	queued_items = queue.duplicate()
 	_refresh_queue()
 
 
 func _refresh_queue() -> void:
-	var used := 0
 	for i in range(queued_items.size()):
 		var item_id := queued_items[i]
 		if i < action_slots.size() and is_instance_valid(action_slots[i]):
 			action_slots[i].set_item(item_id, item_data[item_id].display_name if item_id != &"" else "")
-		if item_id != &"":
-			used += int(item_data[item_id].cost)
 	for key in card_views:
 		var queue_index := queued_items.find(key)
 		var card: ActionItemView = card_views[key]
 		card.set_selected(queue_index >= 0, queue_index)
-	controller.set_action_resource(energy - used)
 	var queue_is_empty := queued_items.all(func(value: StringName) -> bool: return value == &"")
 	confirm_button.disabled = queue_is_empty
 	recall_button.disabled = queue_is_empty
 
 
 func _queued_cost() -> int:
-	var total := 0
-	for item_id in queued_items:
-		if item_id != &"":
-			total += int(item_data[item_id].cost)
-	return total
+	return controller.queued_action_cost()
 
 
 func _confirm_actions() -> void:
@@ -494,9 +495,7 @@ func _restart_battle() -> void:
 	turn = 1
 	enemy_hp = 100
 	controller.restart()
-	queued_items = [&"", &"", &""]
 	end_turn_button.disabled = true
-	_refresh_queue()
 	emit_toast("战斗已从安全检查点重新开始")
 
 

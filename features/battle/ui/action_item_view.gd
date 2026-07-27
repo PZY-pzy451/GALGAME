@@ -3,6 +3,7 @@ class_name ActionItemView
 
 signal hand_item_selected(item_id: StringName)
 signal detail_requested(item_id: StringName)
+signal drag_cancelled(item_id: StringName)
 
 var view_model := ActionItemViewModel.new()
 var title_label: Label
@@ -11,6 +12,9 @@ var description_label: Label
 var state_badge: Label
 var _press_started_ms := 0
 var _built := false
+var _drag_origin_position := Vector2.ZERO
+var _drag_origin_rotation := 0.0
+var _drag_active := false
 
 
 func _ready() -> void:
@@ -24,6 +28,12 @@ func _ready() -> void:
 
 func setup(data: Dictionary) -> void:
 	view_model = ActionItemViewModel.from_dictionary(data)
+	if _built:
+		_refresh()
+
+
+func setup_view_model(model: ActionItemViewModel) -> void:
+	view_model = model
 	if _built:
 		_refresh()
 
@@ -106,10 +116,35 @@ func _set_display_children_mouse_ignore(node: Node) -> void:
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if not view_model.is_enabled:
 		return null
-	var preview := UIFactory.panel(Color("#263052F2"), 18, UIFactory.MINT)
-	preview.custom_minimum_size = Vector2(180, 90)
-	var text_node := UIFactory.label(view_model.display_name, 20, UIFactory.INK, &"bold")
-	text_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	preview.add_child(text_node)
-	set_drag_preview(preview)
+	_drag_origin_position = position
+	_drag_origin_rotation = rotation
+	_drag_active = true
+	modulate.a = 0.55
+	if get_viewport().gui_is_dragging():
+		var preview := UIFactory.panel(
+			Color("#263052F2"),
+			18,
+			UIFactory.MINT
+		)
+		preview.custom_minimum_size = Vector2(180, 90)
+		var text_node := UIFactory.label(
+			view_model.display_name,
+			20,
+			UIFactory.INK,
+			&"bold"
+		)
+		text_node.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		preview.add_child(text_node)
+		set_drag_preview(preview)
 	return {"item_id": view_model.item_id}
+
+
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_DRAG_END or not _drag_active:
+		return
+	_drag_active = false
+	modulate.a = 1.0
+	position = _drag_origin_position
+	rotation = _drag_origin_rotation
+	if not get_viewport().gui_is_drag_successful():
+		drag_cancelled.emit(view_model.item_id)

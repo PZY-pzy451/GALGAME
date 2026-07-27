@@ -29,6 +29,7 @@
 剧情阅读已拆分为 `NarrativeViewModel`、`NarrativeView` 和 `NarrativeController`；剧情节点、打字机、标签选择与输入锁由 Controller 验证，View 只渲染状态和发送意图。
 单词书已拆分为 `VocabularyViewModel`、`VocabularyView` 和 `VocabularyController`；筛选、搜索、详情和单实例语音状态同源，浏览条件可通过路由 Payload 恢复。
 战斗静态 HUD 由 `BattleViewModel` 与 `BattleScreenController` 驱动，玩家/敌人/意图/伙伴/阶段和通用行动资源均来自完整 Mock。
+三槽行动队列同样由 `BattleScreenController` 校验；`HandLayout` 只排列 0–8 个持有 `ActionItemViewModel` 的 `ActionItemView`。
 
 ## 场景清单
 
