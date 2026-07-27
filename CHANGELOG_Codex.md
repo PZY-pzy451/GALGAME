@@ -1,5 +1,23 @@
 # Codex Changelog
 
+## C02 — CommonOverlayLayer（2026-07-27）
+
+- 新增非 Autoload 的 `OverlayController`，集中验证模态栈、Toast 队列和全局输入锁令牌。
+- `CommonOverlayLayer` 支持嵌套模态、关闭栈顶恢复上一层、关闭末层恢复原焦点，以及模态内循环焦点导航。
+- 模态遮罩、场景过渡和全局锁均阻止底层输入；全局锁支持多个异步操作安全叠加与逐一释放。
+- Toast 队列最多显示三条，第四条自动淘汰最早项；支持点击/焦点关闭，并使用符号、文字和边框共同表达状态。
+- 场景过渡改用 V6.0 动效 Token；设置、错误、状态和公告内容复用 C01 Token 与基础组件。
+- 增加 `tests/c02_common_overlay_test.tscn`，用真实 Viewport 输入验证模态、Toast、过渡和全局锁。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `C02_COMMON_OVERLAY_OK`。
+- `C00_PROJECT_SETUP_OK`、`C01_DESIGN_SYSTEM_OK`。
+- `UI_SMOKE_OK: 7 scenes`、`BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 44 verified steps`。
+- 1920×1080 实际渲染人工检查通过。
+
 ## C01 — 设计 Token 与基础组件（2026-07-27）
 
 - 增加 `ui/design_tokens.gd`，集中提供 V6.0 颜色、间距、圆角、字号、动效、Safe Area 与触控尺寸。
