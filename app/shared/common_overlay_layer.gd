@@ -17,6 +17,8 @@ var transition_rect: ColorRect
 var global_input_lock: Control
 var character_archive_controller: CharacterArchiveController
 var character_archive_view: CharacterArchiveView
+var item_archive_controller: ItemArchiveController
+var item_archive_view: ItemArchiveView
 
 var _controller: OverlayController
 var _focus_restore: WeakRef
@@ -269,6 +271,8 @@ func _render_modal(entry: Dictionary) -> void:
 			_build_profile()
 		&"character_archive":
 			_build_character_archive(payload)
+		&"item_archive":
+			_build_item_archive(payload)
 		&"status":
 			_build_status()
 		&"confirm_abandon":
@@ -311,6 +315,8 @@ func _clear_modal_content() -> void:
 		return
 	character_archive_controller = null
 	character_archive_view = null
+	item_archive_controller = null
+	item_archive_view = null
 	for child: Node in modal_content.get_children():
 		modal_content.remove_child(child)
 		child.queue_free()
@@ -451,6 +457,8 @@ func _title_for(kind: StringName, payload: Dictionary) -> String:
 			return "旅者档案"
 		&"character_archive":
 			return "角色档案"
+		&"item_archive":
+			return "众声录 · 关键物品"
 		&"status":
 			return "系统状态"
 		&"confirm_abandon":
@@ -564,6 +572,25 @@ func _build_character_archive(payload: Dictionary) -> void:
 	modal_content.add_child(character_archive_view)
 	character_archive_view.apply_view_model(
 		character_archive_controller.current_view_model
+	)
+
+
+func _build_item_archive(payload: Dictionary) -> void:
+	item_archive_view = ItemArchiveView.new()
+	item_archive_view.name = "ItemArchiveView"
+	item_archive_controller = ItemArchiveController.new(payload)
+	item_archive_controller.view_model_changed.connect(
+		item_archive_view.apply_view_model
+	)
+	item_archive_view.item_selected.connect(
+		item_archive_controller.select_item
+	)
+	item_archive_view.retry_requested.connect(
+		item_archive_controller.retry_load
+	)
+	modal_content.add_child(item_archive_view)
+	item_archive_view.apply_view_model(
+		item_archive_controller.current_view_model
 	)
 
 

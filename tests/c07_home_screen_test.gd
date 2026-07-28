@@ -182,6 +182,12 @@ func _check_overlay_actions() -> void:
 		overlays.back() == &"status",
 		"系统状态条没有请求状态详情"
 	)
+	var codex_button := view.tab_buttons.get(&"codex") as V6Button
+	await _click_control(codex_button, "CodexTabButton")
+	_expect(
+		overlays.back() == &"item_archive",
+		"底部导航没有请求众声录关键物品档案"
+	)
 
 
 func _check_primary_navigation_lock() -> void:

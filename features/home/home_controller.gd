@@ -86,6 +86,11 @@ func request_tab(tab: StringName) -> void:
 			request_review()
 		&"vocabulary":
 			request_vocabulary()
+		&"codex":
+			request_overlay(
+				&"item_archive",
+				{"selected_item_id": &"ITM-BOOK"}
+			)
 		&"settings":
 			request_overlay(&"settings")
 

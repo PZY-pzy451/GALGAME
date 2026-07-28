@@ -28,6 +28,43 @@ func _ready() -> void:
 		return _finish()
 	_check(SaveService.has_save(), "开启新旅途后没有生成存档")
 
+	# Data-driven codex: open from home and inspect a real item entry.
+	await _click_named(app.current_screen, "CodexTabButton")
+	if not await _wait_for(
+		func() -> bool:
+			return (
+				app.overlay.active_modal_kind() == &"item_archive"
+				and app.overlay.item_archive_view != null
+				and app.overlay.item_archive_view
+				.item_buttons.size() == 36
+			),
+		"首页打开众声录关键物品档案"
+	):
+		return _finish()
+	_check(
+		app.overlay.item_archive_view.name_label.text
+		== "白书→众声录"
+		and app.overlay.item_archive_view
+		.trade_rule_label.text
+		== "不可出售 · 不可分解 · 不可抽取",
+		"众声录默认档案或不可交易规则没有渲染"
+	)
+	await _click_named(app.overlay, "ItemButton_ITM_PHONE")
+	_check(
+		app.overlay.item_archive_view.name_label.text
+		== "手机发声软件"
+		and app.overlay.item_archive_view.scenes_label.text
+		.contains("P00"),
+		"众声录真实物品选择没有刷新来源场景"
+	)
+	await _click_named(app.overlay, "ModalCloseButton")
+	if not await _wait_for(
+		func() -> bool:
+			return not app.overlay.is_modal_open(),
+		"关闭众声录"
+	):
+		return _finish()
+
 	# Side path: vocabulary detail, voice, and router back stack.
 	await _click_named(app.current_screen, "OpenVocabularyButton")
 	if not await _wait_route(&"vocabulary", "首页进入单词书"):

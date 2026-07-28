@@ -278,8 +278,16 @@ func _attach_relations(
 	for chapter: ChapterContentData in chapters:
 		chapter_by_id[chapter.chapter_id] = chapter
 	var item_by_name: Dictionary = {}
+	var item_by_id: Dictionary = {}
 	for item: ItemData in items:
 		item_by_name[item.display_name] = item.item_id
+		item_by_id[item.item_id] = item
+		item.related_chapter_ids = _resolve_item_source_ids(
+			item,
+			chapters,
+			chapter_by_id,
+			errors
+		)
 	for unit: LearningUnitData in learning_units:
 		if not chapter_by_id.has(unit.chapter_id):
 			errors.append(
@@ -306,9 +314,96 @@ func _attach_relations(
 	for chapter: ChapterContentData in chapters:
 		for item_name: String in chapter.story_item_names:
 			if item_by_name.has(item_name):
-				chapter.reward_item_ids.append(
-					StringName(item_by_name[item_name])
+				var item_id := StringName(item_by_name[item_name])
+				chapter.reward_item_ids.append(item_id)
+				var item := item_by_id.get(item_id) as ItemData
+				if (
+					item != null
+					and chapter.chapter_id
+					not in item.related_chapter_ids
+				):
+					item.related_chapter_ids.append(
+						chapter.chapter_id
+					)
+	var chapter_order: Dictionary = {}
+	for index: int in range(chapters.size()):
+		chapter_order[chapters[index].chapter_id] = index
+	for item: ItemData in items:
+		item.related_chapter_ids.sort_custom(
+			func(
+				left: StringName,
+				right: StringName
+			) -> bool:
+				return (
+					int(chapter_order.get(left, 999))
+					< int(chapter_order.get(right, 999))
 				)
+		)
+		if item.related_chapter_ids.is_empty():
+			errors.append(
+				"%s 没有关联任何章节场景" % item.item_id
+			)
+
+
+func _resolve_item_source_ids(
+	item: ItemData,
+	chapters: Array[ChapterContentData],
+	chapter_by_id: Dictionary,
+	errors: Array[String]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	var source_tokens := item.source_chapter.split(
+		"/",
+		false
+	)
+	for token_value: String in source_tokens:
+		var token := token_value.strip_edges()
+		if token == "全篇":
+			for chapter: ChapterContentData in chapters:
+				_append_unique_id(result, chapter.chapter_id)
+			continue
+		if token == "序章":
+			_append_unique_id(result, &"P00")
+			continue
+		if token == "尾声":
+			_append_unique_id(result, &"E00")
+			continue
+		if token.ends_with("起"):
+			var start_id := StringName(
+				token.trim_suffix("起")
+			)
+			var found_start := false
+			for chapter: ChapterContentData in chapters:
+				if chapter.chapter_id == start_id:
+					found_start = true
+				if found_start:
+					_append_unique_id(
+						result,
+						chapter.chapter_id
+					)
+			if not found_start:
+				errors.append(
+					"%s 的来源起点不存在：%s"
+					% [item.item_id, start_id]
+				)
+			continue
+		var chapter_id := StringName(token)
+		if chapter_by_id.has(chapter_id):
+			_append_unique_id(result, chapter_id)
+		else:
+			errors.append(
+				"%s 的来源章节不存在：%s"
+				% [item.item_id, token]
+			)
+	return result
+
+
+func _append_unique_id(
+	target: Array[StringName],
+	value: StringName
+) -> void:
+	if value not in target:
+		target.append(value)
 
 
 func _append_model_errors(

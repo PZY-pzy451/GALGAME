@@ -8,6 +8,7 @@ class_name ItemData
 @export_multiline var narrative_function: String = ""
 @export_multiline var gameplay_function: String = ""
 @export var persistence: String = ""
+@export var related_chapter_ids: Array[StringName] = []
 @export var sellable: bool = false
 @export var dismantlable: bool = false
 @export var extractable: bool = false

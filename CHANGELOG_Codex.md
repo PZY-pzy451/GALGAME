@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N06 — V7.0 关键物品与众声录（2026-07-28）
+
+- 扩展 `ItemData.related_chapter_ids`，由 `NovelContentLoader` 根据来源规则和章节物品表装配关联场景并拒绝无场景物品。
+- 支持 `序章`、`尾声`、`全篇`、`C02起` 和多章节来源；白书→众声录关联 19 章，圆糖关联 C01/C05/E00，声音结晶从 C02 延续至尾声。
+- 新增 `ItemCodexEntryViewModel`、`ItemArchiveViewModel`、`ItemArchiveController` 与 `ItemArchiveView`，从 `items.json` 生成 36 件物品档案。
+- 众声录使用真实 Godot 标签与可聚焦滚动按钮展示来源、叙事/玩法功能、持久性和关联场景，并明确显示“不可出售 · 不可分解 · 不可抽取”。
+- 首页底部导航新增众声录入口，通用覆盖层负责组合 Controller/View、模态输入阻断、错误重试和关闭恢复；没有添加交易、分解、抽取、货币或抽卡系统。
+- 完整真实点击流新增“首页→众声录→手机发声软件→关闭”链路，步骤从 116 增至 121。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK` 至 `N06_KEY_ITEMS_CODEX_OK` 全部通过。
+- `N06_KEY_ITEMS_CODEX_OK: 36 non-tradable items with related scenes`。
+- `C07_HOME_SCREEN_OK`。
+- `APP_FULL_FLOW_OK: 121 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 121 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N05 — V7.0 角色档案与关系事件（2026-07-28）
 
 - 新增角色档案 ViewModel、Controller 与 View，从 `characters.json` 生成 13 人目录及角色弧、视觉母题、玩法/Godot 接口、关系说明和创作护栏。

@@ -557,6 +557,7 @@ func _build_bottom_navigation() -> void:
 		{"tab": &"chapter", "name": "StoryTabButton", "text": "◇  主线"},
 		{"tab": &"battle", "name": "ReviewTabButton", "text": "◉  复习"},
 		{"tab": &"vocabulary", "name": "VocabularyTabButton", "text": "あ  单词书"},
+		{"tab": &"codex", "name": "CodexTabButton", "text": "▤  众声录"},
 		{"tab": &"settings", "name": "SettingsTabButton", "text": "⚙  设置"},
 	]
 	for definition: Dictionary in definitions:
