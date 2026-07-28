@@ -5,7 +5,7 @@ const NARRATIVE_VIEW_SCENE := preload(
 )
 
 var view: NarrativeView
-var controller: NarrativeController
+var controller: Variant
 
 # Compatibility accessors retained for the vertical-slice integration tests.
 var speaker_label: Label
@@ -38,7 +38,14 @@ func _build(root: Control) -> void:
 	view = NARRATIVE_VIEW_SCENE.instantiate() as NarrativeView
 	root.add_child(view)
 	UIFactory.full_rect(view)
-	controller = NarrativeController.new(payload)
+	var requested_chapter_id := StringName(
+		payload.get("chapter_id", &"")
+	)
+	controller = (
+		PrologueController.new(payload)
+		if requested_chapter_id == &"P00"
+		else NarrativeController.new(payload)
+	)
 	controller.view_model_changed.connect(_on_view_model_changed)
 	controller.navigation_requested.connect(_on_navigation_requested)
 	controller.overlay_requested.connect(_on_overlay_requested)

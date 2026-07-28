@@ -16,6 +16,12 @@ var active_portrait: StringName
 var chapter_id: StringName
 var source_trace_visible: bool
 var source_trace_text: String
+var story_mode: StringName
+var story_node_id: StringName
+var stage_title: String
+var choice_prompt: String
+var interaction_status: String
+var scene_label: String
 
 
 func _init(
@@ -31,7 +37,13 @@ func _init(
 	active_portrait_value: StringName = &"left",
 	chapter_id_value: StringName = &"P00",
 	source_trace_visible_value: bool = false,
-	source_trace_text_value: String = ""
+	source_trace_text_value: String = "",
+	story_mode_value: StringName = &"legacy",
+	story_node_id_value: StringName = &"",
+	stage_title_value: String = "",
+	choice_prompt_value: String = "",
+	interaction_status_value: String = "",
+	scene_label_value: String = ""
 ) -> void:
 	line_index = line_index_value
 	speaker = speaker_value
@@ -56,3 +68,9 @@ func _init(
 	chapter_id = chapter_id_value
 	source_trace_visible = source_trace_visible_value
 	source_trace_text = source_trace_text_value
+	story_mode = story_mode_value
+	story_node_id = story_node_id_value
+	stage_title = stage_title_value
+	choice_prompt = choice_prompt_value
+	interaction_status = interaction_status_value
+	scene_label = scene_label_value

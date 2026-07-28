@@ -166,7 +166,7 @@ func _check_unlocked_enter_and_lock() -> void:
 		var payload: Dictionary = routes[0].get("payload", {})
 		_expect(
 			StringName(payload.get("chapter_id", &""))
-			== &"prologue"
+			== &"P00"
 			and int(payload.get("chapter_index", -1)) == 0
 			and int(payload.get("narrative_index", -1)) == 0,
 			"进入章节 Payload 不完整"

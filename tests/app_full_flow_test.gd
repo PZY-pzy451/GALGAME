@@ -47,15 +47,16 @@ func _ready() -> void:
 	if not await _wait_route(&"narrative", "章节进入剧情"):
 		return _finish()
 
-	for index in range(4):
-		if app.current_screen.controller.current_view_model.is_typing:
-			await _click_named(app.current_screen, "AdvanceButton")
-		await _click_named(app.current_screen, "AdvanceButton")
-		steps.append("剧情推进 %d/4" % (index + 1))
-	_check(app.current_screen.choice_container.visible, "剧情结束时没有显示选择")
-	await _click_named(app.current_screen, "ChoiceListenButton")
-	if not await _wait_route(&"battle", "剧情选择进入战斗", 5000):
+	if not await _complete_p00_prologue():
 		return _finish()
+	if not await _wait_route(&"battle", "序章保存后进入言界", 5000):
+		return _finish()
+	var prologue_save := SaveService.summary()
+	_check(
+		str(prologue_save.get("chapter", "")) == "第一章 · 第一声"
+		and str(prologue_save.get("safe_node", "")) == "narrative",
+		"序章完成后没有写入 C01 安全节点"
+	)
 
 	# Pause overlay receives input and returns to the same battle.
 	await _click_named(app.current_screen, "PauseButton")
@@ -283,6 +284,65 @@ func _click_control(control: Control, label: String) -> void:
 	get_viewport().push_input(released, true)
 	await get_tree().process_frame
 	steps.append("点击 " + label)
+
+
+func _complete_p00_prologue() -> bool:
+	var narrative: Variant = app.current_screen
+	_check(
+		narrative.controller is PrologueController,
+		"章节入口没有使用 P00 数据控制器"
+	)
+	if not narrative.controller is PrologueController:
+		return false
+	await _advance_p00_dialogue(&"P00_CLASSROOM_READING")
+	await _show_p00_choices("课堂朗读方式")
+	await _click_named(narrative, "UsePhoneVoiceButton")
+	await _advance_p00_dialogue(&"P00_WAIT_SIGNAL")
+	await _show_p00_choices("两下敲击")
+	await _click_named(narrative, "TapDeskButton")
+	await _click_named(narrative, "TapDeskButton")
+	await _show_p00_choices("便签阅读许可")
+	await _click_named(narrative, "KeepUnfinishedButton")
+	await _advance_p00_dialogue(&"P00_LIBRARY_CLUES")
+	await _show_p00_choices("旧图书馆现实线索")
+	await _click_named(narrative, "PhoneMessageButton")
+	await _click_named(narrative, "VoiceNotebookButton")
+	await _click_named(narrative, "VoiceWaveformButton")
+	await _click_named(narrative, "AdvanceButton")
+	await _show_p00_choices("白书问答")
+	await _click_named(narrative, "WaitForMioButton")
+	await _advance_p00_dialogue(&"P00_ENTER_DECISION")
+	await _show_p00_choices("进入言界决定")
+	await _click_named(narrative, "EnterDecisionButton")
+	await _show_p00_choices("进入言界最终确认")
+	await _click_named(narrative, "EnterWordWorldButton")
+	return true
+
+
+func _advance_p00_dialogue(expected_node: StringName) -> void:
+	var narrative: Variant = app.current_screen
+	if narrative.controller.current_view_model.is_typing:
+		await _click_named(narrative, "AdvanceButton")
+	await _click_named(narrative, "AdvanceButton")
+	_check(
+		narrative.controller.current_node_id == expected_node,
+		"P00 没有推进到 %s" % expected_node
+	)
+
+
+func _show_p00_choices(label: String) -> void:
+	var narrative: Variant = app.current_screen
+	if narrative.controller.current_view_model.is_typing:
+		await _click_named(narrative, "AdvanceButton")
+	await _wait_for(
+		func() -> bool:
+			return (
+				app.current_route == &"narrative"
+				and narrative.controller.current_view_model.choices_visible
+				and narrative.choice_container.visible
+			),
+		"P00 显示" + label
+	)
 
 
 func _wait_route(route: StringName, label: String, timeout_ms: int = 4000) -> bool:

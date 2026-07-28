@@ -91,6 +91,14 @@ func _on_navigation_requested(route: StringName, payload: Dictionary, replace_cu
 			&"save_result"
 		)
 		return
+	if payload.get("save_prologue", false):
+		await _save_before_navigation(
+			route,
+			payload,
+			replace_current,
+			&"save_prologue"
+		)
+		return
 	await _replace_screen(route, payload, replace_current)
 
 
@@ -111,6 +119,13 @@ func _save_before_navigation(
 	var saved := false
 	if operation == &"new_game":
 		saved = await SaveService.new_game()
+	elif operation == &"save_prologue":
+		saved = await SaveService.update_progress(
+			"第一章 · 第一声",
+			0,
+			3,
+			&"narrative"
+		)
 	else:
 		saved = await SaveService.update_progress(
 			"第一章 · 风铃镇",

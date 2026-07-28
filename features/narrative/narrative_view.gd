@@ -14,6 +14,7 @@ const TOP_RECT := Rect2(1422.0, -8.0, 402.0, 60.0)
 const DIALOGUE_RECT := Rect2(42.0, 758.0, 1740.0, 240.0)
 const CHOICE_RECT := Rect2(482.0, 320.0, 860.0, 378.0)
 const CONTINUE_RECT := Rect2(1692.0, 922.0, 50.0, 50.0)
+const PROLOGUE_STAGE_RECT := Rect2(288.0, 72.0, 1360.0, 224.0)
 
 var current_view_model := NarrativeViewModel.new()
 var background_layer: TextureRect
@@ -23,12 +24,17 @@ var center_character: Control
 var right_character: Control
 var top_controls: Control
 var source_trace_label: Label
+var prologue_stage: Control
+var prologue_stage_title: Label
+var prologue_scene_label: Label
+var prologue_status_label: RichTextLabel
 var speaker_label: Label
 var dialogue_text: RichTextLabel
 var continue_button: V6Button
 var continue_prompt: Control
 var choice_container: Control
 var choice_stack: VBoxContainer
+var choice_prompt_label: Label
 var input_lock: Control
 var choice_buttons: Dictionary = {}
 var action_buttons: Dictionary = {}
@@ -40,6 +46,7 @@ func _ready() -> void:
 	_build_characters()
 	_build_top_controls()
 	_build_source_trace()
+	_build_prologue_stage()
 	_build_dialogue()
 	_build_choices()
 	_build_input_lock()
@@ -66,6 +73,20 @@ func apply_view_model(view_model: NarrativeViewModel) -> void:
 	input_lock.visible = view_model.input_locked
 	source_trace_label.text = view_model.source_trace_text
 	source_trace_label.visible = view_model.source_trace_visible
+	var is_prologue := view_model.story_mode == &"prologue"
+	character_layer.visible = not is_prologue
+	prologue_stage.visible = is_prologue
+	prologue_stage_title.text = view_model.stage_title
+	prologue_scene_label.text = view_model.scene_label
+	prologue_status_label.text = view_model.interaction_status
+	prologue_status_label.visible = (
+		not view_model.interaction_status.is_empty()
+	)
+	choice_prompt_label.text = (
+		view_model.choice_prompt
+		if not view_model.choice_prompt.is_empty()
+		else "选择下一步"
+	)
 	for action_button: Variant in action_buttons.values():
 		(action_button as V6Button).disabled = view_model.input_locked
 	for choice_id: Variant in choice_buttons:
@@ -272,6 +293,82 @@ func _build_source_trace() -> void:
 	)
 
 
+func _build_prologue_stage() -> void:
+	prologue_stage = PanelContainer.new()
+	prologue_stage.name = "PrologueStage"
+	prologue_stage.z_index = 10
+	prologue_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prologue_stage.add_theme_stylebox_override(
+		&"panel",
+		DesignTokens.make_style_box(
+			Color(DesignTokens.BACKGROUND_SECONDARY, 0.88),
+			DesignTokens.RADIUS_LARGE,
+			Color(DesignTokens.ACCENT_CYAN, 0.42),
+			2,
+			DesignTokens.SPACE_L
+		)
+	)
+	add_child(prologue_stage)
+	UIFactory.place(
+		prologue_stage,
+		PROLOGUE_STAGE_RECT.position,
+		PROLOGUE_STAGE_RECT.size
+	)
+	var content := Control.new()
+	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prologue_stage.add_child(content)
+	UIFactory.place(
+		content,
+		Vector2.ZERO,
+		PROLOGUE_STAGE_RECT.size
+	)
+	prologue_scene_label = UIFactory.label(
+		"",
+		18,
+		DesignTokens.ACCENT_CYAN,
+		&"bold"
+	)
+	prologue_scene_label.name = "PrologueSceneLabel"
+	prologue_scene_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	prologue_scene_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(prologue_scene_label)
+	UIFactory.place(
+		prologue_scene_label,
+		Vector2(42.0, 18.0),
+		Vector2(1276.0, 32.0)
+	)
+	prologue_stage_title = UIFactory.label(
+		"",
+		42,
+		DesignTokens.TEXT_PRIMARY,
+		&"bold"
+	)
+	prologue_stage_title.name = "PrologueStageTitle"
+	prologue_stage_title.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	prologue_stage_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(prologue_stage_title)
+	UIFactory.place(
+		prologue_stage_title,
+		Vector2(42.0, 54.0),
+		Vector2(1276.0, 58.0)
+	)
+	prologue_status_label = UIFactory.rich_text("", 24)
+	prologue_status_label.name = "PrologueStatusLabel"
+	prologue_status_label.fit_content = true
+	prologue_status_label.scroll_active = false
+	prologue_status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(prologue_status_label)
+	UIFactory.place(
+		prologue_status_label,
+		Vector2(96.0, 124.0),
+		Vector2(1168.0, 76.0)
+	)
+
+
 func _build_dialogue() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "DialoguePanel"
@@ -383,16 +480,18 @@ func _build_choices() -> void:
 		Vector2(32.0, 28.0),
 		Vector2(796.0, 322.0)
 	)
-	var prompt := UIFactory.label(
+	choice_prompt_label = UIFactory.label(
 		"风铃塔下的声音正在等待——",
 		30,
 		DesignTokens.TEXT_PRIMARY,
 		&"bold"
 	)
-	prompt.name = "ChoicePrompt"
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.custom_minimum_size.y = 54.0
-	choice_stack.add_child(prompt)
+	choice_prompt_label.name = "ChoicePrompt"
+	choice_prompt_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	choice_prompt_label.custom_minimum_size.y = 54.0
+	choice_stack.add_child(choice_prompt_label)
 
 
 func _build_input_lock() -> void:
@@ -414,22 +513,31 @@ func _rebuild_choice_buttons(
 ) -> void:
 	for child: Node in choice_stack.get_children():
 		if child is V6Button:
+			choice_stack.remove_child(child)
 			child.queue_free()
 	choice_buttons.clear()
 	for choice: Dictionary in choices:
 		var choice_id := StringName(choice.get("id", &""))
 		var button := V6Button.new()
-		button.name = (
-			"ChoiceListenButton"
-			if choice_id == &"answer_echo"
-			else "ChoiceObserveButton"
-		)
+		var requested_name := str(
+			choice.get("node_name", "")
+		).strip_edges()
+		if requested_name.is_empty():
+			requested_name = (
+				"ChoiceListenButton"
+				if choice_id == &"answer_echo"
+				else "ChoiceObserveButton"
+			)
+		button.name = requested_name
 		button.text = str(choice.get("text", "回应"))
 		if StringName(choice.get("tone", &"")) == &"secondary":
 			button.visual_style = V6Button.VisualStyle.SECONDARY
 		button.pressed.connect(_on_choice_pressed.bind(choice_id))
 		choice_stack.add_child(button)
-		button.custom_minimum_size = Vector2(796.0, 86.0)
+		button.custom_minimum_size = Vector2(
+			796.0,
+			76.0 if choices.size() >= 3 else 86.0
+		)
 		choice_buttons[choice_id] = button
 
 
@@ -469,6 +577,16 @@ func _apply_background(background_key: StringName) -> void:
 			color = Color("#101632")
 		&"clear_tower":
 			color = Color("#0B2430")
+		&"mirror":
+			color = Color("#111A31")
+		&"classroom":
+			color = Color("#10192A")
+		&"library":
+			color = Color("#17162A")
+		&"white_book":
+			color = Color("#202238")
+		&"word_world":
+			color = Color("#102D35")
 	var base := background_layer.get_node(
 		"NarrativeBackdropColor"
 	) as ColorRect
@@ -476,6 +594,12 @@ func _apply_background(background_key: StringName) -> void:
 
 
 func _continue_button_text(view_model: NarrativeViewModel) -> String:
+	if view_model.story_mode == &"prologue":
+		if view_model.is_typing:
+			return "完整显示"
+		if view_model.choices_visible:
+			return "请选择"
+		return "继续  ▾"
 	if view_model.after_battle:
 		return (
 			"完整显示"

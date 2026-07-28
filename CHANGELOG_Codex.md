@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## N02 — V7.0 序章数据化（2026-07-28）
+
+- 新增静态类型 `ChoiceData`、扩展 `StoryNodeData`，并用 JSON 驱动 P00 的 15 个剧情、选择、敲击、检查、问答和转场节点。
+- 新增 `PrologueStoryLoader` 与独立 `PrologueController`，校验节点唯一性、引用可达性及必需节点，同时保留 V6 战后剧情控制器。
+- 序章界面使用真实 Godot 文本节点渲染场景标题、选择提示和交互状态；动态选择按钮重建后保持稳定名称与真实鼠标可达性。
+- 完整实现课堂三种等价朗读、两下敲击“我在”、便签阅读许可、手机消息/声音笔记本/波形、白书无惩罚问答、现实物品复查和进入言界。
+- 进入言界时锁定输入，经 Bootstrap 保存进度到第一章安全节点后进入战斗；端到端用例继续验证敌人生命归零前不得结算。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK`、`N01_SOURCE_TRACEABILITY_OK`、`N02_PROLOGUE_STORY_OK`。
+- `C08_CHAPTER_SELECT_OK`、`C09_NARRATIVE_OK`。
+- `APP_FULL_FLOW_OK: 89 verified steps`、`C18_VERTICAL_SLICE_OK: 89 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N01 — V7.0 源内容追踪（2026-07-28）
 
 - 导入 19 条小说章节来源映射，并增加静态类型追踪模型与 CSV 加载校验器。

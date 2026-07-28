@@ -1,0 +1,321 @@
+{
+  "chapter_id": "P00",
+  "start_node_id": "P00_MIRROR",
+  "nodes": [
+    {
+      "node_id": "P00_MIRROR",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "镜前练习",
+      "scene_label": "现实 · 镜前",
+      "text": "澪在镜前练习。呼吸、停顿和再次尝试都属于她自己的表达过程。",
+      "background_key": "mirror",
+      "active_portrait": "center",
+      "next_node_id": "P00_CLASSROOM_READING",
+      "tags": ["mirror_practice"]
+    },
+    {
+      "node_id": "P00_CLASSROOM_READING",
+      "node_type": "choice",
+      "speaker_id": "白音澪",
+      "title": "课堂朗读",
+      "scene_label": "现实教室",
+      "text": "课堂朗读开始。澪可以继续尝试、亲自使用手机发声软件，或主动结束；三种方式都不设优劣和惩罚。",
+      "choice_prompt": "选择这次朗读的表达方式",
+      "background_key": "classroom",
+      "active_portrait": "center",
+      "choices": [
+        {
+          "id": "read_with_own_voice",
+          "text": "继续用自己的声音尝试",
+          "next_node_id": "P00_READ_OWN_OUTCOME",
+          "tone": "primary",
+          "node_name": "ReadOwnVoiceButton",
+          "effects": {"reading_mode": "own_voice"}
+        },
+        {
+          "id": "use_phone_voice",
+          "text": "由澪亲自按下手机播放",
+          "next_node_id": "P00_READ_PHONE_OUTCOME",
+          "tone": "secondary",
+          "node_name": "UsePhoneVoiceButton",
+          "effects": {"reading_mode": "phone"}
+        },
+        {
+          "id": "end_reading",
+          "text": "主动结束这次朗读",
+          "next_node_id": "P00_READ_STOP_OUTCOME",
+          "tone": "secondary",
+          "node_name": "EndReadingButton",
+          "effects": {"reading_mode": "ended"}
+        }
+      ],
+      "tags": ["reading_choice", "no_penalty"]
+    },
+    {
+      "node_id": "P00_READ_OWN_OUTCOME",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "自己的声音",
+      "scene_label": "现实教室",
+      "text": "澪继续尝试。声音是否顺畅不改变这次选择的价值。",
+      "background_key": "classroom",
+      "active_portrait": "center",
+      "next_node_id": "P00_WAIT_SIGNAL"
+    },
+    {
+      "node_id": "P00_READ_PHONE_OUTCOME",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "由自己按下播放",
+      "scene_label": "现实教室",
+      "text": "澪自己按下手机发声软件的播放键。使用辅助工具仍然是她自己的表达。",
+      "background_key": "classroom",
+      "active_portrait": "center",
+      "next_node_id": "P00_WAIT_SIGNAL"
+    },
+    {
+      "node_id": "P00_READ_STOP_OUTCOME",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "主动结束",
+      "scene_label": "现实教室",
+      "text": "澪主动结束这次朗读。停止不会扣除关系，也不会让主线中断。",
+      "background_key": "classroom",
+      "active_portrait": "center",
+      "next_node_id": "P00_WAIT_SIGNAL"
+    },
+    {
+      "node_id": "P00_WAIT_SIGNAL",
+      "node_type": "tap",
+      "speaker_id": "小遥",
+      "title": "“我还在”的暗号",
+      "scene_label": "现实教室",
+      "text": "小遥没有替澪按键。她用两下轻敲表示“我还在”，把下一步留给澪。",
+      "choice_prompt": "完成两下轻敲",
+      "background_key": "classroom",
+      "active_portrait": "left",
+      "required_count": 2,
+      "next_node_id": "P00_PERMISSION_NOTE",
+      "choices": [
+        {
+          "id": "tap_desk",
+          "text": "轻敲桌面",
+          "tone": "primary",
+          "node_name": "TapDeskButton",
+          "effects": {"xiaoyao_wait_signal": true}
+        }
+      ],
+      "tags": ["two_taps", "wait_signal"]
+    },
+    {
+      "node_id": "P00_PERMISSION_NOTE",
+      "node_type": "choice",
+      "speaker_id": "小遥",
+      "title": "未完成的便签",
+      "scene_label": "现实教室",
+      "text": "便签上的表达还没有完成。小遥先征求同意，而不是替澪读出后文。",
+      "choice_prompt": "是否允许小遥读后文？",
+      "background_key": "classroom",
+      "active_portrait": "left",
+      "choices": [
+        {
+          "id": "allow_reading",
+          "text": "允许小遥读后文",
+          "next_node_id": "P00_PERMISSION_ALLOWED",
+          "tone": "primary",
+          "node_name": "AllowReadingButton",
+          "effects": {
+            "read_permission": true,
+            "permission_decided": true
+          }
+        },
+        {
+          "id": "keep_unfinished",
+          "text": "暂时保留未完成的表达",
+          "next_node_id": "P00_PERMISSION_DECLINED",
+          "tone": "secondary",
+          "node_name": "KeepUnfinishedButton",
+          "effects": {
+            "read_permission": false,
+            "permission_decided": true
+          }
+        }
+      ],
+      "tags": ["consent", "no_relationship_loss"]
+    },
+    {
+      "node_id": "P00_PERMISSION_ALLOWED",
+      "node_type": "narrative",
+      "speaker_id": "小遥",
+      "title": "得到许可",
+      "scene_label": "现实教室",
+      "text": "小遥只在得到许可后读出后文。这个选择只会改变之后回忆这件事时的台词。",
+      "background_key": "classroom",
+      "active_portrait": "left",
+      "next_node_id": "P00_LIBRARY_CLUES"
+    },
+    {
+      "node_id": "P00_PERMISSION_DECLINED",
+      "node_type": "narrative",
+      "speaker_id": "小遥",
+      "title": "保留未完成",
+      "scene_label": "现实教室",
+      "text": "小遥接受“暂时不读”。拒绝不会降低永久关系，未完成的表达仍属于澪。",
+      "background_key": "classroom",
+      "active_portrait": "left",
+      "next_node_id": "P00_LIBRARY_CLUES"
+    },
+    {
+      "node_id": "P00_LIBRARY_CLUES",
+      "node_type": "checklist",
+      "speaker_id": "白音澪",
+      "title": "旧图书馆的现实物品",
+      "scene_label": "旧图书馆",
+      "text": "进入白书之前，澪可以按任意顺序检查手机消息、想亲口说出的词语笔记和发声软件留下的波形。",
+      "choice_prompt": "检查三项现实线索",
+      "background_key": "library",
+      "active_portrait": "center",
+      "required_count": 3,
+      "next_node_id": "P00_WHITE_BOOK_QUESTION",
+      "choices": [
+        {
+          "id": "check_phone_message",
+          "text": "查看手机消息",
+          "tone": "primary",
+          "node_name": "PhoneMessageButton",
+          "feedback": "手机消息停在屏幕上，等澪决定什么时候查看。",
+          "effects": {"checked_phone_message": true}
+        },
+        {
+          "id": "check_voice_notebook",
+          "text": "翻看想亲口说出的词语笔记",
+          "tone": "secondary",
+          "node_name": "VoiceNotebookButton",
+          "feedback": "笔记里保留着「おはよう」「ありがとう」「まって」「ここ」「なまえ」。",
+          "effects": {"checked_voice_notebook": true}
+        },
+        {
+          "id": "check_waveform",
+          "text": "观察手机发声软件的波形",
+          "tone": "secondary",
+          "node_name": "VoiceWaveformButton",
+          "feedback": "波形记录了声音；是否播放仍由澪决定。",
+          "effects": {"checked_voice_waveform": true}
+        }
+      ],
+      "tags": ["phone_message", "voice_notebook", "waveform"]
+    },
+    {
+      "node_id": "P00_WHITE_BOOK_QUESTION",
+      "node_type": "question",
+      "speaker_id": "白书",
+      "title": "白书问答",
+      "scene_label": "旧图书馆 · 纯白书",
+      "text": "纯白书让名字的字迹开始褪色，并问：小遥为什么不能替澪按下播放键？",
+      "choice_prompt": "选择符合序章经历的回答",
+      "background_key": "white_book",
+      "active_portrait": "right",
+      "choices": [
+        {
+          "id": "wait_for_mio",
+          "text": "等待，并把播放的决定留给澪",
+          "next_node_id": "P00_NAME_FADE",
+          "tone": "primary",
+          "node_name": "WaitForMioButton",
+          "correct": true,
+          "feedback": "等待不是代替；声音何时送出应由澪决定。",
+          "effects": {"white_book_answered": true}
+        },
+        {
+          "id": "speak_for_mio",
+          "text": "替澪按下播放，让表达尽快完成",
+          "tone": "secondary",
+          "node_name": "SpeakForMioButton",
+          "correct": false,
+          "feedback": "更快完成不等于让声音属于澪。白书不扣分，只把问题再次交还。",
+          "effects": {}
+        }
+      ],
+      "tags": ["white_book_question", "retry_without_penalty"]
+    },
+    {
+      "node_id": "P00_NAME_FADE",
+      "node_type": "narrative",
+      "speaker_id": "白书",
+      "title": "名字褪色",
+      "scene_label": "旧图书馆 · 纯白书",
+      "text": "回答之后，名字继续从纸面褪去。纯白书把“声音需要抵达的位置”指向言界。",
+      "background_key": "white_book",
+      "active_portrait": "right",
+      "next_node_id": "P00_ENTER_DECISION"
+    },
+    {
+      "node_id": "P00_ENTER_DECISION",
+      "node_type": "choice",
+      "speaker_id": "白音澪",
+      "title": "进入以前",
+      "scene_label": "旧图书馆 · 纯白书",
+      "text": "澪可以继续检查现实物品，也可以在准备好后回应纯白书。",
+      "choice_prompt": "决定下一步",
+      "background_key": "white_book",
+      "active_portrait": "center",
+      "choices": [
+        {
+          "id": "inspect_reality_again",
+          "text": "继续检查现实物品",
+          "next_node_id": "P00_REALITY_RECHECK",
+          "tone": "secondary",
+          "node_name": "CheckRealityButton",
+          "effects": {"rechecked_reality": true}
+        },
+        {
+          "id": "answer_white_book",
+          "text": "由澪确认，回应纯白书",
+          "next_node_id": "P00_ENTER_WORD_WORLD",
+          "tone": "primary",
+          "node_name": "EnterDecisionButton",
+          "effects": {}
+        }
+      ],
+      "tags": ["enter_consent"]
+    },
+    {
+      "node_id": "P00_REALITY_RECHECK",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "现实仍在这里",
+      "scene_label": "旧图书馆",
+      "text": "手机、笔记、铅笔和纯白书都还在原处。检查不会触发倒计时。",
+      "background_key": "library",
+      "active_portrait": "center",
+      "next_node_id": "P00_ENTER_DECISION",
+      "tags": ["no_countdown"]
+    },
+    {
+      "node_id": "P00_ENTER_WORD_WORLD",
+      "node_type": "transition",
+      "speaker_id": "白书",
+      "title": "声音抵达的位置",
+      "scene_label": "现实与言界之间",
+      "text": "澪亲自确认进入。纯白书打开通往言界的入口，序章安全节点准备写入。",
+      "choice_prompt": "确认进入言界",
+      "background_key": "word_world",
+      "active_portrait": "center",
+      "save_checkpoint": true,
+      "choices": [
+        {
+          "id": "enter_word_world",
+          "text": "穿过白书，进入言界",
+          "tone": "primary",
+          "node_name": "EnterWordWorldButton",
+          "effects": {
+            "complete_prologue": true,
+            "prologue_completed": true
+          }
+        }
+      ],
+      "tags": ["enter_word_world", "safe_checkpoint"]
+    }
+  ]
+}

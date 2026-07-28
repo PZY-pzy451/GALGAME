@@ -8,7 +8,7 @@
 
 - [x] N00 内容 Schema 与加载器：19 章、13 角色、36 物品、19 学习单元、16 遭遇及 JSON 校验。
 - [x] N01 源内容追踪：19 条唯一映射、跨表一致性校验及剧情页开发模式来源标签。
-- [ ] N02 序章数据化。
+- [x] N02 序章数据化：15 个 P00 节点、三种等价朗读、两下敲击、阅读许可、现实线索、白书问答与 C01 安全转场。
 - [ ] N03 第一章纵向切片。
 - [ ] N04 章节状态与安全存档。
 - [ ] N05 角色档案与关系事件。
@@ -45,7 +45,7 @@
 - [x] C15 Pause 与 Result：设置后仍暂停、学习/战斗结算、无评级、保存状态和继续门控。
 - [x] C16 输入与响应式：鼠标/触摸同语义、统一返回、有效焦点环、SafeArea 与六种画幅验证。
 - [x] C17 测试与快照：22 项一键 headless 套件、7 场景覆盖映射、Signal 去重和 12 张状态快照。
-- [x] C18 纵向切片联调：69 步真实输入、三回合胜利门控、保存失败恢复、Windows/Android 导出与双平台交付包。
+- [x] C18 纵向切片联调：89 步真实输入、P00 数据序章、三回合胜利门控、保存失败恢复、Windows/Android 导出与双平台交付包。
 
 ## 当前状态
 
@@ -61,6 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
+- [x] V7.0 N00–N02 完成，P00 可从章节入口完整游玩并保存到第一章安全节点。
 
 ## 验收口径
 
@@ -73,6 +74,7 @@
 ## 完成摘要
 
 - 主流程：启动 → 主菜单 → 首页 → 章节 → 剧情 → 战斗 → 结算 → 剧情/首页。
+- P00 序章：镜前练习 → 课堂朗读 → 两下敲击 → 便签许可 → 旧图书馆三项现实线索 → 白书问答 → 进入言界。
 - 辅助流程：单词书、复习入口、公告、帮助、设置、玩家档案、状态详情。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
@@ -102,11 +104,14 @@
 - `tests/c15_pause_result_test.tscn`：`C15_PAUSE_RESULT_OK`，覆盖暂停遮罩/面板、设置后保持暂停、八个结算矩形、学习/战斗摘要、无评级和保存失败重试门控。
 - `tests/c16_input_responsive_test.tscn`：`C16_INPUT_RESPONSIVE_OK: 6 aspect ratios`，覆盖鼠标/触摸、Android 返回、焦点过滤、SafeArea 与六种画幅。
 - `tests/c17_test_coverage_test.tscn`：`C17_TEST_COVERAGE_OK: 22 tests, 7 scenes, 12 snapshots`，覆盖测试映射、快照完整性和 Signal 生命周期。
-- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 69 verified steps`，包含三回合胜利门控、结算真实写入失败和重试恢复。
+- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 89 verified steps`，包含 P00 完整序章、三回合胜利门控、结算真实写入失败和重试恢复。
+- `tests/n00_content_schema_test.tscn`：`N00_CONTENT_SCHEMA_OK: 19 chapters, 13 characters, 36 items, 19 learning units, 16 encounters`。
+- `tests/n01_source_traceability_test.tscn`：`N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
+- `tests/n02_prologue_story_test.tscn`：`N02_PROLOGUE_STORY_OK: 15 nodes, complete P00 interaction flow`。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 69 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情打字机、暂停、三回合战斗、敌人归零结算、保存失败恢复与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 89 verified steps`，覆盖新旅途、设置、首页、单词书、P00 序章、C01 安全存档、暂停、三回合战斗、敌人归零结算、保存失败恢复与返回首页。
 - 主场景无交互启动 240 帧：通过。
 - `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
 - Windows V6 Release EXE 独立启动退出码 0：通过。
