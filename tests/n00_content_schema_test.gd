@@ -16,13 +16,16 @@ func _ready() -> void:
 	var items := _items(payload.get("items", []))
 	var learning := _learning(payload.get("learning_units", []))
 	var encounters := _encounters(payload.get("encounters", []))
+	var locations := _locations(payload.get("locations", []))
 	_expect(chapters.size() == 19, "章节数量不是 19")
 	_expect(characters.size() == 13, "角色数量不是 13")
 	_expect(items.size() == 36, "物品数量不是 36")
 	_expect(learning.size() == 19, "学习映射数量不是 19")
 	_expect(encounters.size() == 16, "遭遇数量不是 16")
+	_expect(locations.size() == 16, "地点数量不是 16")
 	_check_chapters(chapters)
 	_check_cross_references(chapters, learning, encounters)
+	_check_location_references(chapters, locations)
 	_check_item_guardrails(items)
 	_check_rejected_documents(loader)
 	_finish(
@@ -30,7 +33,8 @@ func _ready() -> void:
 		characters.size(),
 		items.size(),
 		learning.size(),
-		encounters.size()
+		encounters.size(),
+		locations.size()
 	)
 
 
@@ -105,6 +109,30 @@ func _check_item_guardrails(items: Array[ItemData]) -> void:
 		)
 
 
+func _check_location_references(
+	chapters: Array[ChapterContentData],
+	locations: Array[LocationData]
+) -> void:
+	var chapter_ids: Dictionary = {}
+	for chapter: ChapterContentData in chapters:
+		chapter_ids[chapter.chapter_id] = true
+		_expect(
+			not chapter.location_ids.is_empty(),
+			"%s 没有关联地点" % chapter.chapter_id
+		)
+	for location: LocationData in locations:
+		_expect(
+			not location.chapter_ids.is_empty(),
+			"%s 没有关联章节" % location.location_id
+		)
+		for chapter_id: StringName in location.chapter_ids:
+			_expect(
+				chapter_ids.has(chapter_id),
+				"%s 引用了未知章节 %s"
+				% [location.location_id, chapter_id]
+			)
+
+
 func _check_rejected_documents(loader: NovelContentLoader) -> void:
 	_expect(
 		not loader.validate_json_text(&"chapters", "{").is_empty(),
@@ -123,6 +151,13 @@ func _check_rejected_documents(loader: NovelContentLoader) -> void:
 			[["ITM-INVALID"]]
 		).is_empty(),
 		"字段不足的物品未被拒绝"
+	)
+	_expect(
+		not loader.validate_document(
+			&"locations",
+			[["LOC-INVALID"]]
+		).is_empty(),
+		"字段不足的地点未被拒绝"
 	)
 
 
@@ -171,6 +206,15 @@ func _encounters(value: Variant) -> Array[EncounterData]:
 	return result
 
 
+func _locations(value: Variant) -> Array[LocationData]:
+	var result: Array[LocationData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is LocationData:
+				result.append(entry as LocationData)
+	return result
+
+
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
@@ -181,7 +225,8 @@ func _finish(
 	character_count: int,
 	item_count: int,
 	learning_count: int,
-	encounter_count: int
+	encounter_count: int,
+	location_count: int
 ) -> void:
 	if failures.is_empty():
 		print(
@@ -190,6 +235,7 @@ func _finish(
 			% [chapter_count, character_count, item_count]
 			+ "%d learning units, %d encounters"
 			% [learning_count, encounter_count]
+			+ ", %d locations" % location_count
 		)
 		get_tree().quit(0)
 		return

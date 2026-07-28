@@ -7,6 +7,7 @@ const CHARACTERS_PATH := DATA_ROOT + "/characters.json"
 const ITEMS_PATH := DATA_ROOT + "/items.json"
 const LEARNING_PATH := DATA_ROOT + "/learning_map.json"
 const ENCOUNTERS_PATH := DATA_ROOT + "/encounters.json"
+const LOCATIONS_PATH := DATA_ROOT + "/locations.json"
 
 
 func load_all() -> Dictionary:
@@ -25,6 +26,10 @@ func load_all() -> Dictionary:
 	)
 	var learning_units := _learning_models(
 		_read_json_array(LEARNING_PATH, "学习单元", errors),
+		errors
+	)
+	var locations := _location_models(
+		_read_json_array(LOCATIONS_PATH, "地点", errors),
 		errors
 	)
 	var encounters := _encounter_models(
@@ -52,6 +57,11 @@ func load_all() -> Dictionary:
 		_encounter_ids(encounters),
 		errors
 	)
+	_validate_unique_ids(
+		"地点",
+		_location_ids(locations),
+		errors
+	)
 	_attach_relations(
 		chapters,
 		items,
@@ -59,6 +69,7 @@ func load_all() -> Dictionary:
 		encounters,
 		errors
 	)
+	_attach_locations(chapters, locations, errors)
 	return {
 		"ok": errors.is_empty(),
 		"errors": errors,
@@ -67,6 +78,7 @@ func load_all() -> Dictionary:
 		"items": items,
 		"learning_units": learning_units,
 		"encounters": encounters,
+		"locations": locations,
 	}
 
 
@@ -125,6 +137,13 @@ func validate_document(
 			_validate_unique_ids(
 				"遭遇",
 				_encounter_ids(encounters),
+				errors
+			)
+		&"locations":
+			var locations := _location_models(rows, errors)
+			_validate_unique_ids(
+				"地点",
+				_location_ids(locations),
 				errors
 			)
 		_:
@@ -265,6 +284,105 @@ func _encounter_models(
 		)
 		models.append(model)
 	return models
+
+
+func _location_models(
+	rows: Array,
+	errors: Array[String]
+) -> Array[LocationData]:
+	var models: Array[LocationData] = []
+	for index: int in range(rows.size()):
+		if not rows[index] is Array:
+			errors.append("地点第 %d 项必须是数组" % index)
+			continue
+		var row := rows[index] as Array
+		if row.size() != 4:
+			errors.append("地点第 %d 项必须包含 4 个字段" % index)
+		var model := LocationData.from_row(row)
+		_append_model_errors(
+			"地点第 %d 项" % index,
+			model.validation_errors(),
+			errors
+		)
+		models.append(model)
+	return models
+
+
+func _attach_locations(
+	chapters: Array[ChapterContentData],
+	locations: Array[LocationData],
+	errors: Array[String]
+) -> void:
+	var chapter_by_id: Dictionary = {}
+	for chapter: ChapterContentData in chapters:
+		chapter_by_id[chapter.chapter_id] = chapter
+	for location: LocationData in locations:
+		location.chapter_ids = _resolve_location_chapter_ids(
+			location,
+			chapters,
+			errors
+		)
+		if location.chapter_ids.is_empty():
+			errors.append(
+				"%s 没有关联任何有效章节"
+				% location.location_id
+			)
+		if not ResourceLoader.exists(
+			location.placeholder_scene_path,
+			"PackedScene"
+		):
+			errors.append(
+				"%s 的占位场景不存在：%s"
+				% [
+					location.location_id,
+					location.placeholder_scene_path,
+				]
+			)
+		for chapter_id: StringName in location.chapter_ids:
+			var chapter := (
+				chapter_by_id.get(chapter_id)
+				as ChapterContentData
+			)
+			if (
+				chapter != null
+				and location.location_id not in chapter.location_ids
+			):
+				chapter.location_ids.append(location.location_id)
+	for chapter: ChapterContentData in chapters:
+		if chapter.location_ids.is_empty():
+			errors.append(
+				"%s 没有关联 locations.json 地点"
+				% chapter.chapter_id
+			)
+
+
+func _resolve_location_chapter_ids(
+	location: LocationData,
+	chapters: Array[ChapterContentData],
+	errors: Array[String]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for token_value: String in location.chapter_reference.split(
+		"/",
+		false
+	):
+		var token := token_value.strip_edges()
+		var resolved_id: StringName = &""
+		for chapter: ChapterContentData in chapters:
+			var chapter_text := str(chapter.chapter_id)
+			if token == chapter_text or token.begins_with(
+				chapter_text
+			):
+				resolved_id = chapter.chapter_id
+				break
+		if resolved_id == &"":
+			errors.append(
+				"%s 引用了未知章节：%s"
+				% [location.location_id, token]
+			)
+			continue
+		_append_unique_id(result, resolved_id)
+	return result
 
 
 func _attach_relations(
@@ -469,4 +587,13 @@ func _encounter_ids(
 	var result: Array[StringName] = []
 	for model: EncounterData in models:
 		result.append(model.encounter_id)
+	return result
+
+
+func _location_ids(
+	models: Array[LocationData]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for model: LocationData in models:
+		result.append(model.location_id)
 	return result

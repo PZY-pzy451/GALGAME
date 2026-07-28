@@ -91,6 +91,11 @@ func request_tab(tab: StringName) -> void:
 				&"item_archive",
 				{"selected_item_id": &"ITM-BOOK"}
 			)
+		&"map":
+			request_overlay(
+				&"location_map",
+				{"selected_location_id": &"LOC-START"}
+			)
 		&"settings":
 			request_overlay(&"settings")
 

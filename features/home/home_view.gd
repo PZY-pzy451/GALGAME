@@ -560,13 +560,21 @@ func _build_bottom_navigation() -> void:
 		{"tab": &"codex", "name": "CodexTabButton", "text": "▤  众声录"},
 		{"tab": &"settings", "name": "SettingsTabButton", "text": "⚙  设置"},
 	]
+	definitions.insert(
+		4,
+		{
+			"tab": &"map",
+			"name": "LocationMapTabButton",
+			"text": "⌖ 地点地图",
+		}
+	)
 	for definition: Dictionary in definitions:
 		var tab := StringName(definition.get("tab", &"home"))
 		var button := V6Button.new()
 		button.name = str(definition.get("name", "HomeTab"))
 		button.text = str(definition.get("text", "导航"))
 		button.visual_style = V6Button.VisualStyle.SECONDARY
-		button.custom_minimum_size = Vector2(250.0, 72.0)
+		button.custom_minimum_size = Vector2(214.0, 72.0)
 		button.pressed.connect(_on_tab_pressed.bind(tab))
 		row.add_child(button)
 		tab_buttons[tab] = button

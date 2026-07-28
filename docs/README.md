@@ -13,6 +13,7 @@
 - `006-chapter-state-safe-save.md`：N04 schema v2、四类章节状态、安全恢复与迁移验收口径。
 - `007-character-profiles-relationships.md`：N05 数据驱动角色档案、关系事件与永久关系保护规则。
 - `008-key-items-codex.md`：N06 关键物品、关联章节、不可交易规则与众声录档案。
+- `009-location-chapter-map.md`：N07 地点数据、章节关联、多入口地图与占位场景。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。

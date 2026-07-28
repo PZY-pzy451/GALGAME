@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N07 — V7.0 地点与章节地图（2026-07-28）
+
+- 从交付包导入 `locations.json` 的 16 个地点，新增 `LocationData`，由 `NovelContentLoader` 统一校验地点 ID、章节引用和占位场景路径。
+- 建立地点与 19 个章节的双向关联；支持 `C16投影` 等带说明的章节引用，现实教室解析为 P00/C07/C16，旧图书馆解析为 P00/C12/E00。
+- 新增 `LocationMapViewModel`、`LocationMapController` 和 `LocationMapView`，首页“地点地图”可浏览 16 个地点，并按源数据生成多个章节入口。
+- 新增地点占位页的 ViewModel/Controller/View/Screen 分层，以及 16 个可独立加载的 `PackedScene`；占位页只建立数据与导航骨架，没有提前实现 N08 正式章节内容。
+- 地图章节入口由 Controller 校验，非法地点和地点外章节会被拒绝；合法入口通过 CommonOverlay 发出载荷，并由 SceneRouter 进入对应地点场景。
+- 完整真实点击流新增“首页 → 地点地图 → 旧图书馆 → E00 占位场景 → 返回首页”，验证步骤由 121 增至 128。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK: 19 chapters, 13 characters, 36 items, 19 learning units, 16 encounters, 16 locations`。
+- `N07_LOCATION_CHAPTER_MAP_OK: 16 locations, 19 chapters, 16 scenes`。
+- `C07_HOME_SCREEN_OK`。
+- `APP_FULL_FLOW_OK: 128 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 128 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N06 — V7.0 关键物品与众声录（2026-07-28）
 
 - 扩展 `ItemData.related_chapter_ids`，由 `NovelContentLoader` 根据来源规则和章节物品表装配关联场景并拒绝无场景物品。

@@ -7,6 +7,7 @@ class_name ChapterContentData
 @export var release_arc: StringName = &""
 @export var duration: String = ""
 @export var location: String = ""
+@export var location_ids: Array[StringName] = []
 @export_multiline var core: String = ""
 @export_multiline var goal: String = ""
 @export_multiline var learning_focus: String = ""

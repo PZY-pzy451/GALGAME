@@ -13,7 +13,7 @@
 - [x] N04 章节状态与安全存档：schema v2 分离剧情位置、选择旗标、学习进度和安全检查点，支持 v1 迁移与安全恢复。
 - [x] N05 角色档案与关系事件：13 人数据档案、独立关系事件、边界零扣减、C01 圆糖分支与 schema v2 持久化。
 - [x] N06 关键物品与众声录：36 件不可交易物品档案、来源规则、关联场景和首页众声录入口。
-- [ ] N07 地点与章节地图。
+- [x] N07 地点与章节地图：16 个地点、19 章双向关联、16 个占位 PackedScene、多入口地图与完整导航。
 - [ ] N08 清音篇章节框架。
 - [ ] N09 学习单元映射。
 - [ ] N10 遭遇数据框架。
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N06 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，并浏览 13 人档案、关系事件与 36 件关键物品。
+- [x] V7.0 N00–N07 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，并浏览 13 人档案、36 件关键物品及 16 个地点的多入口章节地图。
 
 ## 验收口径
 
@@ -105,18 +105,19 @@
 - `tests/c15_pause_result_test.tscn`：`C15_PAUSE_RESULT_OK`，覆盖暂停遮罩/面板、设置后保持暂停、八个结算矩形、学习/战斗摘要、无评级和保存失败重试门控。
 - `tests/c16_input_responsive_test.tscn`：`C16_INPUT_RESPONSIVE_OK: 6 aspect ratios`，覆盖鼠标/触摸、Android 返回、焦点过滤、SafeArea 与六种画幅。
 - `tests/c17_test_coverage_test.tscn`：`C17_TEST_COVERAGE_OK: 22 tests, 7 scenes, 12 snapshots`，覆盖测试映射、快照完整性和 Signal 生命周期。
-- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 121 verified steps`，包含众声录、P00/C01 完整流程、三阶段胜利门控、结算真实写入失败和重试恢复。
-- `tests/n00_content_schema_test.tscn`：`N00_CONTENT_SCHEMA_OK: 19 chapters, 13 characters, 36 items, 19 learning units, 16 encounters`。
+- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 128 verified steps`，包含众声录、地点多入口地图与占位场景、P00/C01 完整流程、三阶段胜利门控、结算真实写入失败和重试恢复。
+- `tests/n00_content_schema_test.tscn`：`N00_CONTENT_SCHEMA_OK: 19 chapters, 13 characters, 36 items, 19 learning units, 16 encounters, 16 locations`。
 - `tests/n01_source_traceability_test.tscn`：`N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
 - `tests/n02_prologue_story_test.tscn`：`N02_PROLOGUE_STORY_OK: 15 nodes, complete P00 interaction flow`。
 - `tests/n03_chapter_one_slice_test.tscn`：`N03_CHAPTER_ONE_SLICE_OK: 11 story nodes, 3 battle phases, name frame and campfire`。
 - `tests/n04_chapter_state_save_test.tscn`：`N04_CHAPTER_STATE_SAVE_OK: schema v2, separated state, safe resume, migration`，覆盖四区块独立更新、非法安全路由拒绝、真实继续恢复和 v1 迁移回写。
 - `tests/n05_character_relationship_test.tscn`：`N05_CHARACTER_RELATIONSHIP_OK: 13 profiles, protected boundaries, persisted events`，覆盖 13 人档案、真实文本渲染、四类边界零扣减、事件幂等、C01 分支和真实存档。
 - `tests/n06_key_items_codex_test.tscn`：`N06_KEY_ITEMS_CODEX_OK: 36 non-tradable items with related scenes`，覆盖 36 件物品、来源解析、关联场景、不可交易规则和众声录真实文本。
+- `tests/n07_location_chapter_map_test.tscn`：`N07_LOCATION_CHAPTER_MAP_OK: 16 locations, 19 chapters, 16 scenes`，覆盖地点/章节双向关联、16 个 PackedScene、多入口地图、Controller 拒绝非法入口与真实文本渲染。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 121 verified steps`，覆盖新旅途、众声录、P00、C01 战前剧情、三阶段「あ」战、保存失败恢复、姓名框、火堆与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 128 verified steps`，覆盖新旅途、众声录、地点地图、旧图书馆 E00 占位场景、P00、C01 战前剧情、三阶段「あ」战、保存失败恢复、姓名框、火堆与返回首页。
 - 主场景无交互启动 240 帧：通过。
 - `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
 - Windows V6 Release EXE 独立启动退出码 0：通过。

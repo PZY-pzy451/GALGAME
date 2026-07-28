@@ -65,6 +65,61 @@ func _ready() -> void:
 	):
 		return _finish()
 
+	# Data-driven multi-entry map and concrete location placeholder scene.
+	await _click_named(app.current_screen, "LocationMapTabButton")
+	if not await _wait_for(
+		func() -> bool:
+			return (
+				app.overlay.active_modal_kind() == &"location_map"
+				and app.overlay.location_map_view != null
+				and app.overlay.location_map_view
+				.location_buttons.size() == 16
+			),
+		"首页打开地点与章节地图"
+	):
+		return _finish()
+	await _click_named(
+		app.overlay,
+		"LocationButton_LOC_LIBRARY"
+	)
+	_check(
+		app.overlay.location_map_view.name_label.text
+		== "旧图书馆"
+		and app.overlay.location_map_view
+		.chapter_buttons.size() == 3,
+		"地点地图没有刷新旧图书馆多入口"
+	)
+	await _click_named(
+		app.overlay,
+		"ChapterEntry_LOC_LIBRARY_E00"
+	)
+	if not await _wait_route(
+		&"location",
+		"地图进入旧图书馆尾声占位场景"
+	):
+		return _finish()
+	_check(
+		app.current_screen is LocationPlaceholderScreen
+		and app.current_screen.controller
+			.current_view_model.location.get("id", &"")
+			== &"LOC-LIBRARY"
+		and app.current_screen.controller
+			.current_view_model.selected_chapter_id
+			== &"E00"
+		and app.current_screen.view.location_name_label.text
+			== "旧图书馆",
+		"地点占位场景没有保留地图选择"
+	)
+	await _click_named(
+		app.current_screen,
+		"LocationBackButton"
+	)
+	if not await _wait_route(
+		&"home",
+		"地点占位场景返回首页"
+	):
+		return _finish()
+
 	# Side path: vocabulary detail, voice, and router back stack.
 	await _click_named(app.current_screen, "OpenVocabularyButton")
 	if not await _wait_route(&"vocabulary", "首页进入单词书"):

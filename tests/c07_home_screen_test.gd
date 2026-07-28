@@ -188,6 +188,12 @@ func _check_overlay_actions() -> void:
 		overlays.back() == &"item_archive",
 		"底部导航没有请求众声录关键物品档案"
 	)
+	var map_button := view.tab_buttons.get(&"map") as V6Button
+	await _click_control(map_button, "LocationMapTabButton")
+	_expect(
+		overlays.back() == &"location_map",
+		"底部导航没有请求地点与章节地图"
+	)
 
 
 func _check_primary_navigation_lock() -> void:

@@ -10,6 +10,9 @@ const SCREEN_SCENES := {
 	&"vocabulary": preload("res://features/vocabulary/vocabulary_screen.tscn"),
 	&"battle": preload("res://features/battle/scenes/battle_screen.tscn"),
 	&"result": preload("res://features/battle/ui/battle_result_screen.tscn"),
+	&"location": preload(
+		"res://features/map/scenes/location_placeholder_screen.tscn"
+	),
 }
 
 @onready var active_screen_root: Control = $ActiveScreenRoot
@@ -37,6 +40,9 @@ func _ready() -> void:
 	SceneRouter.navigation_requested.connect(_on_navigation_requested)
 	SceneRouter.back_requested.connect(_on_back_requested)
 	overlay.modal_action.connect(_on_modal_action)
+	overlay.location_entry_requested.connect(
+		_on_location_entry_requested
+	)
 	call_deferred("_run_bootstrap")
 
 
@@ -214,7 +220,14 @@ func _replace_screen(
 		current_screen.queue_free()
 	current_route = route
 	current_payload = payload.duplicate(true)
-	current_screen = SCREEN_SCENES[route].instantiate()
+	var screen_scene := _screen_scene(route, payload)
+	if screen_scene == null:
+		SceneRouter.cancel_transition(&"invalid_scene")
+		overlay.release_global_lock(lock_token)
+		transition_running = false
+		overlay.show_toast("地点场景无法读取。", &"error")
+		return
+	current_screen = screen_scene.instantiate()
 	current_screen.set_meta(
 		"route_payload",
 		current_payload.duplicate(true)
@@ -244,6 +257,29 @@ func _connect_screen(screen: Control) -> void:
 
 func _on_overlay_requested(kind: StringName, payload: Dictionary) -> void:
 	overlay.show_modal(kind, payload)
+
+
+func _on_location_entry_requested(payload: Dictionary) -> void:
+	SceneRouter.go(&"location", payload)
+
+
+func _screen_scene(
+	route: StringName,
+	payload: Dictionary
+) -> PackedScene:
+	var fallback := SCREEN_SCENES.get(route) as PackedScene
+	if route != &"location":
+		return fallback
+	var path := str(payload.get("scene_path", ""))
+	if path.is_empty() or not ResourceLoader.exists(
+		path,
+		"PackedScene"
+	):
+		return fallback
+	var resource := ResourceLoader.load(path, "PackedScene")
+	if resource is PackedScene:
+		return resource as PackedScene
+	return fallback
 
 
 func _on_back_requested() -> void:

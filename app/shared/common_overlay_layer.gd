@@ -7,6 +7,7 @@ signal modal_outside_pressed
 signal toast_dismissed(toast_id: int)
 signal transition_finished
 signal global_lock_changed(locked: bool)
+signal location_entry_requested(payload: Dictionary)
 
 var modal_root: Control
 var modal_panel: PanelContainer
@@ -19,6 +20,8 @@ var character_archive_controller: CharacterArchiveController
 var character_archive_view: CharacterArchiveView
 var item_archive_controller: ItemArchiveController
 var item_archive_view: ItemArchiveView
+var location_map_controller: LocationMapController
+var location_map_view: LocationMapView
 
 var _controller: OverlayController
 var _focus_restore: WeakRef
@@ -273,6 +276,8 @@ func _render_modal(entry: Dictionary) -> void:
 			_build_character_archive(payload)
 		&"item_archive":
 			_build_item_archive(payload)
+		&"location_map":
+			_build_location_map(payload)
 		&"status":
 			_build_status()
 		&"confirm_abandon":
@@ -317,6 +322,8 @@ func _clear_modal_content() -> void:
 	character_archive_view = null
 	item_archive_controller = null
 	item_archive_view = null
+	location_map_controller = null
+	location_map_view = null
 	for child: Node in modal_content.get_children():
 		modal_content.remove_child(child)
 		child.queue_free()
@@ -459,6 +466,8 @@ func _title_for(kind: StringName, payload: Dictionary) -> String:
 			return "角色档案"
 		&"item_archive":
 			return "众声录 · 关键物品"
+		&"location_map":
+			return "地点与章节地图"
 		&"status":
 			return "系统状态"
 		&"confirm_abandon":
@@ -592,6 +601,36 @@ func _build_item_archive(payload: Dictionary) -> void:
 	item_archive_view.apply_view_model(
 		item_archive_controller.current_view_model
 	)
+
+
+func _build_location_map(payload: Dictionary) -> void:
+	location_map_view = LocationMapView.new()
+	location_map_view.name = "LocationMapView"
+	location_map_controller = LocationMapController.new(payload)
+	location_map_controller.view_model_changed.connect(
+		location_map_view.apply_view_model
+	)
+	location_map_controller.chapter_entry_requested.connect(
+		_on_location_entry_requested
+	)
+	location_map_view.location_selected.connect(
+		location_map_controller.select_location
+	)
+	location_map_view.chapter_entry_requested.connect(
+		location_map_controller.request_chapter_entry
+	)
+	location_map_view.retry_requested.connect(
+		location_map_controller.retry_load
+	)
+	modal_content.add_child(location_map_view)
+	location_map_view.apply_view_model(
+		location_map_controller.current_view_model
+	)
+
+
+func _on_location_entry_requested(payload: Dictionary) -> void:
+	location_entry_requested.emit(payload.duplicate(true))
+	close_modal()
 
 
 func _build_status() -> void:
