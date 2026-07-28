@@ -1,0 +1,377 @@
+extends RefCounted
+class_name NovelContentLoader
+
+const DATA_ROOT := "res://content/novel/data"
+const CHAPTERS_PATH := DATA_ROOT + "/chapters.json"
+const CHARACTERS_PATH := DATA_ROOT + "/characters.json"
+const ITEMS_PATH := DATA_ROOT + "/items.json"
+const LEARNING_PATH := DATA_ROOT + "/learning_map.json"
+const ENCOUNTERS_PATH := DATA_ROOT + "/encounters.json"
+
+
+func load_all() -> Dictionary:
+	var errors: Array[String] = []
+	var chapters := _chapter_models(
+		_read_json_array(CHAPTERS_PATH, "章节", errors),
+		errors
+	)
+	var characters := _character_models(
+		_read_json_array(CHARACTERS_PATH, "角色", errors),
+		errors
+	)
+	var items := _item_models(
+		_read_json_array(ITEMS_PATH, "物品", errors),
+		errors
+	)
+	var learning_units := _learning_models(
+		_read_json_array(LEARNING_PATH, "学习单元", errors),
+		errors
+	)
+	var encounters := _encounter_models(
+		_read_json_array(ENCOUNTERS_PATH, "遭遇", errors),
+		errors
+	)
+	_validate_unique_ids(
+		"章节",
+		_chapter_ids(chapters),
+		errors
+	)
+	_validate_unique_ids(
+		"角色",
+		_character_ids(characters),
+		errors
+	)
+	_validate_unique_ids("物品", _item_ids(items), errors)
+	_validate_unique_ids(
+		"学习单元",
+		_learning_ids(learning_units),
+		errors
+	)
+	_validate_unique_ids(
+		"遭遇",
+		_encounter_ids(encounters),
+		errors
+	)
+	_attach_relations(
+		chapters,
+		items,
+		learning_units,
+		encounters,
+		errors
+	)
+	return {
+		"ok": errors.is_empty(),
+		"errors": errors,
+		"chapters": chapters,
+		"characters": characters,
+		"items": items,
+		"learning_units": learning_units,
+		"encounters": encounters,
+	}
+
+
+func validate_json_text(
+	document_type: StringName,
+	json_text: String
+) -> Array[String]:
+	var errors: Array[String] = []
+	var parser := JSON.new()
+	var parse_error := parser.parse(json_text)
+	if parse_error != OK:
+		errors.append(
+			"JSON 解析失败（第 %d 行）：%s"
+			% [parser.get_error_line(), parser.get_error_message()]
+		)
+		return errors
+	return validate_document(document_type, parser.data)
+
+
+func validate_document(
+	document_type: StringName,
+	value: Variant
+) -> Array[String]:
+	var errors: Array[String] = []
+	if not value is Array:
+		errors.append("%s 根节点必须是数组" % document_type)
+		return errors
+	var rows: Array = value
+	match document_type:
+		&"chapters":
+			var chapters := _chapter_models(rows, errors)
+			_validate_unique_ids(
+				"章节",
+				_chapter_ids(chapters),
+				errors
+			)
+		&"characters":
+			var characters := _character_models(rows, errors)
+			_validate_unique_ids(
+				"角色",
+				_character_ids(characters),
+				errors
+			)
+		&"items":
+			var items := _item_models(rows, errors)
+			_validate_unique_ids("物品", _item_ids(items), errors)
+		&"learning":
+			var learning := _learning_models(rows, errors)
+			_validate_unique_ids(
+				"学习单元",
+				_learning_ids(learning),
+				errors
+			)
+		&"encounters":
+			var encounters := _encounter_models(rows, errors)
+			_validate_unique_ids(
+				"遭遇",
+				_encounter_ids(encounters),
+				errors
+			)
+		_:
+			errors.append("未知内容文档类型：%s" % document_type)
+	return errors
+
+
+func _read_json_array(
+	path: String,
+	label: String,
+	errors: Array[String]
+) -> Array:
+	if not FileAccess.file_exists(path):
+		errors.append("%s数据文件不存在：%s" % [label, path])
+		return []
+	var parser := JSON.new()
+	var parse_error := parser.parse(
+		FileAccess.get_file_as_string(path)
+	)
+	if parse_error != OK:
+		errors.append(
+			"%s JSON 解析失败（第 %d 行）：%s"
+			% [
+				label,
+				parser.get_error_line(),
+				parser.get_error_message(),
+			]
+		)
+		return []
+	if not parser.data is Array:
+		errors.append("%s JSON 根节点必须是数组" % label)
+		return []
+	return parser.data as Array
+
+
+func _chapter_models(
+	rows: Array,
+	errors: Array[String]
+) -> Array[ChapterContentData]:
+	var models: Array[ChapterContentData] = []
+	for index: int in range(rows.size()):
+		if not rows[index] is Dictionary:
+			errors.append("章节第 %d 项必须是对象" % index)
+			continue
+		var model := ChapterContentData.from_dictionary(
+			rows[index] as Dictionary
+		)
+		_append_model_errors(
+			"章节第 %d 项" % index,
+			model.validation_errors(),
+			errors
+		)
+		models.append(model)
+	return models
+
+
+func _character_models(
+	rows: Array,
+	errors: Array[String]
+) -> Array[CharacterData]:
+	var models: Array[CharacterData] = []
+	for index: int in range(rows.size()):
+		if not rows[index] is Dictionary:
+			errors.append("角色第 %d 项必须是对象" % index)
+			continue
+		var model := CharacterData.from_dictionary(
+			rows[index] as Dictionary
+		)
+		_append_model_errors(
+			"角色第 %d 项" % index,
+			model.validation_errors(),
+			errors
+		)
+		models.append(model)
+	return models
+
+
+func _item_models(
+	rows: Array,
+	errors: Array[String]
+) -> Array[ItemData]:
+	var models: Array[ItemData] = []
+	for index: int in range(rows.size()):
+		if not rows[index] is Array:
+			errors.append("物品第 %d 项必须是数组" % index)
+			continue
+		var row := rows[index] as Array
+		if row.size() != 7:
+			errors.append("物品第 %d 项必须包含 7 个字段" % index)
+		var model := ItemData.from_row(row)
+		_append_model_errors(
+			"物品第 %d 项" % index,
+			model.validation_errors(),
+			errors
+		)
+		models.append(model)
+	return models
+
+
+func _learning_models(
+	rows: Array,
+	errors: Array[String]
+) -> Array[LearningUnitData]:
+	var models: Array[LearningUnitData] = []
+	for index: int in range(rows.size()):
+		if not rows[index] is Dictionary:
+			errors.append("学习单元第 %d 项必须是对象" % index)
+			continue
+		var model := LearningUnitData.from_dictionary(
+			rows[index] as Dictionary
+		)
+		_append_model_errors(
+			"学习单元第 %d 项" % index,
+			model.validation_errors(),
+			errors
+		)
+		models.append(model)
+	return models
+
+
+func _encounter_models(
+	rows: Array,
+	errors: Array[String]
+) -> Array[EncounterData]:
+	var models: Array[EncounterData] = []
+	for index: int in range(rows.size()):
+		if not rows[index] is Array:
+			errors.append("遭遇第 %d 项必须是数组" % index)
+			continue
+		var row := rows[index] as Array
+		if row.size() != 5:
+			errors.append("遭遇第 %d 项必须包含 5 个字段" % index)
+		var model := EncounterData.from_row(row)
+		_append_model_errors(
+			"遭遇第 %d 项" % index,
+			model.validation_errors(),
+			errors
+		)
+		models.append(model)
+	return models
+
+
+func _attach_relations(
+	chapters: Array[ChapterContentData],
+	items: Array[ItemData],
+	learning_units: Array[LearningUnitData],
+	encounters: Array[EncounterData],
+	errors: Array[String]
+) -> void:
+	var chapter_by_id: Dictionary = {}
+	for chapter: ChapterContentData in chapters:
+		chapter_by_id[chapter.chapter_id] = chapter
+	var item_by_name: Dictionary = {}
+	for item: ItemData in items:
+		item_by_name[item.display_name] = item.item_id
+	for unit: LearningUnitData in learning_units:
+		if not chapter_by_id.has(unit.chapter_id):
+			errors.append(
+				"%s 引用了不存在的章节 %s"
+				% [unit.unit_id, unit.chapter_id]
+			)
+			continue
+		var chapter := (
+			chapter_by_id[unit.chapter_id] as ChapterContentData
+		)
+		chapter.learning_units.append(unit)
+	for encounter: EncounterData in encounters:
+		if not chapter_by_id.has(encounter.chapter_id):
+			errors.append(
+				"%s 引用了不存在的章节 %s"
+				% [encounter.encounter_id, encounter.chapter_id]
+			)
+			continue
+		var chapter := (
+			chapter_by_id[encounter.chapter_id]
+			as ChapterContentData
+		)
+		chapter.encounters.append(encounter)
+	for chapter: ChapterContentData in chapters:
+		for item_name: String in chapter.story_item_names:
+			if item_by_name.has(item_name):
+				chapter.reward_item_ids.append(
+					StringName(item_by_name[item_name])
+				)
+
+
+func _append_model_errors(
+	prefix: String,
+	model_errors: Array[String],
+	errors: Array[String]
+) -> void:
+	for message: String in model_errors:
+		errors.append("%s：%s" % [prefix, message])
+
+
+func _validate_unique_ids(
+	label: String,
+	ids: Array[StringName],
+	errors: Array[String]
+) -> void:
+	var seen: Dictionary = {}
+	for content_id: StringName in ids:
+		if content_id == &"":
+			continue
+		if seen.has(content_id):
+			errors.append("%s ID 重复：%s" % [label, content_id])
+		seen[content_id] = true
+
+
+func _chapter_ids(
+	models: Array[ChapterContentData]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for model: ChapterContentData in models:
+		result.append(model.chapter_id)
+	return result
+
+
+func _character_ids(
+	models: Array[CharacterData]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for model: CharacterData in models:
+		result.append(model.character_id)
+	return result
+
+
+func _item_ids(models: Array[ItemData]) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for model: ItemData in models:
+		result.append(model.item_id)
+	return result
+
+
+func _learning_ids(
+	models: Array[LearningUnitData]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for model: LearningUnitData in models:
+		result.append(model.unit_id)
+	return result
+
+
+func _encounter_ids(
+	models: Array[EncounterData]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for model: EncounterData in models:
+		result.append(model.encounter_id)
+	return result

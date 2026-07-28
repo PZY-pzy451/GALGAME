@@ -8,6 +8,7 @@
 /dist/*
 !/dist/.gdignore
 /五十音异世界_Codex交付包_*.zip
+/五十音异世界_小说改编Codex交付包_*.zip
 /assets/reference/*.import
 /assets/wireframes/*.import
 

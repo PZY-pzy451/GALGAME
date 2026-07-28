@@ -1,0 +1,240 @@
+[
+  {
+    "chapter_id": "P00",
+    "focus": "不正式考核；播放、等待、文字输入、确认、返回。",
+    "vocabulary": [
+      "おはよう",
+      "ありがとう",
+      "まって",
+      "ここ",
+      "なまえ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C01",
+    "focus": "新假名「あ」；听音识别、字形选择、一次无提示提取。",
+    "vocabulary": [
+      "あ",
+      "あう",
+      "あい",
+      "あお",
+      "あさ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C02",
+    "focus": "い・う・え・お及元音复习；听音、排序、场景词。",
+    "vocabulary": [
+      "いえ",
+      "うえ",
+      "あお",
+      "いい",
+      "え",
+      "お"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C03",
+    "focus": "か・き・く；かお、きく、くち、かく。",
+    "vocabulary": [
+      "かお",
+      "きく",
+      "くち",
+      "かく",
+      "あか"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C04",
+    "focus": "け・こ与か行复习；こえ、ここ、きく、かく。",
+    "vocabulary": [
+      "こえ",
+      "ここ",
+      "きく",
+      "かく",
+      "いけ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C05",
+    "focus": "さ行；かさ、あさ、すき、いす、そこ。",
+    "vocabulary": [
+      "かさ",
+      "あさ",
+      "すき",
+      "いす",
+      "そこ",
+      "しお"
+    ],
+    "emotional_safety": "high"
+  },
+  {
+    "chapter_id": "C06",
+    "focus": "た行；とき、て、した、つき、ちち。",
+    "vocabulary": [
+      "とき",
+      "て",
+      "した",
+      "つき",
+      "ちち",
+      "たつ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C07",
+    "focus": "な行；なに、ねる、なか、いぬ、ぬの。",
+    "vocabulary": [
+      "なに",
+      "ねる",
+      "なか",
+      "いぬ",
+      "ぬの",
+      "この"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C08",
+    "focus": "は行；ふね、はな、ひと、ほし、へや。",
+    "vocabulary": [
+      "ふね",
+      "はな",
+      "ひと",
+      "ほし",
+      "へや",
+      "はは"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C09",
+    "focus": "ま行；みお、あめ、みみ、まえ、もの。",
+    "vocabulary": [
+      "みお",
+      "あめ",
+      "みみ",
+      "まえ",
+      "もの",
+      "うみ"
+    ],
+    "emotional_safety": "high"
+  },
+  {
+    "chapter_id": "C10A",
+    "focus": "や行；ゆめ、よる、やま、やる。",
+    "vocabulary": [
+      "ゆめ",
+      "よる",
+      "やま",
+      "やる",
+      "へや"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C10B",
+    "focus": "ら行；うた、ひかり、よる、かえる。",
+    "vocabulary": [
+      "うた",
+      "ひかり",
+      "よる",
+      "かえる",
+      "そら",
+      "これ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C11",
+    "focus": "わ、を、ん和清音综合；句子级提取。",
+    "vocabulary": [
+      "わたし",
+      "かわ",
+      "ほん",
+      "またあう",
+      "ことば",
+      "こえ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C12",
+    "focus": "が行与清浊对比；かげ、かぎ、ごご、がんばる。",
+    "vocabulary": [
+      "かげ",
+      "かぎ",
+      "ごご",
+      "ぐあい",
+      "がんばる"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C13",
+    "focus": "ざ行；じぶん、かぜ、みず、ちず。",
+    "vocabulary": [
+      "じぶん",
+      "かぜ",
+      "みず",
+      "ちず",
+      "ぞう"
+    ],
+    "emotional_safety": "high"
+  },
+  {
+    "chapter_id": "C14",
+    "focus": "だ行与低频相似读音；だれ、でる、まど、どう。",
+    "vocabulary": [
+      "だれ",
+      "でる",
+      "まど",
+      "どう",
+      "からだ"
+    ],
+    "emotional_safety": "normal"
+  },
+  {
+    "chapter_id": "C15",
+    "focus": "ば/ぱ行与拗音入门；びょういん、からだ、いたい、やすむ。",
+    "vocabulary": [
+      "びょういん",
+      "からだ",
+      "いたい",
+      "やすむ",
+      "ぱん",
+      "ぺん"
+    ],
+    "emotional_safety": "high"
+  },
+  {
+    "chapter_id": "C16",
+    "focus": "浊音、半浊音、拗音、促音、长音和句子综合。",
+    "vocabulary": [
+      "だいじょうぶ",
+      "びょういん",
+      "いっしょ",
+      "きょう",
+      "こえ",
+      "またあう"
+    ],
+    "emotional_safety": "high"
+  },
+  {
+    "chapter_id": "E00",
+    "focus": "おはよう、ありがとう、またあう句子复习，无评分。",
+    "vocabulary": [
+      "おはよう",
+      "ありがとう",
+      "またあう",
+      "まって",
+      "ここ"
+    ],
+    "emotional_safety": "normal"
+  }
+]

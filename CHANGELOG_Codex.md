@@ -1,5 +1,18 @@
 # Codex Changelog
 
+## N00 — V7.0 内容 Schema 与加载器（2026-07-28）
+
+- 导入小说改编 V7.0 的章节、角色、物品、学习和遭遇 JSON。
+- 新增六类静态类型内容 Resource 与统一 `NovelContentLoader`，覆盖解析错误、必填字段、唯一 ID 和跨表引用校验。
+- 将 19 章的流程数据转换为 189 个稳定节点 ID 的 `StoryNodeData`，保持 V6.0 UI/UX 页面架构不变。
+- 增加 `tests/n00_content_schema_test.tscn`，同时验证内容数量、节点链、C10A/C10B 拆分和物品不可交易规则。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK: 19 chapters, 13 characters, 36 items, 19 learning units, 16 encounters`。
+- `HEADLESS_SUITE_OK: 22 tests`，现有 UI、战斗、存档与导航无回归。
+
 ## FIX-001 — 战斗胜利条件门控（2026-07-28）
 
 - 修复第一章首场战斗在敌人仍有生命时点击“结束回合”便提前进入结算的问题。
