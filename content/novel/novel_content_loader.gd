@@ -270,13 +270,23 @@ func _encounter_models(
 ) -> Array[EncounterData]:
 	var models: Array[EncounterData] = []
 	for index: int in range(rows.size()):
-		if not rows[index] is Array:
-			errors.append("遭遇第 %d 项必须是数组" % index)
+		if not rows[index] is Dictionary:
+			errors.append("遭遇第 %d 项必须是对象" % index)
 			continue
-		var row := rows[index] as Array
-		if row.size() != 5:
-			errors.append("遭遇第 %d 项必须包含 5 个字段" % index)
-		var model := EncounterData.from_row(row)
+		var row := rows[index] as Dictionary
+		var phases_value: Variant = row.get("phases", [])
+		if phases_value is Array:
+			for phase_index: int in range(phases_value.size()):
+				if not phases_value[phase_index] is Dictionary:
+					errors.append(
+						"遭遇第 %d 项的阶段第 %d 项必须是对象"
+						% [index, phase_index]
+					)
+		else:
+			errors.append(
+				"遭遇第 %d 项的 phases 必须是数组" % index
+			)
+		var model := EncounterData.from_dictionary(row)
 		_append_model_errors(
 			"遭遇第 %d 项" % index,
 			model.validation_errors(),
@@ -449,6 +459,15 @@ func _attach_relations(
 			as ChapterContentData
 		)
 		chapter.encounters.append(encounter)
+	for chapter: ChapterContentData in chapters:
+		if chapter.encounters.size() > 1:
+			errors.append(
+				"%s 最多只能关联一个独立遭遇，实际为 %d"
+				% [
+					chapter.chapter_id,
+					chapter.encounters.size(),
+				]
+			)
 	for chapter: ChapterContentData in chapters:
 		for item_name: String in chapter.story_item_names:
 			if item_by_name.has(item_name):

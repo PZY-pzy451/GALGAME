@@ -163,9 +163,17 @@ func _ready() -> void:
 			.contains("选择 / 排序 / 输入")
 		and app.current_screen.view.learning_label.text
 			.contains("C01_LEARN")
+		and app.current_screen.view.encounter_label.text
+			.contains("ENC-02")
+		and app.current_screen.view.encounter_label.text
+			.contains("恢复声音")
+		and app.current_screen.view.encounter_label.text
+			.contains("过量声浪")
+		and app.current_screen.view.encounter_label.text
+			.contains("不显示击杀结果")
 		and app.current_screen.view.mock_state_label.text
-			.contains("学习 CONFIGURED"),
-		"C02 框架没有渲染真实章节、学习映射与已配置状态"
+			.contains("遭遇 CONFIGURED · 学习 CONFIGURED"),
+		"C02 框架没有渲染真实章节、学习与遭遇配置"
 	)
 	await _click_named(
 		app.current_screen,
@@ -189,8 +197,12 @@ func _ready() -> void:
 		and app.current_screen.view.learning_label.text
 			.contains("か・き・く")
 		and app.current_screen.view.learning_label.text
-			.contains("C02_LEARN"),
-		"C03 框架没有保持相邻章节及学习复习数据"
+			.contains("C02_LEARN")
+		and app.current_screen.view.encounter_label.text
+			.contains("ENC-03")
+		and app.current_screen.view.encounter_label.text
+			.contains("多人复核"),
+		"C03 框架没有保持相邻章节、学习及遭遇数据"
 	)
 	await _click_named(
 		app.current_screen,

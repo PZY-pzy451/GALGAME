@@ -155,6 +155,12 @@ func _build_chapter_view() -> Dictionary:
 		as LearningUnitData
 	)
 	var learning_view := _learning_view(learning_unit)
+	var encounter: EncounterData = (
+		_chapter.encounters[0] as EncounterData
+		if not _chapter.encounters.is_empty()
+		else null
+	)
+	var encounter_view := _encounter_view(encounter)
 	return {
 		"id": _chapter.chapter_id,
 		"title": _chapter.source_chapter,
@@ -190,6 +196,37 @@ func _build_chapter_view() -> Dictionary:
 			&"normal"
 		),
 		"encounter": _chapter.encounter_summary,
+		"encounter_configured": encounter_view.get(
+			"configured",
+			false
+		),
+		"encounter_id": encounter_view.get(
+			"encounter_id",
+			&""
+		),
+		"encounter_name": encounter_view.get("name", ""),
+		"encounter_goal": encounter_view.get("goal", ""),
+		"encounter_mechanics": encounter_view.get(
+			"mechanics",
+			""
+		),
+		"encounter_phases": encounter_view.get("phases", []),
+		"encounter_phase_labels": encounter_view.get(
+			"phase_labels",
+			PackedStringArray()
+		),
+		"encounter_presentation_requests": encounter_view.get(
+			"presentation_requests",
+			PackedStringArray()
+		),
+		"encounter_resolution": encounter_view.get(
+			"resolution",
+			""
+		),
+		"encounter_settlement_requests": encounter_view.get(
+			"settlement_requests",
+			PackedStringArray()
+		),
 		"acceptance": _chapter.acceptance,
 		"rewards": " · ".join(
 			PackedStringArray(_chapter.rewards)
@@ -230,6 +267,51 @@ func _learning_view(unit: LearningUnitData) -> Dictionary:
 		"review_direction": unit.review_direction,
 		"review_unit_ids": unit.review_unit_ids.duplicate(),
 		"emotional_safety": unit.emotional_safety_tag,
+	}
+
+
+func _encounter_view(encounter: EncounterData) -> Dictionary:
+	if encounter == null:
+		return {
+			"configured": false,
+			"name": "无独立遭遇配置",
+			"goal": _chapter.encounter_summary,
+		}
+	var phase_views: Array[Dictionary] = []
+	var phase_labels := PackedStringArray()
+	for index: int in range(encounter.phases.size()):
+		var phase := encounter.phases[index]
+		phase_views.append(
+			{
+				"phase_id": phase.phase_id,
+				"name": phase.display_name,
+				"objective": phase.objective,
+				"presentation_requests": (
+					phase.presentation_requests.duplicate()
+				),
+				"completion_condition": (
+					phase.completion_condition
+				),
+			}
+		)
+		phase_labels.append(
+			"%02d %s" % [index + 1, phase.display_name]
+		)
+	return {
+		"configured": true,
+		"encounter_id": encounter.encounter_id,
+		"name": encounter.display_name,
+		"goal": encounter.goal,
+		"mechanics": encounter.mechanics,
+		"phases": phase_views,
+		"phase_labels": phase_labels,
+		"presentation_requests": (
+			encounter.flattened_presentation_requests()
+		),
+		"resolution": encounter.resolution_rule,
+		"settlement_requests": (
+			encounter.settlement_requests.duplicate()
+		),
 	}
 
 

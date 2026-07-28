@@ -1,114 +1,514 @@
 [
-  [
-    "ENC-01",
-    "噤声雾团",
-    "C01",
-    "听音/字形/回应三段教程",
-    "击退而非杀死，救回阿芽母亲"
-  ],
-  [
-    "ENC-02",
-    "无口巨人",
-    "C02",
-    "恢复声音、处理过量声浪、修缮",
-    "Boss是时机与后果，不是恶意"
-  ],
-  [
-    "ENC-03",
-    "升降塔危机",
-    "C03",
-    "图纸标记、多人复核",
-    "救援后仍保留图可能看错"
-  ],
-  [
-    "ENC-04",
-    "机械心脏过载",
-    "C04",
-    "四人并行协作",
-    "妹妹不复活，只留心跳"
-  ],
-  [
-    "ENC-05",
-    "谎言之蛇",
-    "C05",
-    "并排证词和矛盾比对",
-    "保留谎言触发的真实恐惧"
-  ],
-  [
-    "ENC-06",
-    "时间裂缝/主钟",
-    "C06",
-    "居民调查、护栏、共同启动",
-    "时乃不是待击败守关人"
-  ],
-  [
-    "ENC-07",
-    "白茧",
-    "C07",
-    "个体梦境、十次呼吸等待",
-    "第三次谈话后才结晶"
-  ],
-  [
-    "ENC-08",
-    "逆风与黑风暴",
-    "C08",
-    "飞船修补、风险共担、救援",
-    "失去结晶不可被正向文案抹平"
-  ],
-  [
-    "ENC-09",
-    "空壳文字/噪声虫",
-    "C09",
-    "合作参数、承认羞耻声音",
-    "平局，不做排名结算"
-  ],
-  [
-    "ENC-10",
-    "无光舞台",
-    "C10B",
-    "歌词比对、关闭修音、灯海",
-    "破音成为寻找母亲线索"
-  ],
-  [
-    "ENC-11",
-    "无音王与白河",
-    "C11",
-    "证据回访、完全静音、群体回应",
-    "只保留重问入口，不承诺永远理解"
-  ],
-  [
-    "ENC-12",
-    "加重鼓励与断崖",
-    "C12",
-    "清浊听辨、允许休息",
-    "生成が，不删除浊点"
-  ],
-  [
-    "ENC-13",
-    "牺牲桥",
-    "C13",
-    "拒绝后重建、双人同步",
-    "拒绝有成本但不牺牲人"
-  ],
-  [
-    "ENC-14",
-    "三层证据塔",
-    "C14",
-    "多模态、少数复查、失败影像",
-    "无战斗伤害计分"
-  ],
-  [
-    "ENC-15",
-    "白夜",
-    "C15",
-    "主角休息、同伴并行任务",
-    "团队接住责任"
-  ],
-  [
-    "ENC-16",
-    "白钟核心",
-    "C16",
-    "六通道与共同笑声",
-    "用第二答案瓦解唯一标准"
-  ]
+  {
+    "id": "ENC-01",
+    "name": "噤声雾团",
+    "chapter_id": "C01",
+    "goal": "完成听音、字形与无提示回应，让阿芽的呼唤抵达母亲。",
+    "mechanics": "听音/字形/回应三段教程",
+    "phases": [
+      {
+        "phase_id": "listen",
+        "name": "听音识别",
+        "objective": "辨认第一个开口音「あ」。",
+        "presentation_requests": ["保留心跳并播放标准音"],
+        "completion_condition": "答案提交且听音反馈完成。"
+      },
+      {
+        "phase_id": "shape",
+        "name": "字形选择",
+        "objective": "从轮廓中确认声音对应的「あ」。",
+        "presentation_requests": ["显示无害错位字形与正确轮廓"],
+        "completion_condition": "答案提交且字形反馈完成。"
+      },
+      {
+        "phase_id": "recall",
+        "name": "无提示回应",
+        "objective": "不播放标准音，独立输入「あ」。",
+        "presentation_requests": ["关闭标准音并保留输入提示"],
+        "completion_condition": "答案提交、反馈完成且敌方生命归零。"
+      }
+    ],
+    "resolution_rule": "击退而非杀死，救回阿芽母亲",
+    "settlement_requests": ["显示阿芽母亲回头", "使用击退而非击杀措辞", "不显示评分等级"]
+  },
+  {
+    "id": "ENC-02",
+    "name": "无口巨人",
+    "chapter_id": "C02",
+    "goal": "恢复巨人的声音，处理过量声浪，并承担村庄修缮后果。",
+    "mechanics": "恢复声音、处理过量声浪、修缮",
+    "phases": [
+      {
+        "phase_id": "restore_voice",
+        "name": "恢复声音",
+        "objective": "完成五元音并确认巨人的保护与警告意图。",
+        "presentation_requests": ["显示布娃娃与警告动作", "显示喉咙裂纹"],
+        "completion_condition": "五元音恢复且意图调查完成。"
+      },
+      {
+        "phase_id": "sound_surge",
+        "name": "过量声浪",
+        "objective": "在声浪引发的山崩中完成救援。",
+        "presentation_requests": ["声浪转为山崩演出", "展示阿芽撞开澪与巨人挡石"],
+        "completion_condition": "山崩救援动作全部确认。"
+      },
+      {
+        "phase_id": "repair",
+        "name": "修缮承担",
+        "objective": "修渠修屋并记录正确答案造成的真实后果。",
+        "presentation_requests": ["显示修渠修屋清单", "不显示即时原谅进度"],
+        "completion_condition": "修缮任务与后果记录完成。"
+      }
+    ],
+    "resolution_rule": "Boss是时机与后果，不是恶意",
+    "settlement_requests": ["并列显示正确造字与错误时机", "不显示击杀结果"]
+  },
+  {
+    "id": "ENC-03",
+    "name": "升降塔危机",
+    "chapter_id": "C03",
+    "goal": "通过图纸标记、多人复核和共同执行救下升降塔车厢。",
+    "mechanics": "图纸标记、多人复核",
+    "phases": [
+      {
+        "phase_id": "mark_plan",
+        "name": "标记图纸",
+        "objective": "在图纸上标出方向、风险和执行顺序。",
+        "presentation_requests": ["显示可修改的圈与箭头"],
+        "completion_condition": "图纸具有方向、风险与顺序标记。"
+      },
+      {
+        "phase_id": "cross_check",
+        "name": "多人复核",
+        "objective": "让多名角色复述并核对同一张图。",
+        "presentation_requests": ["并列显示各角色复述"],
+        "completion_condition": "所有复述差异均被标出。"
+      },
+      {
+        "phase_id": "execute_rescue",
+        "name": "共同救援",
+        "objective": "按复核后的图纸同步救下车厢。",
+        "presentation_requests": ["显示车厢与多人同步状态"],
+        "completion_condition": "车厢获救且油污遮挡被记录。"
+      }
+    ],
+    "resolution_rule": "救援后仍保留图可能看错",
+    "settlement_requests": ["保留油污遮挡记录", "不把图纸标记为必然正确"]
+  },
+  {
+    "id": "ENC-04",
+    "name": "机械心脏过载",
+    "chapter_id": "C04",
+    "goal": "用图纸、记录、振动与清除卡阻四线协作稳定机械心脏。",
+    "mechanics": "四人并行协作",
+    "phases": [
+      {
+        "phase_id": "trace_evidence",
+        "name": "追踪证据",
+        "objective": "汇总图纸、记录与振动线索。",
+        "presentation_requests": ["三类证据并列且允许标记未知"],
+        "completion_condition": "三类证据均已读取并标记未知项。"
+      },
+      {
+        "phase_id": "parallel_repair",
+        "name": "四线协作",
+        "objective": "切换角色并行完成四条救援线。",
+        "presentation_requests": ["显示四条独立进度而非单一伤害条"],
+        "completion_condition": "图纸、记录、振动、清障四线全部完成。"
+      },
+      {
+        "phase_id": "stabilize_heart",
+        "name": "稳定心脏",
+        "objective": "在承认不知道的前提下共同重启装置。",
+        "presentation_requests": ["保留两下心跳而不显示复活"],
+        "completion_condition": "装置稳定且心跳信号被保存。"
+      }
+    ],
+    "resolution_rule": "妹妹不复活，只留心跳",
+    "settlement_requests": ["显示两下心跳", "不显示复活奖励"]
+  },
+  {
+    "id": "ENC-05",
+    "name": "谎言之蛇",
+    "chapter_id": "C05",
+    "goal": "比较多方证词、找出矛盾，同时保留谎言触发的真实恐惧。",
+    "mechanics": "并排证词和矛盾比对",
+    "phases": [
+      {
+        "phase_id": "collect_testimony",
+        "name": "收集证词",
+        "objective": "收集角色习惯、现场与蛇投放的陈述。",
+        "presentation_requests": ["证词保持来源标签"],
+        "completion_condition": "三类来源证词均已记录。"
+      },
+      {
+        "phase_id": "compare_contradictions",
+        "name": "并排比对",
+        "objective": "并排证词并标出可核验矛盾。",
+        "presentation_requests": ["并排显示原句与矛盾标记"],
+        "completion_condition": "关键矛盾均有现场依据。"
+      },
+      {
+        "phase_id": "preserve_fear",
+        "name": "保留恐惧",
+        "objective": "击破谎言来源但不删除阿芽的恐惧记录。",
+        "presentation_requests": ["恐惧记录与谎言判定分栏显示"],
+        "completion_condition": "谎言失效且恐惧记录仍存在。"
+      }
+    ],
+    "resolution_rule": "保留谎言触发的真实恐惧",
+    "settlement_requests": ["显示谎言已破除", "同时保留恐惧记录"]
+  },
+  {
+    "id": "ENC-06",
+    "name": "时间裂缝/主钟",
+    "chapter_id": "C06",
+    "goal": "调查居民恐惧、修护栏并由时乃与居民共同启动主钟。",
+    "mechanics": "居民调查、护栏、共同启动",
+    "phases": [
+      {
+        "phase_id": "investigate_fear",
+        "name": "居民调查",
+        "objective": "询问居民害怕失去什么。",
+        "presentation_requests": ["保留不同居民的原始回答"],
+        "completion_condition": "居民担忧已形成可查记录。"
+      },
+      {
+        "phase_id": "repair_guardrails",
+        "name": "修护栏",
+        "objective": "加固裂缝与护栏，先保护现场。",
+        "presentation_requests": ["显示裂缝与护栏修复状态"],
+        "completion_condition": "危险区域均完成保护。"
+      },
+      {
+        "phase_id": "restart_together",
+        "name": "共同启动",
+        "objective": "等待时乃主动开门后共同启动主钟。",
+        "presentation_requests": ["启动确认显示所有参与者"],
+        "completion_condition": "时乃同意且居民共同确认启动。"
+      }
+    ],
+    "resolution_rule": "时乃不是待击败守关人",
+    "settlement_requests": ["显示共同决定过程", "不显示击败时乃"]
+  },
+  {
+    "id": "ENC-07",
+    "name": "白茧",
+    "chapter_id": "C07",
+    "goal": "进入个体梦境、实际等待十次呼吸，并允许不完整答案出现。",
+    "mechanics": "个体梦境、十次呼吸等待",
+    "phases": [
+      {
+        "phase_id": "individual_dreams",
+        "name": "个体梦境",
+        "objective": "逐一理解伙伴梦境且不使用万能劝告。",
+        "presentation_requests": ["每个梦境保持独立视觉与退出入口"],
+        "completion_condition": "所有伙伴梦境均完成一次有效提问。"
+      },
+      {
+        "phase_id": "ten_breaths",
+        "name": "十次呼吸",
+        "objective": "在无倒计时催促下等待十次完整呼吸。",
+        "presentation_requests": ["显示呼吸反馈但不显示倒计时"],
+        "completion_condition": "十次完整呼吸均被记录。"
+      },
+      {
+        "phase_id": "three_talks",
+        "name": "三次谈话",
+        "objective": "保留三次不完美谈话并等待孩子自己的问题。",
+        "presentation_requests": ["三次谈话并列且不标最佳答案"],
+        "completion_condition": "第三次谈话完成后结晶升起。"
+      }
+    ],
+    "resolution_rule": "第三次谈话后才结晶",
+    "settlement_requests": ["显示十次实际呼吸记录", "不显示完美答案"]
+  },
+  {
+    "id": "ENC-08",
+    "name": "逆风与黑风暴",
+    "chapter_id": "C08",
+    "goal": "修补飞船、共同承担风险并选择救援幸存者。",
+    "mechanics": "飞船修补、风险共担、救援",
+    "phases": [
+      {
+        "phase_id": "repair_ship",
+        "name": "修补飞船",
+        "objective": "用厨房经验和不同布块稳定飞船。",
+        "presentation_requests": ["显示多材料拼接的主帆"],
+        "completion_condition": "飞船稳定且主帆完成。"
+      },
+      {
+        "phase_id": "share_risk",
+        "name": "风险共担",
+        "objective": "记录每位同伴愿承担的风险并决定救援。",
+        "presentation_requests": ["并列显示每位同伴的风险声明"],
+        "completion_condition": "所有风险声明完成且救援获共同确认。"
+      },
+      {
+        "phase_id": "farewell_and_loss",
+        "name": "救援与失去",
+        "objective": "完成逐舱告别并接受声音结晶被卷走。",
+        "presentation_requests": ["告别不可加速跳过", "结晶损失持续显示"],
+        "completion_condition": "幸存者获救且结晶损失被记录。"
+      }
+    ],
+    "resolution_rule": "失去结晶不可被正向文案抹平",
+    "settlement_requests": ["同时显示救下一人", "同时显示失去结晶"]
+  },
+  {
+    "id": "ENC-09",
+    "name": "空壳文字/噪声虫",
+    "chapter_id": "C09",
+    "goal": "承认羞耻声音并以合作参数稳定保护法阵。",
+    "mechanics": "合作参数、承认羞耻声音",
+    "phases": [
+      {
+        "phase_id": "name_once",
+        "name": "名字只说一次",
+        "objective": "为澪的自我介绍留下空间且不要求重复。",
+        "presentation_requests": ["名字完成后隐藏重复评价入口"],
+        "completion_condition": "澪本人完成一次名字表达。"
+      },
+      {
+        "phase_id": "own_voice",
+        "name": "承认声音",
+        "objective": "承认噪声虫模仿的羞耻声音属于自己。",
+        "presentation_requests": ["原声与模仿声并列但不评分"],
+        "completion_condition": "模仿声失去威胁且原声被保留。"
+      },
+      {
+        "phase_id": "cooperate",
+        "name": "合作法阵",
+        "objective": "通过争论和参数调整共同稳定法阵。",
+        "presentation_requests": ["显示各自参数与修改记录"],
+        "completion_condition": "法阵稳定且双方修改均被记录。"
+      }
+    ],
+    "resolution_rule": "平局，不做排名结算",
+    "settlement_requests": ["显示平局与合作记录", "不显示排名或重复发声评价"]
+  },
+  {
+    "id": "ENC-10",
+    "name": "无光舞台",
+    "chapter_id": "C10B",
+    "goal": "比对原词与篡改歌词，尊重暂不接收，并让破音照亮龙宫。",
+    "mechanics": "歌词比对、关闭修音、灯海",
+    "phases": [
+      {
+        "phase_id": "compare_lyrics",
+        "name": "歌词比对",
+        "objective": "并列保存原词、错误记忆和篡改版。",
+        "presentation_requests": ["三版歌词并列且保留来源"],
+        "completion_condition": "返乡歌原词与篡改位置均被确认。"
+      },
+      {
+        "phase_id": "receive_truth",
+        "name": "等待接收",
+        "objective": "公开说明但允许老人暂不接收。",
+        "presentation_requests": ["显示等待接收封套而非说服进度"],
+        "completion_condition": "公开记录完成且拒绝接收被保留。"
+      },
+      {
+        "phase_id": "light_stage",
+        "name": "破音灯海",
+        "objective": "关闭自动修音，从破音处继续歌唱。",
+        "presentation_requests": ["关闭修音后显示不整齐灯海"],
+        "completion_condition": "孩子凭母亲偏低音找到她且灯海亮起。"
+      }
+    ],
+    "resolution_rule": "破音成为寻找母亲线索",
+    "settlement_requests": ["显示破音线索与灯海", "不把公开真相标为获得原谅"]
+  },
+  {
+    "id": "ENC-11",
+    "name": "无音王与白河",
+    "chapter_id": "C11",
+    "goal": "回访真实后果，在完全静音中辨认同伴并完成群体回应。",
+    "mechanics": "证据回访、完全静音、群体回应",
+    "phases": [
+      {
+        "phase_id": "revisit_evidence",
+        "name": "证据回访",
+        "objective": "回访各地修复后的真实后果。",
+        "presentation_requests": ["成功与残留后果并列显示"],
+        "completion_condition": "所有清音篇地点至少完成一次回访。"
+      },
+      {
+        "phase_id": "complete_silence",
+        "name": "完全静音",
+        "objective": "在无标准音和文字时凭角色特征辨认同伴。",
+        "presentation_requests": ["关闭文字与标准音", "保留吸气铠甲尾尖与肚鸣特征"],
+        "completion_condition": "所有同伴均通过非标准特征辨认。"
+      },
+      {
+        "phase_id": "collective_response",
+        "name": "群体回应",
+        "objective": "由伙伴与居民共同发送回应，拒绝澪独担。",
+        "presentation_requests": ["群体回应显示多个独立来源"],
+        "completion_condition": "群体回应抵达白河且双向门打开。"
+      }
+    ],
+    "resolution_rule": "只保留重问入口，不承诺永远理解",
+    "settlement_requests": ["保留重问入口", "不显示永远理解承诺"]
+  },
+  {
+    "id": "ENC-12",
+    "name": "加重鼓励与断崖",
+    "chapter_id": "C12",
+    "goal": "听辨清浊差异，并在允许休息后稳定「が」。",
+    "mechanics": "清浊听辨、允许休息",
+    "phases": [
+      {
+        "phase_id": "compare_voicing",
+        "name": "清浊听辨",
+        "objective": "成对比较「か」与「が」。",
+        "presentation_requests": ["并列播放清音与浊音且不标损坏"],
+        "completion_condition": "清浊差异被正确辨认。"
+      },
+      {
+        "phase_id": "allow_rest",
+        "name": "允许休息",
+        "objective": "停止加重鼓励并允许搬石少年休息。",
+        "presentation_requests": ["加油声重量变化可见"],
+        "completion_condition": "休息请求被接受且搬石暂停。"
+      },
+      {
+        "phase_id": "stabilize_ga",
+        "name": "稳定が",
+        "objective": "将压力与历史保留为浊点并生成「が」。",
+        "presentation_requests": ["浊点作为新增痕迹而非污点"],
+        "completion_condition": "「が」稳定且压力记录保留。"
+      }
+    ],
+    "resolution_rule": "生成が，不删除浊点",
+    "settlement_requests": ["显示が与浊点", "不显示修复成清音"]
+  },
+  {
+    "id": "ENC-13",
+    "name": "牺牲桥",
+    "chapter_id": "C13",
+    "goal": "让拒绝成为有效输入，并以更慢的双人桥承担公共成本。",
+    "mechanics": "拒绝后重建、双人同步",
+    "phases": [
+      {
+        "phase_id": "valid_refusal",
+        "name": "有效拒绝",
+        "objective": "保留铃音不想消失的拒绝。",
+        "presentation_requests": ["拒绝按钮有效且不自动撤销"],
+        "completion_condition": "拒绝被记录且桥碎后果出现。"
+      },
+      {
+        "phase_id": "rebuild_bridge",
+        "name": "重建桥面",
+        "objective": "重建不牺牲人的双人窄桥。",
+        "presentation_requests": ["显示更慢施工与合理抱怨"],
+        "completion_condition": "双人窄桥完成且无人被牺牲。"
+      },
+      {
+        "phase_id": "synchronize",
+        "name": "双人同步",
+        "objective": "同步过桥但不能拖拽伙伴。",
+        "presentation_requests": ["显示双方独立确认状态"],
+        "completion_condition": "双方主动确认后同步通过。"
+      }
+    ],
+    "resolution_rule": "拒绝有成本但不牺牲人",
+    "settlement_requests": ["显示公共成本", "同时显示个人未被牺牲"]
+  },
+  {
+    "id": "ENC-14",
+    "name": "三层证据塔",
+    "chapter_id": "C14",
+    "goal": "组合多模态证词、响应少数复查，并保留失败影像。",
+    "mechanics": "多模态、少数复查、失败影像",
+    "phases": [
+      {
+        "phase_id": "stack_evidence",
+        "name": "多模态证词",
+        "objective": "组合声音、文字、手势、声纹和伙伴证词。",
+        "presentation_requests": ["证据分层显示且不合成流利度分数"],
+        "completion_condition": "五类证词均可独立回看。"
+      },
+      {
+        "phase_id": "minority_review",
+        "name": "少数复查",
+        "objective": "让少数票触发先听风的复查。",
+        "presentation_requests": ["99比1后仍保留复查入口"],
+        "completion_condition": "少数复查完成并发现后门。"
+      },
+      {
+        "phase_id": "preserve_failure",
+        "name": "失败影像",
+        "objective": "保留不标准合照作为第二解释证据。",
+        "presentation_requests": ["原始失败影像不可被覆盖"],
+        "completion_condition": "原片与第二解释一同存档。"
+      }
+    ],
+    "resolution_rule": "无战斗伤害计分",
+    "settlement_requests": ["不显示流利度总分", "保留少数复查与失败原片"]
+  },
+  {
+    "id": "ENC-15",
+    "name": "白夜",
+    "chapter_id": "C15",
+    "goal": "让澪休息，并由同伴在她缺席时完成并行任务。",
+    "mechanics": "主角休息、同伴并行任务",
+    "phases": [
+      {
+        "phase_id": "stop_overwork",
+        "name": "停止独担",
+        "objective": "承认喉伤并停止连续记录。",
+        "presentation_requests": ["疼痛与伤口不可被白光隐藏"],
+        "completion_condition": "澪进入休息且任务完成权交接。"
+      },
+      {
+        "phase_id": "companion_tasks",
+        "name": "同伴并行",
+        "objective": "切换同伴视角完成独立任务。",
+        "presentation_requests": ["同伴任务保持各自目标与进度"],
+        "completion_condition": "莲、美弥、狐音、铃音、时乃任务全部完成。"
+      },
+      {
+        "phase_id": "restore_records",
+        "name": "恢复夜晚",
+        "objective": "恢复病历、疼痛名称与真正夜晚。",
+        "presentation_requests": ["病历与夜色同步恢复"],
+        "completion_condition": "病历重新出现且双方允许表达未完成。"
+      }
+    ],
+    "resolution_rule": "团队接住责任",
+    "settlement_requests": ["显示同伴完成的工作", "不把休息标为缺席惩罚"]
+  },
+  {
+    "id": "ENC-16",
+    "name": "白钟核心",
+    "chapter_id": "C16",
+    "goal": "接入六类通道与失败记录，用共同笑声瓦解唯一标准。",
+    "mechanics": "六通道与共同笑声",
+    "phases": [
+      {
+        "phase_id": "six_channels",
+        "name": "六通道接入",
+        "objective": "接入结构、地图、记录、停顿、歌声与共同笑话。",
+        "presentation_requests": ["六通道保持独立状态与来源"],
+        "completion_condition": "六通道全部接入且可单独复查。"
+      },
+      {
+        "phase_id": "shared_laughter",
+        "name": "共同笑声",
+        "objective": "用共同经历产生无法被唯一答案归类的笑声。",
+        "presentation_requests": ["显示多角色不同笑声而不统一波形"],
+        "completion_condition": "共同笑声抵达核心并中断逐词修正。"
+      },
+      {
+        "phase_id": "restore_failures",
+        "name": "贴回失败记录",
+        "objective": "把五件失败记录贴回白钟。",
+        "presentation_requests": ["五件失败记录逐一保留原貌"],
+        "completion_condition": "五件记录全部贴回且白钟裂开。"
+      }
+    ],
+    "resolution_rule": "用第二答案瓦解唯一标准",
+    "settlement_requests": ["保留多通道与重问入口", "保留失败记录而非转换成正确答案"]
+  }
 ]

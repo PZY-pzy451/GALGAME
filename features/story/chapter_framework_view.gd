@@ -104,9 +104,47 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 		review_source_text,
 		chapter.get("learning_review_direction", ""),
 	]
-	encounter_label.text = "遭遇摘要（N10 将配置阶段）\n%s" % str(
-		chapter.get("encounter", "")
-	)
+	if bool(chapter.get("encounter_configured", false)):
+		var phase_labels := PackedStringArray(
+			chapter.get(
+				"encounter_phase_labels",
+				PackedStringArray()
+			)
+		)
+		var presentation_requests := PackedStringArray(
+			chapter.get(
+				"encounter_presentation_requests",
+				PackedStringArray()
+			)
+		)
+		var settlement_requests := PackedStringArray(
+			chapter.get(
+				"encounter_settlement_requests",
+				PackedStringArray()
+			)
+		)
+		encounter_label.text = (
+			"遭遇 · %s · %s · %d 阶段\n"
+			+ "目标 · %s\n"
+			+ "阶段 · %s\n"
+			+ "演出请求 · %s\n"
+			+ "结算 · %s\n"
+			+ "结算呈现 · %s"
+		) % [
+			chapter.get("encounter_id", &""),
+			chapter.get("encounter_name", ""),
+			phase_labels.size(),
+			chapter.get("encounter_goal", ""),
+			" → ".join(phase_labels),
+			" / ".join(presentation_requests),
+			chapter.get("encounter_resolution", ""),
+			" / ".join(settlement_requests),
+		]
+	else:
+		encounter_label.text = (
+			"遭遇 · 无独立 encounters.json 配置\n"
+			+ "章节语义 · %s"
+		) % str(chapter.get("encounter", ""))
 	mock_state_label.text = (
 		"FRAMEWORK MOCK · %s\n"
 		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s"
@@ -209,7 +247,7 @@ func _build_view() -> void:
 	UIFactory.place(
 		panel,
 		Vector2(120.0, 106.0),
-		Vector2(1584.0, 900.0)
+		Vector2(1584.0, 960.0)
 	)
 	add_child(panel)
 	var scroll := ScrollContainer.new()
@@ -252,7 +290,7 @@ func _build_view() -> void:
 		"FrameworkCoreLabel",
 		DesignTokens.FONT_SMALL,
 		DesignTokens.TEXT_PRIMARY,
-		108.0
+		96.0
 	)
 	core_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	summary_row.add_child(_section_panel(core_label))
@@ -260,7 +298,7 @@ func _build_view() -> void:
 		"FrameworkGoalLabel",
 		DesignTokens.FONT_SMALL,
 		DesignTokens.TEXT_PRIMARY,
-		108.0
+		96.0
 	)
 	goal_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	summary_row.add_child(_section_panel(goal_label))
@@ -274,16 +312,16 @@ func _build_view() -> void:
 	content.add_child(learning_label)
 	encounter_label = _content_label(
 		"FrameworkEncounterLabel",
-		DesignTokens.FONT_SMALL,
+		DesignTokens.FONT_CAPTION,
 		DesignTokens.TEXT_SECONDARY,
-		78.0
+		158.0
 	)
 	content.add_child(encounter_label)
 	mock_state_label = _content_label(
 		"FrameworkMockStateLabel",
 		DesignTokens.FONT_CAPTION,
 		DesignTokens.ACCENT_CYAN,
-		72.0,
+		54.0,
 		true
 	)
 	content.add_child(_section_panel(mock_state_label))
@@ -291,7 +329,7 @@ func _build_view() -> void:
 		"FrameworkAcceptanceLabel",
 		DesignTokens.FONT_SMALL,
 		DesignTokens.ACCENT_GOLD,
-		64.0,
+		52.0,
 		true
 	)
 	content.add_child(acceptance_label)
@@ -304,7 +342,7 @@ func _build_view() -> void:
 	previous_button = V6Button.new()
 	previous_button.name = "FrameworkPreviousButton"
 	previous_button.visual_style = V6Button.VisualStyle.SECONDARY
-	previous_button.custom_minimum_size = Vector2(600.0, 82.0)
+	previous_button.custom_minimum_size = Vector2(600.0, 72.0)
 	previous_button.pressed.connect(
 		func() -> void: previous_requested.emit()
 	)
@@ -312,7 +350,7 @@ func _build_view() -> void:
 	next_button = V6Button.new()
 	next_button.name = "FrameworkNextButton"
 	next_button.visual_style = V6Button.VisualStyle.PRIMARY
-	next_button.custom_minimum_size = Vector2(600.0, 82.0)
+	next_button.custom_minimum_size = Vector2(600.0, 72.0)
 	next_button.pressed.connect(
 		func() -> void: next_requested.emit()
 	)

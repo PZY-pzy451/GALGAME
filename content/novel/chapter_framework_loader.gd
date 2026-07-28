@@ -178,6 +178,27 @@ func _validate_chapter_links(
 			errors.append(
 				"%s 不属于清音篇" % framework.chapter_id
 			)
+		if chapter.encounters.size() > 1:
+			errors.append(
+				"%s 关联了多个独立遭遇" % framework.chapter_id
+			)
+			continue
+		var expected_encounter_state: StringName = (
+			&"CONFIGURED"
+			if chapter.encounters.size() == 1
+			else &"NOT_APPLICABLE"
+		)
+		if (
+			framework.mock_encounter_state
+			!= expected_encounter_state
+		):
+			errors.append(
+				"%s 的遭遇状态应为 %s"
+				% [
+					framework.chapter_id,
+					expected_encounter_state,
+				]
+			)
 
 
 func _chapters(value: Variant) -> Array[ChapterContentData]:

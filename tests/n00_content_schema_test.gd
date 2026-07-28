@@ -203,6 +203,24 @@ func _check_rejected_documents(loader: NovelContentLoader) -> void:
 		).is_empty(),
 		"不完整或未知题型的学习映射未被拒绝"
 	)
+	_expect(
+		not loader.validate_document(
+			&"encounters",
+			[
+				{
+					"id": "ENC-INVALID",
+					"name": "无阶段遭遇",
+					"chapter_id": "C02",
+					"goal": "",
+					"mechanics": "",
+					"phases": [],
+					"resolution_rule": "",
+					"settlement_requests": [],
+				},
+			]
+		).is_empty(),
+		"缺少目标、阶段、演出和结算的遭遇未被拒绝"
+	)
 
 
 func _chapters(value: Variant) -> Array[ChapterContentData]:

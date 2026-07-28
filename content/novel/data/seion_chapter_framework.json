@@ -7,7 +7,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C02_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -18,7 +18,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C03_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -29,7 +29,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C04_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -40,7 +40,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C05_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -51,7 +51,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C06_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -62,7 +62,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C07_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -73,7 +73,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C08_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -84,7 +84,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C09_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -95,7 +95,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C10A_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "NOT_APPLICABLE",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -106,7 +106,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C10B_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   },
   {
@@ -117,7 +117,7 @@
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C11_FRAMEWORK_START",
     "mock_story_progress": 0,
-    "mock_encounter_state": "NOT_STARTED",
+    "mock_encounter_state": "CONFIGURED",
     "mock_learning_state": "CONFIGURED"
   }
 ]

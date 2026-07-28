@@ -1,5 +1,25 @@
 # Codex Changelog
 
+## N10 — V7.0 遭遇数据框架（2026-07-28）
+
+- 新增静态类型 `EncounterPhaseData`，并扩展 `EncounterData` 为目标、机制、有序阶段、阶段演出请求、完成条件、结算规则和结算演出请求的完整数据框架。
+- `encounters.json` 从五列摘要升级为 16 个对象、48 个阶段；覆盖 C01–C09、C10B、C11–C16，P00/C10A/E00 保持无独立遭遇。
+- Loader 拒绝旧数组格式、空目标、空阶段、重复阶段 ID、空演出、空完成条件、空结算和同章多个独立遭遇，并将唯一有效实例挂接到章节。
+- ENC-01 的 `listen/shape/recall` 与现有 C01 运行战斗配置保持一致；仍只使用 `ActionItemViewModel`，没有创建 CardType、CardRole、EffectResolver 或 DeckBuilder。
+- 清音篇 Controller 将遭遇转换为只读 ViewModel，View 通过真实 Godot `Label` 展示目标、阶段、演出请求和结算；C10A 显示无独立遭遇。
+- C02–C09、C10B、C11 的框架遭遇状态升级为 `CONFIGURED`，C10A 为 `NOT_APPLICABLE`；Loader 按章节实际挂接关系校验状态。
+- 框架页面布局压缩并扩展内容面板，1280×720 的真实鼠标用例仍可点击 C02 下一章进入 C03。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N10_SUITE_OK: 11 tests`。
+- `N10_ENCOUNTER_DATA_FRAMEWORK_OK: 16 encounters, 48 phases`。
+- `N00_CONTENT_SCHEMA_OK`、`N08_SEION_CHAPTER_FRAMEWORK_OK`、`N09_LEARNING_UNIT_MAPPING_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N09 — V7.0 学习单元映射（2026-07-28）
 
 - 扩展静态类型 `LearningUnitData`，把目标假名、场景词汇、允许题型、复习方向、复习来源和情绪安全标签纳入统一 Schema。
