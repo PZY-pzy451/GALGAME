@@ -5,7 +5,7 @@ signal save_status_changed(status: StringName)
 signal save_recovered(source: StringName)
 
 const SAVE_PATH := "user://shion_save.json"
-const SCHEMA_VERSION: int = 1
+const SCHEMA_VERSION: int = ChapterSaveState.SCHEMA_VERSION
 
 const STATUS_IDLE: StringName = &"IDLE"
 const STATUS_LOADING: StringName = &"LOADING"
@@ -79,28 +79,40 @@ func reset_storage_path() -> void:
 
 
 func summary() -> Dictionary:
-	if data.is_empty():
-		return {}
-	return {
-		"chapter": data.get("chapter", "序章 · 失落的声音"),
-		"progress": data.get("progress", 0),
-		"learned": data.get("learned", 0),
-		"updated_at": data.get("updated_at", "刚刚"),
-		"safe_node": data.get("safe_node", "home"),
-	}
+	return ChapterSaveState.summary(data)
+
+
+func story_progress() -> Dictionary:
+	return ChapterSaveState.story_progress(data)
+
+
+func choice_flags() -> Dictionary:
+	return ChapterSaveState.choice_flags(data)
+
+
+func learning_progress() -> Dictionary:
+	return ChapterSaveState.learning_progress(data)
+
+
+func safe_checkpoint() -> Dictionary:
+	return ChapterSaveState.safe_checkpoint(data)
+
+
+func resume_target() -> Dictionary:
+	return ChapterSaveState.resume_target(data)
 
 
 func new_game() -> bool:
-	var snapshot := {
-		"_schema_version": SCHEMA_VERSION,
-		"chapter": "序章 · 失落的声音",
-		"progress": 8,
-		"learned": 3,
-		"updated_at": "刚刚",
-		"narrative_index": 0,
-		"safe_node": "home",
-	}
+	var snapshot := ChapterSaveState.new_game_snapshot()
 	return await _save_snapshot(snapshot, &"new_game")
+
+
+func update_chapter_state(update: Dictionary) -> bool:
+	var snapshot := ChapterSaveState.apply_update(data, update)
+	if snapshot.is_empty():
+		_set_error("章节状态校验失败，未写入磁盘。")
+		return false
+	return await _save_snapshot(snapshot, &"update_chapter_state")
 
 
 func update_progress(
@@ -109,22 +121,16 @@ func update_progress(
 	learned: int = 0,
 	safe_node: StringName = &"home"
 ) -> bool:
-	var snapshot := (
-		data.duplicate(true)
-		if not data.is_empty()
-		else {
-			"_schema_version": SCHEMA_VERSION,
-			"narrative_index": 0,
-		}
-	)
-	snapshot["chapter"] = chapter.strip_edges()
-	snapshot["progress"] = clampi(progress, 0, 100)
-	snapshot["learned"] = maxi(
+	var snapshot := ChapterSaveState.apply_legacy_progress_update(
+		data,
+		chapter,
+		progress,
 		learned,
-		int(snapshot.get("learned", 0))
+		safe_node
 	)
-	snapshot["updated_at"] = "刚刚"
-	snapshot["safe_node"] = str(safe_node)
+	if snapshot.is_empty():
+		_set_error("进度状态校验失败，未写入磁盘。")
+		return false
 	return await _save_snapshot(snapshot, &"update_progress")
 
 
@@ -380,42 +386,7 @@ func _read_snapshot(path: String) -> Dictionary:
 
 
 func _normalize_snapshot(snapshot: Dictionary) -> Dictionary:
-	if snapshot.is_empty():
-		return {}
-	var chapter_value: Variant = snapshot.get("chapter", null)
-	var progress_value: Variant = snapshot.get("progress", null)
-	var learned_value: Variant = snapshot.get("learned", null)
-	var updated_value: Variant = snapshot.get("updated_at", null)
-	if (
-		not chapter_value is String
-		or str(chapter_value).strip_edges().is_empty()
-		or not (progress_value is int or progress_value is float)
-		or not (learned_value is int or learned_value is float)
-		or not updated_value is String
-	):
-		return {}
-
-	var progress := int(progress_value)
-	var learned := int(learned_value)
-	if progress < 0 or progress > 100 or learned < 0:
-		return {}
-
-	var normalized := snapshot.duplicate(true)
-	normalized["_schema_version"] = SCHEMA_VERSION
-	normalized["chapter"] = str(chapter_value).strip_edges()
-	normalized["progress"] = progress
-	normalized["learned"] = learned
-	normalized["updated_at"] = str(updated_value)
-	normalized["safe_node"] = str(
-		snapshot.get("safe_node", "home")
-	)
-	if str(normalized["safe_node"]).strip_edges().is_empty():
-		normalized["safe_node"] = "home"
-	normalized["narrative_index"] = maxi(
-		int(snapshot.get("narrative_index", 0)),
-		0
-	)
-	return normalized
+	return ChapterSaveState.normalize_snapshot(snapshot)
 
 
 func _write_text(path: String, text: String) -> Error:

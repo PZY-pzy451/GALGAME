@@ -9,22 +9,36 @@ var current_view_model: MainMenuViewModel
 
 var _has_valid_save: bool
 var _recent_echo: Dictionary
+var _resume_target: Dictionary
 var _selected_kana_index: int = 0
 var _locked: bool = false
 
 
 func _init(
 	has_valid_save_value: bool = false,
-	save_summary: Dictionary = {}
+	save_summary: Dictionary = {},
+	resume_target: Dictionary = {}
 ) -> void:
 	_has_valid_save = has_valid_save_value
 	_recent_echo = _normalize_summary(has_valid_save_value, save_summary)
+	_resume_target = _normalize_resume_target(
+		has_valid_save_value,
+		resume_target
+	)
 	current_view_model = _build_view_model()
 
 
-func refresh_save_state(has_valid_save: bool, save_summary: Dictionary) -> void:
+func refresh_save_state(
+	has_valid_save: bool,
+	save_summary: Dictionary,
+	resume_target: Dictionary = {}
+) -> void:
 	_has_valid_save = has_valid_save
 	_recent_echo = _normalize_summary(has_valid_save, save_summary)
+	_resume_target = _normalize_resume_target(
+		has_valid_save,
+		resume_target
+	)
 	_publish()
 
 
@@ -39,12 +53,19 @@ func request_continue() -> void:
 	if _locked or not _has_valid_save:
 		return
 	_set_locked(true)
+	var route := StringName(
+		_resume_target.get("route", &"home")
+	)
+	var payload_value: Variant = _resume_target.get("payload", {})
+	var payload: Dictionary = (
+		(payload_value as Dictionary).duplicate(true)
+		if payload_value is Dictionary
+		else {}
+	)
+	payload["save_summary"] = _recent_echo.duplicate(true)
 	navigation_requested.emit(
-		&"home",
-		{
-			"resume": true,
-			"save_summary": _recent_echo.duplicate(true),
-		}
+		route,
+		payload
 	)
 
 
@@ -146,4 +167,27 @@ func _normalize_summary(
 		"progress": clampi(int(round(progress_value)), 0, 100),
 		"learned": maxi(int(save_summary.get("learned", 0)), 0),
 		"updated_at": str(save_summary.get("updated_at", "刚刚")),
+	}
+
+
+func _normalize_resume_target(
+	has_valid_save: bool,
+	resume_target: Dictionary
+) -> Dictionary:
+	if not has_valid_save or resume_target.is_empty():
+		return {
+			"route": &"home",
+			"payload": {"resume": true},
+		}
+	var route := StringName(resume_target.get("route", &"home"))
+	if route not in ChapterSaveState.ALLOWED_SAFE_ROUTES:
+		route = &"home"
+	var payload_value: Variant = resume_target.get("payload", {})
+	return {
+		"route": route,
+		"payload": (
+			(payload_value as Dictionary).duplicate(true)
+			if payload_value is Dictionary
+			else {"resume": true}
+		),
 	}

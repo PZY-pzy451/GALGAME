@@ -10,6 +10,7 @@
 - `003-cross-platform-release-package.md`：V6.0 Windows/Android 运行包、签名、验证与校验值。
 - `004-battle-victory-gate.md`：首场战斗胜利门控缺陷、修复约束与验收口径。
 - `005-c01-vertical-slice.md`：C01 数据剧情、三阶段「あ」教学战、姓名框与火堆验收口径。
+- `006-chapter-state-safe-save.md`：N04 schema v2、四类章节状态、安全恢复与迁移验收口径。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。

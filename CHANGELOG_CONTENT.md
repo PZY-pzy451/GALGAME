@@ -1,5 +1,24 @@
 # Content Changelog
 
+## N04 — 章节状态与安全存档（2026-07-28）
+
+- 本地存档升级为 schema v2，分别保存剧情位置、选择旗标、学习进度和安全检查点，显示摘要不再承担恢复逻辑。
+- P00 最终确认记录 `P00_ENTER_WORD_WORLD`，安全检查点独立指向 `C01_FOREST_LANDING`。
+- C01 三阶段战斗完成后记录 `C01_LEARN` 的 `3 / 3` 学习进度，并恢复到 `C01_AFTER_BATTLE`。
+- C01 火堆结束保存 `c01_completed`，保留既有学习单元并把安全入口切回首页。
+- “继续聆听”从安全检查点恢复路由和剧情节点，同时重新注入独立保存的选择旗标。
+- schema v1 存档可迁移；未知版本、非法字段和战斗中间态不会成为可恢复安全节点。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N04_CHAPTER_STATE_SAVE_OK: schema v2, separated state, safe resume, migration`。
+- `C05_SAVE_SERVICE_OK`。
+- `APP_FULL_FLOW_OK: 116 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 116 verified steps`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 内容阻塞：无。
+
 ## N03 — 第一章纵向切片（2026-07-28）
 
 - 新增 C01 的 11 个数据剧情节点，从静默森林、阿芽的口型与手势连续推进到战后姓名框和起音村火堆。

@@ -76,6 +76,14 @@ func _on_navigation_requested(route: StringName, payload: Dictionary, replace_cu
 	if transition_running or save_navigation_running:
 		SceneRouter.cancel_pending_request(&"app_busy")
 		return
+	if payload.get("save_chapter_state", false):
+		await _save_before_navigation(
+			route,
+			payload,
+			replace_current,
+			&"chapter_state"
+		)
+		return
 	if payload.get("new_game", false):
 		await _save_before_navigation(
 			route,
@@ -120,6 +128,15 @@ func _save_before_navigation(
 	var saved := false
 	if operation == &"new_game":
 		saved = await SaveService.new_game()
+	elif operation == &"chapter_state":
+		var update_value: Variant = payload.get(
+			"chapter_state_update",
+			{}
+		)
+		if update_value is Dictionary:
+			saved = await SaveService.update_chapter_state(
+				update_value as Dictionary
+			)
 	elif operation == &"save_prologue":
 		saved = await SaveService.update_progress(
 			"第一章 · 第一声",

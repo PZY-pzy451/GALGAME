@@ -40,6 +40,26 @@ func _handle_special_effects(effects: Dictionary) -> bool:
 				"chapter_id": &"C01",
 				"story_node_id": &"C01_COMPLETE",
 				"story_flags": story_flags.duplicate(true),
+				"save_chapter_state": true,
+				"chapter_state_update": {
+					"story_progress": {
+						"chapter_id": "C01",
+						"node_id": "C01_COMPLETE",
+					},
+					"choice_flags": story_flags.duplicate(true),
+					"safe_checkpoint": {
+						"route": "home",
+						"chapter_id": "C01",
+						"story_node_id": "C01_COMPLETE",
+						"after_battle": false,
+						"narrative_index": 0,
+					},
+					"display_summary": {
+						"chapter": "第一章 · 第一声",
+						"progress": 100,
+						"updated_at": "刚刚",
+					},
+				},
 				"replace": true,
 			}
 		)

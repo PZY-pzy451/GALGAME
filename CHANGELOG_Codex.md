@@ -1,5 +1,23 @@
 # Codex Changelog
 
+## N04 — V7.0 章节状态与安全存档（2026-07-28）
+
+- 新增静态类型 `ChapterSaveState`，将 schema v2 规范化、增量合并、旧版迁移、摘要和恢复目标从磁盘 IO 中分离。
+- `SaveService` 继续使用临时文件校验、原子替换、`.bak` 回退和完整快照重试；四块章节状态不会部分落盘。
+- P00、C01 战后和 C01 完成三个生产流程均提交结构化 `chapter_state_update`，Bootstrap 在保存成功前保持局部与全局输入锁。
+- 主菜单不再把“继续聆听”固定导航到首页，而是使用受白名单约束的安全检查点恢复到首页、P00→C01 起点或 C01 战后节点。
+- schema v1 在读取时迁移到运行时 schema v2，回写后移除旧扁平字段；非法安全路由和未知 schema 版本会被拒绝。
+- 完整流程新增断言，验证 P00/C01 的剧情节点、选择旗标、学习进度和安全节点互不覆盖。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N04_CHAPTER_STATE_SAVE_OK: schema v2, separated state, safe resume, migration`。
+- `C04_MAIN_MENU_OK`、`C05_SAVE_SERVICE_OK`。
+- `N02_PROLOGUE_STORY_OK`、`N03_CHAPTER_ONE_SLICE_OK`。
+- `APP_FULL_FLOW_OK: 116 verified steps`、`C18_VERTICAL_SLICE_OK: 116 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N03 — V7.0 第一章纵向切片（2026-07-28）
 
 - 抽取可复用 `StoryGraphLoader` 与 `ChapterStoryController`，P00/C01 共享图校验、打字机、选择、问答、重试和输入锁，章节子控制器只负责转场。

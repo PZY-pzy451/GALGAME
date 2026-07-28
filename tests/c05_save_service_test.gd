@@ -49,7 +49,12 @@ func _check_atomic_write_and_retry() -> void:
 	var initial_text := _read_text(ATOMIC_SAVE_PATH)
 	var initial_data := _read_json(ATOMIC_SAVE_PATH)
 	_expect(
-		str(initial_data.get("safe_node", "")) == "home",
+		str(
+			initial_data.get(
+				"safe_checkpoint",
+				{}
+			).get("route", "")
+		) == "home",
 		"新存档缺少安全节点"
 	)
 
@@ -101,14 +106,29 @@ func _check_atomic_write_and_retry() -> void:
 	)
 	var backup_data := _read_json(SaveService.backup_path())
 	var current_data := _read_json(ATOMIC_SAVE_PATH)
+	var backup_summary: Dictionary = backup_data.get(
+		"display_summary",
+		{}
+	)
+	var current_summary: Dictionary = current_data.get(
+		"display_summary",
+		{}
+	)
+	var current_checkpoint: Dictionary = current_data.get(
+		"safe_checkpoint",
+		{}
+	)
 	_expect(
-		str(backup_data.get("chapter", "")) == "序章 · 失落的声音",
+		str(backup_summary.get("chapter", ""))
+		== "序章 · 失落的声音",
 		".bak 不是更新前的有效存档"
 	)
 	_expect(
-		str(current_data.get("chapter", "")) == "第一章 · 风铃镇"
-		and int(current_data.get("progress", 0)) == 34
-		and str(current_data.get("safe_node", "")) == "narrative",
+		str(current_summary.get("chapter", ""))
+		== "第一章 · 风铃镇"
+		and int(current_summary.get("progress", 0)) == 34
+		and str(current_checkpoint.get("route", ""))
+		== "narrative",
 		"重试后主存档内容不正确"
 	)
 

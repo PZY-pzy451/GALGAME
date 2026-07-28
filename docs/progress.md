@@ -10,7 +10,7 @@
 - [x] N01 源内容追踪：19 条唯一映射、跨表一致性校验及剧情页开发模式来源标签。
 - [x] N02 序章数据化：15 个 P00 节点、三种等价朗读、两下敲击、阅读许可、现实线索、白书问答与 C01 安全转场。
 - [x] N03 第一章纵向切片：11 个 C01 剧情节点、四个通用行动项、三阶段「あ」战、姓名框、圆糖与火堆。
-- [ ] N04 章节状态与安全存档。
+- [x] N04 章节状态与安全存档：schema v2 分离剧情位置、选择旗标、学习进度和安全检查点，支持 v1 迁移与安全恢复。
 - [ ] N05 角色档案与关系事件。
 - [ ] N06 关键物品与众声录。
 - [ ] N07 地点与章节地图。
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N03 完成，可从 P00 连续游玩到 C01 火堆结束。
+- [x] V7.0 N00–N04 完成，可从 P00 连续游玩到 C01 火堆结束，并从 P00/C01 安全节点恢复。
 
 ## 验收口径
 
@@ -79,7 +79,7 @@
 - 辅助流程：单词书、复习入口、公告、帮助、设置、玩家档案、状态详情。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
-- 持久化：`SaveService` 使用 `user://shion_save.json`，经临时文件校验后原子替换，保留 `.bak` 并在主文件损坏时自动恢复。
+- 持久化：`SaveService` 使用 `user://shion_save.json`；schema v2 分离剧情位置、选择旗标、学习进度和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1 并在主文件损坏时自动恢复。
 - 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、重复和未知请求不会修改已提交状态。
 - 视觉基线：`tests/snapshots/` 中保存 12 张 1920×1080 实际运行快照。
 - 输入修复：透明通用覆盖层不再拦截底层控件；行动卡片的展示子节点不再吞掉卡片点击、长按或拖放。
@@ -110,6 +110,7 @@
 - `tests/n01_source_traceability_test.tscn`：`N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
 - `tests/n02_prologue_story_test.tscn`：`N02_PROLOGUE_STORY_OK: 15 nodes, complete P00 interaction flow`。
 - `tests/n03_chapter_one_slice_test.tscn`：`N03_CHAPTER_ONE_SLICE_OK: 11 story nodes, 3 battle phases, name frame and campfire`。
+- `tests/n04_chapter_state_save_test.tscn`：`N04_CHAPTER_STATE_SAVE_OK: schema v2, separated state, safe resume, migration`，覆盖四区块独立更新、非法安全路由拒绝、真实继续恢复和 v1 迁移回写。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。

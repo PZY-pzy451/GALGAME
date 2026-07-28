@@ -107,6 +107,43 @@ func request_continue() -> void:
 					else &"C01_AFTER_BATTLE"
 				),
 				"story_flags": _story_flags.duplicate(true),
+				"save_chapter_state": true,
+				"chapter_state_update": {
+					"story_progress": {
+						"chapter_id": "C01",
+						"node_id": (
+							str(_story_node_id)
+							if _story_node_id != &""
+							else "C01_AFTER_BATTLE"
+						),
+					},
+					"choice_flags": _story_flags.duplicate(true),
+					"learning_progress": {
+						"learned_count": 4,
+						"units": {
+							"C01_LEARN": {
+								"completed_steps": 3,
+								"total_steps": 3,
+							},
+						},
+					},
+					"safe_checkpoint": {
+						"route": "narrative",
+						"chapter_id": "C01",
+						"story_node_id": (
+							str(_story_node_id)
+							if _story_node_id != &""
+							else "C01_AFTER_BATTLE"
+						),
+						"after_battle": true,
+						"narrative_index": 0,
+					},
+					"display_summary": {
+						"chapter": "第一章 · 第一声",
+						"progress": 34,
+						"updated_at": "刚刚",
+					},
+				},
 			},
 			true
 		)

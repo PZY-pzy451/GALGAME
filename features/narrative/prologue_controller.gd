@@ -29,6 +29,35 @@ func _handle_special_effects(effects: Dictionary) -> bool:
 			"story_node_id": &"C01_FOREST_LANDING",
 			"safe_node": &"C01_FOREST_LANDING",
 			"story_flags": story_flags.duplicate(true),
+			"save_chapter_state": true,
+			"chapter_state_update": {
+				"story_progress": {
+					"chapter_id": "P00",
+					"node_id": str(current_node_id),
+				},
+				"choice_flags": story_flags.duplicate(true),
+				"learning_progress": {
+					"learned_count": 3,
+					"units": {
+						"P00_LEARN": {
+							"completed_steps": 1,
+							"total_steps": 1,
+						},
+					},
+				},
+				"safe_checkpoint": {
+					"route": "c01_story",
+					"chapter_id": "C01",
+					"story_node_id": "C01_FOREST_LANDING",
+					"after_battle": false,
+					"narrative_index": 0,
+				},
+				"display_summary": {
+					"chapter": "第一章 · 第一声",
+					"progress": 0,
+					"updated_at": "刚刚",
+				},
+			},
 			"save_prologue": true,
 			"replace": true,
 		}

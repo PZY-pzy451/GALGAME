@@ -19,7 +19,8 @@ func _build(root: Control) -> void:
 
 	controller = MainMenuController.new(
 		SaveService.has_save(),
-		SaveService.summary()
+		SaveService.summary(),
+		SaveService.resume_target()
 	)
 	controller.view_model_changed.connect(view.apply_view_model)
 	controller.navigation_requested.connect(_on_navigation_requested)
@@ -33,7 +34,14 @@ func _build(root: Control) -> void:
 	view.help_requested.connect(controller.request_help)
 	view.save_summary_opened.connect(controller.request_save_summary)
 	view.kana_preview_selected.connect(controller.select_kana_preview)
-	SaveService.save_state_changed.connect(controller.refresh_save_state)
+	SaveService.save_state_changed.connect(
+		func(has_save: bool, summary: Dictionary) -> void:
+			controller.refresh_save_state(
+				has_save,
+				summary,
+				SaveService.resume_target()
+			)
+	)
 
 	view.apply_view_model(controller.current_view_model)
 

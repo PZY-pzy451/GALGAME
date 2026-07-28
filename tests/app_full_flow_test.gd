@@ -66,8 +66,25 @@ func _ready() -> void:
 	var prologue_save := SaveService.summary()
 	_check(
 		str(prologue_save.get("chapter", "")) == "第一章 · 第一声"
-		and str(prologue_save.get("safe_node", "")) == "narrative",
+		and str(prologue_save.get("safe_node", "")) == "c01_story",
 		"序章完成后没有写入 C01 安全节点"
+	)
+	var prologue_story_state := SaveService.story_progress()
+	var prologue_learning_state := SaveService.learning_progress()
+	var prologue_units: Dictionary = prologue_learning_state.get(
+		"units",
+		{}
+	)
+	_check(
+		prologue_story_state.get("chapter_id", "") == "P00"
+		and prologue_story_state.get("node_id", "")
+		== "P00_ENTER_WORD_WORLD"
+		and SaveService.choice_flags().get(
+			"prologue_completed",
+			false
+		)
+		and prologue_units.has("P00_LEARN"),
+		"序章没有分别保存剧情节点、选择旗标和学习进度"
 	)
 	if not await _complete_c01_prebattle():
 		return _finish()
@@ -290,10 +307,43 @@ func _ready() -> void:
 		and SaveService.current_status == SaveService.STATUS_SUCCESS,
 		"保存重试成功后仍残留失败状态"
 	)
+	var battle_story_state := SaveService.story_progress()
+	var battle_learning_state := SaveService.learning_progress()
+	var battle_units: Dictionary = battle_learning_state.get(
+		"units",
+		{}
+	)
+	var c01_learning: Dictionary = battle_units.get(
+		"C01_LEARN",
+		{}
+	)
+	_check(
+		battle_story_state.get("node_id", "")
+		== "C01_AFTER_BATTLE"
+		and int(c01_learning.get("completed_steps", 0)) == 3
+		and SaveService.safe_checkpoint().get(
+			"story_node_id",
+			""
+		) == "C01_AFTER_BATTLE",
+		"C01 战后没有分别保存剧情、学习与安全节点"
+	)
 	_check(app.current_screen.after_battle, "结算后的剧情未收到 after_battle ViewModel")
 	if not await _complete_c01_postbattle():
 		return _finish()
 	await _wait_route(&"home", "战后剧情返回首页", 5000)
+	var completed_units: Dictionary = SaveService.learning_progress().get(
+		"units",
+		{}
+	)
+	_check(
+		SaveService.story_progress().get("node_id", "")
+		== "C01_COMPLETE"
+		and SaveService.choice_flags().get("c01_completed", false)
+		and completed_units.has("C01_LEARN")
+		and SaveService.safe_checkpoint().get("route", "") == "home"
+		and int(SaveService.summary().get("progress", 0)) == 100,
+		"C01 完成保存覆盖了既有学习状态或没有切回首页安全点"
+	)
 	_finish()
 
 
