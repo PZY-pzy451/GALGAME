@@ -28,6 +28,8 @@ var prologue_stage: Control
 var prologue_stage_title: Label
 var prologue_scene_label: Label
 var prologue_status_label: RichTextLabel
+var story_artifact_panel: PanelContainer
+var story_artifact_label: Label
 var speaker_label: Label
 var dialogue_text: RichTextLabel
 var continue_button: V6Button
@@ -73,14 +75,22 @@ func apply_view_model(view_model: NarrativeViewModel) -> void:
 	input_lock.visible = view_model.input_locked
 	source_trace_label.text = view_model.source_trace_text
 	source_trace_label.visible = view_model.source_trace_visible
-	var is_prologue := view_model.story_mode == &"prologue"
-	character_layer.visible = not is_prologue
-	prologue_stage.visible = is_prologue
+	var is_data_story := view_model.story_mode in [
+		&"prologue",
+		&"chapter",
+	]
+	character_layer.visible = not is_data_story
+	prologue_stage.visible = is_data_story
 	prologue_stage_title.text = view_model.stage_title
 	prologue_scene_label.text = view_model.scene_label
 	prologue_status_label.text = view_model.interaction_status
 	prologue_status_label.visible = (
 		not view_model.interaction_status.is_empty()
+	)
+	story_artifact_label.text = view_model.artifact_text
+	story_artifact_panel.visible = (
+		is_data_story
+		and not view_model.artifact_text.is_empty()
 	)
 	choice_prompt_label.text = (
 		view_model.choice_prompt
@@ -364,9 +374,41 @@ func _build_prologue_stage() -> void:
 	content.add_child(prologue_status_label)
 	UIFactory.place(
 		prologue_status_label,
-		Vector2(96.0, 124.0),
-		Vector2(1168.0, 76.0)
+		Vector2(96.0, 160.0),
+		Vector2(1168.0, 56.0)
 	)
+	story_artifact_panel = PanelContainer.new()
+	story_artifact_panel.name = "StoryArtifactPanel"
+	story_artifact_panel.z_index = 12
+	story_artifact_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	story_artifact_panel.add_theme_stylebox_override(
+		&"panel",
+		DesignTokens.make_style_box(
+			Color(DesignTokens.PANEL_SECONDARY, 0.96),
+			DesignTokens.RADIUS_MEDIUM,
+			Color(DesignTokens.ACCENT_GOLD, 0.52),
+			1,
+			DesignTokens.SPACE_S
+		)
+	)
+	add_child(story_artifact_panel)
+	UIFactory.place(
+		story_artifact_panel,
+		Vector2(480.0, 178.0),
+		Vector2(960.0, 54.0)
+	)
+	story_artifact_label = UIFactory.label(
+		"",
+		22,
+		DesignTokens.ACCENT_GOLD,
+		&"bold"
+	)
+	story_artifact_label.name = "StoryArtifactLabel"
+	story_artifact_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	story_artifact_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	story_artifact_panel.add_child(story_artifact_label)
 
 
 func _build_dialogue() -> void:
@@ -587,6 +629,16 @@ func _apply_background(background_key: StringName) -> void:
 			color = Color("#202238")
 		&"word_world":
 			color = Color("#102D35")
+		&"silent_forest":
+			color = Color("#07151D")
+		&"forest_clearing":
+			color = Color("#102A28")
+		&"forest_path":
+			color = Color("#172B2B")
+		&"village_gate":
+			color = Color("#222641")
+		&"campfire":
+			color = Color("#2F1F2A")
 	var base := background_layer.get_node(
 		"NarrativeBackdropColor"
 	) as ColorRect
@@ -594,7 +646,7 @@ func _apply_background(background_key: StringName) -> void:
 
 
 func _continue_button_text(view_model: NarrativeViewModel) -> String:
-	if view_model.story_mode == &"prologue":
+	if view_model.story_mode in [&"prologue", &"chapter"]:
 		if view_model.is_typing:
 			return "完整显示"
 		if view_model.choices_visible:

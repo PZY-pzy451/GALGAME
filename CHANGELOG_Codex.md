@@ -1,5 +1,22 @@
 # Codex Changelog
 
+## N03 — V7.0 第一章纵向切片（2026-07-28）
+
+- 抽取可复用 `StoryGraphLoader` 与 `ChapterStoryController`，P00/C01 共享图校验、打字机、选择、问答、重试和输入锁，章节子控制器只负责转场。
+- 新增 C01 剧情与战斗 JSON；Screen 不嵌入第一章剧情文字或题目答案。
+- C01 战斗继续统一使用 `ActionItemViewModel`，按听音、字形、无提示输入三回合处理「あ」，敌方生命按 `100 → 66 → 33 → 0` 结算。
+- 题目没有标准音时隐藏播放控件；错误反馈新增真实“无害的错位魔法”标题、正确字形和数据化纠音。
+- 战斗结果保留保存失败重试门控，并恢复到 `C01_AFTER_BATTLE`；姓名框和火堆使用真实 Godot 文本节点显示。
+- 修复 QuestionOverlay 同帧重建按钮时的名称占用问题，保证第二阶段 `AnswerAButton` 仍可被真实鼠标命中。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK`、`N01_SOURCE_TRACEABILITY_OK`、`N02_PROLOGUE_STORY_OK`、`N03_CHAPTER_ONE_SLICE_OK`。
+- `C09_NARRATIVE_OK`、`C11_BATTLE_STATIC_OK`、`C12_ACTION_ITEM_OK`、`C13_QUESTION_OVERLAY_OK`、`C14_FEEDBACK_OVERLAY_OK`、`C15_PAUSE_RESULT_OK`。
+- `APP_FULL_FLOW_OK: 116 verified steps`、`C18_VERTICAL_SLICE_OK: 116 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N02 — V7.0 序章数据化（2026-07-28）
 
 - 新增静态类型 `ChoiceData`、扩展 `StoryNodeData`，并用 JSON 驱动 P00 的 15 个剧情、选择、敲击、检查、问答和转场节点。

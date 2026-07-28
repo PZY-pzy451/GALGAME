@@ -41,11 +41,13 @@ func _build(root: Control) -> void:
 	var requested_chapter_id := StringName(
 		payload.get("chapter_id", &"")
 	)
-	controller = (
-		PrologueController.new(payload)
-		if requested_chapter_id == &"P00"
-		else NarrativeController.new(payload)
-	)
+	match requested_chapter_id:
+		&"P00":
+			controller = PrologueController.new(payload)
+		&"C01":
+			controller = ChapterOneController.new(payload)
+		_:
+			controller = NarrativeController.new(payload)
 	controller.view_model_changed.connect(_on_view_model_changed)
 	controller.navigation_requested.connect(_on_navigation_requested)
 	controller.overlay_requested.connect(_on_overlay_requested)

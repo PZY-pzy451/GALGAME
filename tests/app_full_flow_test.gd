@@ -49,7 +49,19 @@ func _ready() -> void:
 
 	if not await _complete_p00_prologue():
 		return _finish()
-	if not await _wait_route(&"battle", "序章保存后进入言界", 5000):
+	if not await _wait_for(
+		func() -> bool:
+			return (
+				app.current_route == &"c01_story"
+				and not app.transition_running
+				and app.current_screen.controller
+				is ChapterOneController
+				and app.current_screen.controller.current_node_id
+				== &"C01_FOREST_LANDING"
+			),
+		"序章保存后进入 C01 静默森林",
+		5000
+	):
 		return _finish()
 	var prologue_save := SaveService.summary()
 	_check(
@@ -57,6 +69,14 @@ func _ready() -> void:
 		and str(prologue_save.get("safe_node", "")) == "narrative",
 		"序章完成后没有写入 C01 安全节点"
 	)
+	if not await _complete_c01_prebattle():
+		return _finish()
+	if not await _wait_route(
+		&"battle",
+		"C01 手势剧情进入噤声雾团战斗",
+		5000
+	):
+		return _finish()
 
 	# Pause overlay receives input and returns to the same battle.
 	await _click_named(app.current_screen, "PauseButton")
@@ -65,8 +85,8 @@ func _ready() -> void:
 	await _wait_for(func() -> bool: return not app.current_screen.pause_overlay.visible, "继续战斗")
 
 	# Real pointer click on custom ActionItemView, then the incorrect-answer branch.
-	await _click_named(app.current_screen, "ActionItem_echo_step")
-	_check(app.current_screen.queued_items[0] == &"echo_step", "行动项点击后未进入槽位 A")
+	await _click_named(app.current_screen, "ActionItem_listen")
+	_check(app.current_screen.queued_items[0] == &"listen", "凝神聆听未进入槽位 A")
 	_check(not app.current_screen.confirm_button.disabled, "行动队列有效但确认按钮未启用")
 	await _click_named(app.current_screen, "ConfirmActionsButton")
 	await _wait_for(func() -> bool: return app.current_screen.phase == "QUESTION" and app.current_screen.question_overlay.visible, "进入题目阶段")
@@ -90,7 +110,7 @@ func _ready() -> void:
 	):
 		return _finish()
 	_check(
-		app.current_screen.enemy_hp == 60
+		app.current_screen.enemy_hp == 66
 		and app.current_screen.queued_items.all(
 			func(value: StringName) -> bool: return value == &""
 		)
@@ -98,8 +118,29 @@ func _ready() -> void:
 		"第二回合没有保留敌人生命并重置行动资源"
 	)
 
-	for expected_hp: int in [20, 0]:
-		await _click_named(app.current_screen, "ActionItem_echo_step")
+	var later_rounds: Array[Dictionary] = [
+		{
+			"expected_hp": 33,
+			"item_id": &"trace_shape",
+			"input_mode": false,
+		},
+		{
+			"expected_hp": 0,
+			"item_id": &"respond",
+			"input_mode": true,
+		},
+	]
+	for round_data: Dictionary in later_rounds:
+		var expected_hp := int(
+			round_data.get("expected_hp", 0)
+		)
+		var item_id := StringName(
+			round_data.get("item_id", &"")
+		)
+		await _click_named(
+			app.current_screen,
+			"ActionItem_%s" % item_id
+		)
 		await _click_named(app.current_screen, "ConfirmActionsButton")
 		await _wait_for(
 			func() -> bool:
@@ -109,10 +150,23 @@ func _ready() -> void:
 				),
 			"后续回合进入题目阶段"
 		)
-		await _click_named(
-			app.current_screen.question_overlay,
-			"AnswerAButton"
-		)
+		if bool(round_data.get("input_mode", false)):
+			_check(
+				not app.current_screen.question_overlay.normal_button.visible,
+				"无提示提取阶段仍显示标准音按钮"
+			)
+			app.current_screen.question_overlay.controller.set_input_text(
+				"あ"
+			)
+			await _click_named(
+				app.current_screen.question_overlay,
+				"SubmitTextAnswerButton"
+			)
+		else:
+			await _click_named(
+				app.current_screen.question_overlay,
+				"AnswerAButton"
+			)
 		await _wait_for(
 			func() -> bool:
 				return (
@@ -237,9 +291,8 @@ func _ready() -> void:
 		"保存重试成功后仍残留失败状态"
 	)
 	_check(app.current_screen.after_battle, "结算后的剧情未收到 after_battle ViewModel")
-	if app.current_screen.controller.current_view_model.is_typing:
-		await _click_named(app.current_screen, "AdvanceButton")
-	await _click_named(app.current_screen, "AdvanceButton")
+	if not await _complete_c01_postbattle():
+		return _finish()
 	await _wait_route(&"home", "战后剧情返回首页", 5000)
 	_finish()
 
@@ -317,6 +370,73 @@ func _complete_p00_prologue() -> bool:
 	await _show_p00_choices("进入言界最终确认")
 	await _click_named(narrative, "EnterWordWorldButton")
 	return true
+
+
+func _complete_c01_prebattle() -> bool:
+	var chapter: Variant = app.current_screen
+	_check(
+		chapter.controller is ChapterOneController,
+		"C01 静默森林没有使用第一章控制器"
+	)
+	if not chapter.controller is ChapterOneController:
+		return false
+	await _advance_data_story(&"C01_AME_GESTURE")
+	await _show_data_story_choices("阿芽口型与手势")
+	await _click_named(chapter, "SignalBeforeHelpButton")
+	await _show_data_story_choices("C01 战斗入口")
+	await _click_named(chapter, "StartC01BattleButton")
+	return true
+
+
+func _complete_c01_postbattle() -> bool:
+	var chapter: Variant = app.current_screen
+	_check(
+		chapter.controller is ChapterOneController
+		and chapter.controller.current_node_id
+		== &"C01_AFTER_BATTLE",
+		"C01 结算后没有恢复到母亲回头节点"
+	)
+	if not chapter.controller is ChapterOneController:
+		return false
+	await _advance_data_story(&"C01_MIO_FIRST_VOICE")
+	await _advance_data_story(&"C01_WHITE_BOOK_BONSAI")
+	await _advance_data_story(&"C01_NAME_FRAME")
+	await _show_data_story_choices("嫩芽姓名框")
+	await _click_named(chapter, "LeaveNameBlankButton")
+	await _show_data_story_choices("姓名确认伦理")
+	await _click_named(chapter, "AmeConfirmsNameButton")
+	await _show_data_story_choices("火堆与圆糖")
+	await _click_named(chapter, "ShareRoundCandyButton")
+	await _advance_data_story(&"C01_COMPLETE")
+	await _show_data_story_choices("第一章完成")
+	await _click_named(chapter, "CompleteC01Button")
+	return true
+
+
+func _advance_data_story(expected_node: StringName) -> void:
+	var chapter: Variant = app.current_screen
+	if chapter.controller.current_view_model.is_typing:
+		await _click_named(chapter, "AdvanceButton")
+	await _click_named(chapter, "AdvanceButton")
+	_check(
+		chapter.controller.current_node_id == expected_node,
+		"数据剧情没有推进到 %s" % expected_node
+	)
+
+
+func _show_data_story_choices(label: String) -> void:
+	var chapter: Variant = app.current_screen
+	if chapter.controller.current_view_model.is_typing:
+		await _click_named(chapter, "AdvanceButton")
+	await _wait_for(
+		func() -> bool:
+			return (
+				app.current_route in [&"narrative", &"c01_story"]
+				and chapter.controller.current_view_model.choices_visible
+				and chapter.choice_container.visible
+			),
+		"显示" + label
+	)
 
 
 func _advance_p00_dialogue(expected_node: StringName) -> void:

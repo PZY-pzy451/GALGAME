@@ -21,6 +21,7 @@ var result_title: Label
 var result_detail: Label
 var correct_title_label: Label
 var correct_detail_label: Label
+var incorrect_title_label: Label
 var selected_answer_label: Label
 var correct_answer_label: Label
 var distinction_label: Label
@@ -151,6 +152,21 @@ func _build() -> void:
 		Vector2.ZERO,
 		ERROR_RECT.size
 	)
+	incorrect_title_label = _correction_line(
+		"IncorrectFeedbackTitle",
+		"无害的错位魔法",
+		25,
+		DesignTokens.ACCENT_GOLD
+	)
+	incorrect_title_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	correction_content.add_child(incorrect_title_label)
+	UIFactory.place(
+		incorrect_title_label,
+		Vector2(28.0, 4.0),
+		Vector2(784.0, 38.0)
+	)
 	selected_answer_label = _correction_line(
 		"SelectedAnswerLine",
 		"你的选择 · —",
@@ -160,7 +176,7 @@ func _build() -> void:
 	correction_content.add_child(selected_answer_label)
 	UIFactory.place(
 		selected_answer_label,
-		Vector2(28.0, 12.0),
+		Vector2(28.0, 44.0),
 		Vector2(260.0, 42.0)
 	)
 	correct_answer_label = _correction_line(
@@ -172,7 +188,7 @@ func _build() -> void:
 	correction_content.add_child(correct_answer_label)
 	UIFactory.place(
 		correct_answer_label,
-		Vector2(304.0, 12.0),
+		Vector2(304.0, 44.0),
 		Vector2(250.0, 42.0)
 	)
 	distinction_label = _correction_line(
@@ -184,8 +200,8 @@ func _build() -> void:
 	correction_content.add_child(distinction_label)
 	UIFactory.place(
 		distinction_label,
-		Vector2(28.0, 58.0),
-		Vector2(520.0, 64.0)
+		Vector2(28.0, 84.0),
+		Vector2(784.0, 54.0)
 	)
 	replay_button = _small_button(
 		"ReplayFeedbackButton",
@@ -216,8 +232,24 @@ func _build() -> void:
 	result_detail = correct_detail_label
 
 
-func present(correct: bool, selected: String = "") -> void:
-	controller.present(correct, selected)
+func present(
+	correct: bool,
+	selected: String = "",
+	correct_answer: String = "あ",
+	hint: String = "注意开口自然放松，声音从胸口升起。",
+	resource_changes: Array[Dictionary] = [],
+	correct_title: String = "声音回应了你",
+	incorrect_title: String = "无害的错位魔法"
+) -> void:
+	controller.present(
+		correct,
+		selected,
+		correct_answer,
+		hint,
+		resource_changes,
+		correct_title,
+		incorrect_title
+	)
 	var active := (
 		correct_panel
 		if correct
@@ -245,6 +277,7 @@ func _apply_view_state(view_state: FeedbackViewState) -> void:
 	replay_button.disabled = view_state.completed
 	continue_button.disabled = view_state.completed
 	correct_title_label.text = view_state.title
+	incorrect_title_label.text = view_state.title
 	correct_detail_label.text = "正确：%s · 独立辨认成功" % (
 		view_state.correct_answer
 	)
@@ -261,7 +294,7 @@ func _apply_view_state(view_state: FeedbackViewState) -> void:
 	result_title = (
 		correct_title_label
 		if view_state.correct
-		else selected_answer_label
+		else incorrect_title_label
 	)
 	result_detail = (
 		correct_detail_label

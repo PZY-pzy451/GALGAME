@@ -252,16 +252,27 @@ func _apply_view_state(view_state: QuestionViewState) -> void:
 	target_label.text = view_state.target_text
 	submitted = view_state.submitted
 	input_lock.visible = view_state.submitted
+	var audio_available := view_state.audio_key != &""
+	normal_button.visible = audio_available
+	slow_button.visible = audio_available
 	normal_button.disabled = (
-		view_state.submitted or view_state.voice_playing
+		not audio_available
+		or view_state.submitted
+		or view_state.voice_playing
 	)
 	slow_button.disabled = (
-		view_state.submitted or view_state.voice_playing
+		not audio_available
+		or view_state.submitted
+		or view_state.voice_playing
 	)
 	assist_label.text = (
-		"◇  可使用慢速播放，不影响学习评价"
-		if not view_state.assist_used
-		else "✓  已使用慢速播放 · 继续聆听就好"
+		(
+			"◇  可使用慢速播放，不影响学习评价"
+			if not view_state.assist_used
+			else "✓  已使用慢速播放 · 继续聆听就好"
+		)
+		if audio_available
+		else "◇  本阶段不提供标准音提示"
 	)
 	assist_label.add_theme_color_override(
 		&"font_color",
@@ -304,6 +315,7 @@ func _rebuild_options(options: Array[Dictionary]) -> void:
 	if existing_ids == next_ids:
 		return
 	for child: Node in selection_grid.get_children():
+		selection_grid.remove_child(child)
 		child.queue_free()
 	option_buttons.clear()
 	for option: Dictionary in options:
@@ -328,6 +340,7 @@ func _rebuild_sort_tokens(tokens: Array[String]) -> void:
 	if current == tokens:
 		return
 	for child: Node in sort_row.get_children():
+		sort_row.remove_child(child)
 		child.queue_free()
 	sort_buttons.clear()
 	for index: int in range(tokens.size()):

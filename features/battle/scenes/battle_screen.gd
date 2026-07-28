@@ -23,6 +23,7 @@ var energy_label: Label
 var phase_label: Label
 var player_hp_bar: ProgressBar
 var player_hp_label: Label
+var player_name_label: Label
 var player_status_list: VBoxContainer
 var resonance_orbs: Array[Label] = []
 var companion_label: Label
@@ -30,10 +31,19 @@ var enemy_intent_title: Label
 var enemy_intent_detail: Label
 var enemy_hp_bar: ProgressBar
 var enemy_hp_label: Label
+var enemy_name_label: Label
 var question_overlay: QuestionOverlay
 var feedback_overlay: FeedbackOverlay
 var detail_overlay: ActionItemDetailOverlay
 var pause_overlay: BattlePauseOverlay
+var route_payload: Dictionary = {}
+var story_flags: Dictionary = {}
+var is_c01_battle: bool = false
+var c01_battle_config: Dictionary = {}
+var c01_questions: Array[Dictionary] = []
+var current_question: Dictionary = {}
+var current_answer_correct: bool = false
+var current_answer_text: String = ""
 
 const HAND_ITEMS: Array[Dictionary] = [
 	{"item_id": &"echo_step", "display_name": "回声步", "cost": 1, "short_description": "让脚步与声音同步，准备回应。"},
@@ -48,8 +58,104 @@ func _background_variant() -> int:
 	return 0
 
 
+func _load_route_configuration() -> void:
+	route_payload = _dictionary_value(
+		get_meta("route_payload", {})
+	)
+	story_flags = _dictionary_value(
+		route_payload.get("story_flags", {})
+	)
+	is_c01_battle = (
+		StringName(route_payload.get("chapter_id", &""))
+		== &"C01"
+		and StringName(route_payload.get("encounter_id", &""))
+		== &"ENC-01"
+	)
+	if not is_c01_battle:
+		return
+	var loaded := ChapterOneBattleLoader.new().load_config()
+	if not bool(loaded.get("ok", false)):
+		var errors: Array[String] = _string_array(
+			loaded.get("errors", [])
+		)
+		push_error(
+			"C01 战斗配置加载失败：%s"
+			% (errors[0] if not errors.is_empty() else "未知错误")
+		)
+		is_c01_battle = false
+		return
+	c01_battle_config = _dictionary_value(
+		loaded.get("data", {})
+	)
+	c01_questions = _typed_dictionaries(
+		c01_battle_config.get("questions", [])
+	)
+
+
+func _battle_mock() -> Dictionary:
+	if is_c01_battle:
+		return _dictionary_value(
+			c01_battle_config.get("mock", {})
+		)
+	return {}
+
+
+func _battle_action_items() -> Array[Dictionary]:
+	if is_c01_battle:
+		return _typed_dictionaries(
+			c01_battle_config.get("action_items", [])
+		)
+	return HAND_ITEMS.duplicate(true)
+
+
+func _question_for_turn(turn_number: int) -> Dictionary:
+	if is_c01_battle:
+		var index := clampi(
+			turn_number - 1,
+			0,
+			c01_questions.size() - 1
+		)
+		if index >= 0 and index < c01_questions.size():
+			return c01_questions[index].duplicate(true)
+	return QuestionController.DEFAULT_QUESTION.duplicate(true)
+
+
+func _c01_result_data() -> Dictionary:
+	return _dictionary_value(
+		c01_battle_config.get("result", {})
+	)
+
+
+func _typed_dictionaries(value: Variant) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is Dictionary:
+				result.append(
+					(entry as Dictionary).duplicate(true)
+				)
+	return result
+
+
+func _dictionary_value(value: Variant) -> Dictionary:
+	if value is Dictionary:
+		return (value as Dictionary).duplicate(true)
+	return {}
+
+
+func _string_array(value: Variant) -> Array[String]:
+	var result: Array[String] = []
+	if value is Array:
+		for entry: Variant in value:
+			result.append(str(entry))
+	return result
+
+
 func _build(root: Control) -> void:
-	controller = BattleScreenController.new()
+	_load_route_configuration()
+	controller = BattleScreenController.new(
+		_battle_mock()
+	)
 	controller.view_model_changed.connect(_apply_battle_view_model)
 	controller.action_queue_changed.connect(
 		_on_action_queue_changed
@@ -60,8 +166,9 @@ func _build(root: Control) -> void:
 	)
 	_build_top_hud(root)
 	_build_world(root)
-	_build_action_area(root)
-	controller.configure_action_items(HAND_ITEMS, 3, energy)
+	var action_items := _battle_action_items()
+	_build_action_area(root, action_items)
+	controller.configure_action_items(action_items, 3, energy)
 	_build_overlays()
 	_apply_battle_view_model(controller.current_view_model)
 	call_deferred("_refresh_queue")
@@ -80,10 +187,19 @@ func _build_top_hud(root: Control) -> void:
 	player_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	player_hud.add_child(player_surface)
 	UIFactory.full_rect(player_surface)
-	var player_name := UIFactory.label("旅者 · 心音", 22, UIFactory.MINT, &"bold")
-	player_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	player_hud.add_child(player_name)
-	UIFactory.place(player_name, Vector2(24, 10), Vector2(250, 38))
+	player_name_label = UIFactory.label(
+		"旅者 · 心音",
+		22,
+		UIFactory.MINT,
+		&"bold"
+	)
+	player_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	player_hud.add_child(player_name_label)
+	UIFactory.place(
+		player_name_label,
+		Vector2(24, 10),
+		Vector2(250, 38)
+	)
 	player_hp_label = UIFactory.label("100 / 100　盾 0", 20, UIFactory.INK)
 	player_hp_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	player_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -165,15 +281,19 @@ func _build_top_hud(root: Control) -> void:
 	enemy_surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	enemy_hud.add_child(enemy_surface)
 	UIFactory.full_rect(enemy_surface)
-	var enemy_name := UIFactory.label(
+	enemy_name_label = UIFactory.label(
 		"失真回声 · 漂游体",
 		22,
 		UIFactory.CORAL,
 		&"bold"
 	)
-	enemy_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	enemy_hud.add_child(enemy_name)
-	UIFactory.place(enemy_name, Vector2(24, 12), Vector2(330, 38))
+	enemy_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	enemy_hud.add_child(enemy_name_label)
+	UIFactory.place(
+		enemy_name_label,
+		Vector2(24, 12),
+		Vector2(330, 38)
+	)
 	enemy_hp_label = UIFactory.label("100 / 100", 20, UIFactory.INK)
 	enemy_hp_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	enemy_hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -256,7 +376,10 @@ func _battle_character(node_name: String, glyph: String, color: Color) -> PanelC
 	return panel
 
 
-func _build_action_area(root: Control) -> void:
+func _build_action_area(
+	root: Control,
+	action_items: Array[Dictionary]
+) -> void:
 	var queue_panel := Control.new()
 	queue_panel.name = "ActionQueuePanel"
 	UIFactory.place(queue_panel, Vector2(584, 588), Vector2(656, 92))
@@ -290,12 +413,19 @@ func _build_action_area(root: Control) -> void:
 	energy_label = UIFactory.label("3 / 3\n声能", 30, UIFactory.MINT, &"bold")
 	energy_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	energy_panel.add_child(energy_label)
-	var draw_button := UIFactory.button("抽取\n12", UIFactory.VIOLET, true)
+	var draw_button := UIFactory.button(
+		"行动\n%d" % action_items.size(),
+		UIFactory.VIOLET,
+		true
+	)
 	draw_button.name = "DrawPileButton"
 	UIFactory.place(draw_button, Vector2(154, 868), Vector2(94, 132))
-	draw_button.pressed.connect(func() -> void: emit_toast("剩余 12 个行动项"))
+	draw_button.pressed.connect(
+		func() -> void:
+			emit_toast("本场使用固定的通用行动项")
+	)
 	root.add_child(draw_button)
-	var discard_button := UIFactory.button("历史\n0", UIFactory.VIOLET, true)
+	var discard_button := UIFactory.button("记录\n0", UIFactory.VIOLET, true)
 	discard_button.name = "DiscardPileButton"
 	UIFactory.place(discard_button, Vector2(1524, 868), Vector2(94, 132))
 	discard_button.pressed.connect(func() -> void: emit_toast("尚无行动历史"))
@@ -305,7 +435,7 @@ func _build_action_area(root: Control) -> void:
 	hand.name = "HandPanel"
 	UIFactory.place(hand, Vector2(256, 710), Vector2(1250, 320))
 	root.add_child(hand)
-	for data in HAND_ITEMS:
+	for data: Dictionary in action_items:
 		var card := ACTION_ITEM_SCENE.instantiate() as ActionItemView
 		card.name = "ActionItem_%s" % str(data.item_id)
 		card.setup(data)
@@ -420,11 +550,18 @@ func _queued_cost() -> int:
 func _confirm_actions() -> void:
 	if phase != "PLANNING" or queued_items.all(func(value: StringName) -> bool: return value == &""):
 		return
+	current_question = _question_for_turn(turn)
+	if current_question.is_empty():
+		emit_toast("当前回合缺少题目数据", &"error")
+		return
 	phase = "QUESTION"
-	controller.set_phase(&"QUESTION", "回应声音")
+	controller.set_phase(
+		&"QUESTION",
+		str(current_question.get("phase_label", "回应声音"))
+	)
 	confirm_button.disabled = true
 	recall_button.disabled = true
-	question_overlay.reset_question()
+	question_overlay.reset_question(current_question)
 	question_overlay.visible = true
 
 
@@ -436,19 +573,46 @@ func _play_question_audio(audio_key: StringName, slow: bool) -> void:
 func _on_answer_submitted(option_id: StringName) -> void:
 	phase = "FEEDBACK"
 	controller.set_phase(&"FEEDBACK", "声音反馈")
-	var correct := option_id == &"a"
+	current_answer_text = str(option_id)
+	current_answer_correct = (
+		current_answer_text
+		== str(current_question.get("correct_answer", "a"))
+	)
 	var tween := create_tween()
 	tween.tween_property(question_overlay, "modulate:a", 0.0, 0.18)
 	await tween.finished
 	question_overlay.visible = false
 	question_overlay.modulate.a = 1.0
 	feedback_overlay.visible = true
-	feedback_overlay.present(correct, str(option_id))
+	var feedback_hint := str(
+		current_question.get(
+			"correct_hint" if current_answer_correct else "incorrect_hint",
+			"继续辨认「あ」的声音与字形。"
+		)
+	)
+	feedback_overlay.present(
+		current_answer_correct,
+		current_answer_text,
+		str(current_question.get("correct_display", "あ")),
+		feedback_hint,
+		[
+			{
+				"symbol": "−",
+				"label": "敌方生命",
+				"value": int(current_question.get("damage", 40)),
+			},
+		],
+		"声音回应了你",
+		"无害的错位魔法"
+	)
 
 
 func _on_feedback_completed() -> void:
 	feedback_overlay.visible = false
-	enemy_hp = max(enemy_hp - 40, 0)
+	enemy_hp = max(
+		enemy_hp - int(current_question.get("damage", 40)),
+		0
+	)
 	controller.set_enemy_hp(enemy_hp)
 	phase = "TURN_END"
 	controller.set_phase(&"TURN_END", "回声稳定")
@@ -463,7 +627,22 @@ func _finish_turn() -> void:
 	phase = str(next_phase)
 	if next_phase == &"RESULT":
 		end_turn_button.disabled = true
-		emit_navigation(&"result", {"save_result": true, "replace": true})
+		var result_payload := {
+			"save_result": true,
+			"replace": true,
+		}
+		if is_c01_battle:
+			result_payload.merge(
+				{
+					"chapter_id": &"C01",
+					"encounter_id": &"ENC-01",
+					"story_node_id": &"C01_AFTER_BATTLE",
+					"story_flags": story_flags.duplicate(true),
+					"battle_result": _c01_result_data(),
+				},
+				true
+			)
+		emit_navigation(&"result", result_payload)
 	elif next_phase == &"PLANNING":
 		end_turn_button.disabled = true
 		emit_toast("敌人仍在战斗，已进入下一回合")
@@ -498,7 +677,9 @@ func _on_pause_action(action: StringName) -> void:
 func _restart_battle() -> void:
 	phase = "PLANNING"
 	turn = 1
-	enemy_hp = 100
+	enemy_hp = int(
+		_battle_mock().get("enemy", {}).get("max_hp", 100)
+	)
 	controller.restart()
 	end_turn_button.disabled = true
 	emit_toast("战斗已从安全检查点重新开始")
@@ -509,6 +690,10 @@ func _apply_battle_view_model(
 ) -> void:
 	battle_view_model = view_model
 	var player: Dictionary = view_model.player
+	player_name_label.text = "%s · %s" % [
+		str(player.get("name", "旅者")),
+		str(player.get("resource_name", "心音")),
+	]
 	var player_max := maxi(int(player.get("max_hp", 100)), 1)
 	var player_hp := clampi(
 		int(player.get("hp", player_max)),
@@ -551,6 +736,9 @@ func _apply_battle_view_model(
 			UIFactory.MINT if index < resonance_value else Color("#4B5270")
 		)
 	var enemy: Dictionary = view_model.enemy
+	enemy_name_label.text = str(
+		enemy.get("name", "失真回声 · 漂游体")
+	)
 	var enemy_max := maxi(int(enemy.get("max_hp", 100)), 1)
 	enemy_hp = clampi(int(enemy.get("hp", enemy_max)), 0, enemy_max)
 	enemy_hp_bar.max_value = enemy_max

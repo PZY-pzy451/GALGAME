@@ -253,13 +253,13 @@ func _check_complete_prologue_flow() -> void:
 		var route := routes[0]
 		var payload: Dictionary = route.get("payload", {})
 		_expect(
-			StringName(route.get("route", &"")) == &"battle"
+			StringName(route.get("route", &"")) == &"c01_story"
 			and StringName(payload.get("chapter_id", &""))
 			== &"C01"
 			and StringName(payload.get("safe_node", &""))
-			== &"C01_000"
+			== &"C01_FOREST_LANDING"
 			and bool(payload.get("save_prologue", false)),
-			"进入言界没有携带 C01 安全节点保存请求"
+			"进入言界没有携带 C01 森林安全节点保存请求"
 		)
 	_expect(
 		screen.controller.is_locked()

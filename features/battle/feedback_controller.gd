@@ -11,6 +11,7 @@ var _correct: bool = true
 var _selected_answer: String = ""
 var _correct_answer: String = "あ"
 var _hint: String = ""
+var _title: String = ""
 var _animation_locked: bool = false
 var _completed: bool = false
 var _resource_changes: Array[Dictionary] = []
@@ -25,12 +26,15 @@ func present(
 	selected_answer: String = "",
 	correct_answer: String = "あ",
 	hint: String = "注意开口自然放松，声音从胸口升起。",
-	resource_changes: Array[Dictionary] = []
+	resource_changes: Array[Dictionary] = [],
+	correct_title: String = "声音回应了你",
+	incorrect_title: String = "无害的错位魔法"
 ) -> void:
 	_correct = correct
 	_selected_answer = selected_answer
 	_correct_answer = correct_answer
 	_hint = hint
+	_title = correct_title if correct else incorrect_title
 	_resource_changes.clear()
 	if resource_changes.is_empty():
 		_resource_changes.append({
@@ -72,7 +76,7 @@ func request_complete() -> bool:
 func _build_view_state() -> FeedbackViewState:
 	return FeedbackViewState.new(
 		_correct,
-		"声音回应了你" if _correct else "再听一次，就会更清晰",
+		_title,
 		_selected_answer,
 		_correct_answer,
 		_hint,

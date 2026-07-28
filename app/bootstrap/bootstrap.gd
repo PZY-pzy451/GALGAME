@@ -6,6 +6,7 @@ const SCREEN_SCENES := {
 	&"home": preload("res://features/home/home_screen.tscn"),
 	&"chapter": preload("res://features/story/chapter_select_screen.tscn"),
 	&"narrative": preload("res://features/narrative/narrative_screen.tscn"),
+	&"c01_story": preload("res://features/narrative/narrative_screen.tscn"),
 	&"vocabulary": preload("res://features/vocabulary/vocabulary_screen.tscn"),
 	&"battle": preload("res://features/battle/scenes/battle_screen.tscn"),
 	&"result": preload("res://features/battle/ui/battle_result_screen.tscn"),
@@ -123,6 +124,17 @@ func _save_before_navigation(
 		saved = await SaveService.update_progress(
 			"第一章 · 第一声",
 			0,
+			3,
+			&"narrative"
+		)
+	elif (
+		operation == &"save_result"
+		and StringName(payload.get("chapter_id", &""))
+		== &"C01"
+	):
+		saved = await SaveService.update_progress(
+			"第一章 · 第一声",
+			34,
 			3,
 			&"narrative"
 		)

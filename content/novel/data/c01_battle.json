@@ -1,0 +1,132 @@
+{
+  "chapter_id": "C01",
+  "encounter_id": "ENC-01",
+  "mock": {
+    "player": {
+      "name": "白音澪",
+      "resource_name": "心音",
+      "hp": 100,
+      "max_hp": 100,
+      "shield": 0
+    },
+    "player_statuses": [
+      {"symbol": "♡", "name": "心跳仍在", "turns": 3},
+      {"symbol": "目", "name": "观察口型", "turns": 3}
+    ],
+    "resonance": {
+      "value": 1,
+      "maximum": 5
+    },
+    "enemy": {
+      "name": "噤声气泡与黑雾",
+      "hp": 100,
+      "max_hp": 100,
+      "barrier": 0,
+      "stage": "听音"
+    },
+    "enemy_intent": {
+      "symbol": "…",
+      "title": "封住回应",
+      "detail": "让森林继续失去声音",
+      "timing": "下一行动"
+    },
+    "companion": {
+      "name": "阿芽",
+      "line": "以口型和手势指向母亲"
+    },
+    "action_resource": {
+      "current": 3,
+      "maximum": 3,
+      "label": "声能"
+    }
+  },
+  "action_items": [
+    {
+      "item_id": "listen",
+      "display_name": "凝神聆听",
+      "cost": 0,
+      "short_description": "停下来辨认声音的开口与起点。"
+    },
+    {
+      "item_id": "trace_shape",
+      "display_name": "描摹字形",
+      "cost": 1,
+      "short_description": "沿着假名轮廓确认声音对应的形状。"
+    },
+    {
+      "item_id": "respond",
+      "display_name": "回应声",
+      "cost": 1,
+      "short_description": "把已经辨认的声音送回需要回应的位置。"
+    },
+    {
+      "item_id": "gesture",
+      "display_name": "手势确认",
+      "cost": 0,
+      "short_description": "在发声以前先确认阿芽指向的位置。"
+    }
+  ],
+  "questions": [
+    {
+      "phase_id": "listen",
+      "phase_label": "听音识别",
+      "mode": "SELECT",
+      "prompt": "聆听声音，选择对应的假名",
+      "target_text": "♪  第一个开口音  ♪",
+      "audio_key": "question_a",
+      "options": [
+        {"id": "a", "text": "あ"},
+        {"id": "i", "text": "い"},
+        {"id": "u", "text": "う"},
+        {"id": "e", "text": "え"}
+      ],
+      "correct_answer": "a",
+      "correct_display": "あ",
+      "damage": 34,
+      "correct_hint": "听见自然张开的短音，并把它与「あ」对应。",
+      "incorrect_hint": "再听一次开口音；这次错位魔法不会伤害任何人。"
+    },
+    {
+      "phase_id": "shape",
+      "phase_label": "字形选择",
+      "mode": "SELECT",
+      "prompt": "选择刚才声音对应的字形",
+      "target_text": "从轮廓中找到「あ」",
+      "audio_key": "",
+      "options": [
+        {"id": "a", "text": "あ"},
+        {"id": "o", "text": "お"},
+        {"id": "me", "text": "め"},
+        {"id": "nu", "text": "ぬ"}
+      ],
+      "correct_answer": "a",
+      "correct_display": "あ",
+      "damage": 33,
+      "correct_hint": "先认左侧弧线，再确认右侧交叉的笔画。",
+      "incorrect_hint": "字形发生了无害错位；对照「あ」的弧线和交叉重新确认。"
+    },
+    {
+      "phase_id": "recall",
+      "phase_label": "无提示回应",
+      "mode": "INPUT",
+      "prompt": "不播放标准音，输入已经学到的假名",
+      "target_text": "让第一声由你独立留下",
+      "audio_key": "",
+      "options": [],
+      "correct_answer": "あ",
+      "correct_display": "あ",
+      "damage": 33,
+      "correct_hint": "你在没有提示时独立提取了「あ」。",
+      "incorrect_hint": "回应暂时错位，但主线不会丢失；正确字形是「あ」。"
+    }
+  ],
+  "result": {
+    "title": "第一声回应了你",
+    "subtitle": "阿芽的呼唤穿过黑雾，母亲终于回头",
+    "focus_words": [
+      {"id": "a", "kana": "あ", "word": "第一声", "meaning": "开口音"},
+      {"id": "au", "kana": "あう", "word": "会う", "meaning": "相遇"},
+      {"id": "asa", "kana": "あさ", "word": "朝", "meaning": "早晨"}
+    ]
+  }
+}

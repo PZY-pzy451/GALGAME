@@ -51,6 +51,7 @@ const DEFAULT_MOCK: Dictionary = {
 
 var current_view_model: BattleViewModel
 var _mock: Dictionary
+var _initial_mock: Dictionary
 var _phase: StringName = &"PLANNING"
 var _phase_label: String = "规划阶段"
 var _turn: int = 1
@@ -64,6 +65,7 @@ func _init(mock: Dictionary = {}) -> void:
 	_mock = DEFAULT_MOCK.duplicate(true)
 	for key: Variant in mock:
 		_mock[key] = mock[key]
+	_initial_mock = _mock.duplicate(true)
 	current_view_model = _build_view_model()
 
 
@@ -211,7 +213,7 @@ func set_action_resource(current: int) -> void:
 
 
 func restart() -> void:
-	_mock = DEFAULT_MOCK.duplicate(true)
+	_mock = _initial_mock.duplicate(true)
 	_phase = &"PLANNING"
 	_phase_label = "规划阶段"
 	_turn = 1

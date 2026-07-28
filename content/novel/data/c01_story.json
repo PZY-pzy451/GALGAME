@@ -1,0 +1,271 @@
+{
+  "chapter_id": "C01",
+  "start_node_id": "C01_FOREST_LANDING",
+  "nodes": [
+    {
+      "node_id": "C01_FOREST_LANDING",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "静默森林",
+      "scene_label": "言界 · 静默森林",
+      "text": "澪从白书的入口落进森林。风、枝叶和脚步都没有声音，只有自己的心跳仍在提醒她已经抵达。",
+      "background_key": "silent_forest",
+      "active_portrait": "center",
+      "next_node_id": "C01_AME_GESTURE",
+      "tags": ["environment_silent", "heartbeat_only"]
+    },
+    {
+      "node_id": "C01_AME_GESTURE",
+      "node_type": "choice",
+      "speaker_id": "阿芽",
+      "title": "没有声音的呼唤",
+      "scene_label": "言界 · 静默森林",
+      "text": "女孩的口型和手势反复指向被噤声气泡与黑雾困住的人。澪理解到，她正在呼唤母亲。",
+      "choice_prompt": "选择帮助前的回应方式",
+      "background_key": "silent_forest",
+      "active_portrait": "left",
+      "choices": [
+        {
+          "id": "signal_before_help",
+          "text": "先用手势表示“我看见了”",
+          "next_node_id": "C01_BATTLE_READY",
+          "tone": "primary",
+          "node_name": "SignalBeforeHelpButton",
+          "effects": {"ame_rescue_style": "signal"}
+        },
+        {
+          "id": "observe_before_help",
+          "text": "观察口型与气泡的变化",
+          "next_node_id": "C01_BATTLE_READY",
+          "tone": "secondary",
+          "node_name": "ObserveBeforeHelpButton",
+          "effects": {"ame_rescue_style": "observe"}
+        },
+        {
+          "id": "chase_before_help",
+          "text": "直接跟上阿芽的方向",
+          "next_node_id": "C01_BATTLE_READY",
+          "tone": "secondary",
+          "node_name": "ChaseBeforeHelpButton",
+          "effects": {"ame_rescue_style": "chase"}
+        }
+      ],
+      "tags": ["lip_reading", "gesture", "rescue_style"]
+    },
+    {
+      "node_id": "C01_BATTLE_READY",
+      "node_type": "transition",
+      "speaker_id": "白书",
+      "title": "第一声",
+      "scene_label": "噤声气泡与黑雾",
+      "text": "白书展开假名页。通用行动项用于聆听、辨认和回应；这一战依次完成听音、字形与无提示提取。",
+      "choice_prompt": "准备学习「あ」",
+      "background_key": "silent_forest",
+      "active_portrait": "right",
+      "choices": [
+        {
+          "id": "start_c01_battle",
+          "text": "进入三阶段声音教学",
+          "next_node_id": "C01_AFTER_BATTLE",
+          "tone": "primary",
+          "node_name": "StartC01BattleButton",
+          "effects": {"start_c01_battle": true}
+        }
+      ],
+      "tags": ["encounter", "kana_a"]
+    },
+    {
+      "node_id": "C01_AFTER_BATTLE",
+      "node_type": "narrative",
+      "speaker_id": "阿芽",
+      "title": "让回应留下",
+      "scene_label": "静默森林 · 黑雾散去",
+      "text": "黑雾散开后，阿芽用一个音呼唤。母亲回过头，回应让这道声音留在了森林里。",
+      "background_key": "forest_clearing",
+      "active_portrait": "left",
+      "next_node_id": "C01_MIO_FIRST_VOICE",
+      "tags": ["mother_turns", "response_remains"]
+    },
+    {
+      "node_id": "C01_MIO_FIRST_VOICE",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "属于自己的第一声",
+      "scene_label": "静默森林 · 黑雾散去",
+      "text": "澪也发出第一道粗糙的声音。它并不完美，却确实属于她自己。",
+      "background_key": "forest_clearing",
+      "active_portrait": "center",
+      "next_node_id": "C01_WHITE_BOOK_BONSAI",
+      "tags": ["mio_first_voice"]
+    },
+    {
+      "node_id": "C01_WHITE_BOOK_BONSAI",
+      "node_type": "narrative",
+      "speaker_id": "白书",
+      "title": "白书的盆栽误译",
+      "scene_label": "前往起音村的路上",
+      "text": "白书试着解释刚才的声音，却把意思误译成盆栽。短暂的笑意没有抹去刚才的紧张，只让三人得以继续前进。",
+      "background_key": "forest_path",
+      "active_portrait": "right",
+      "next_node_id": "C01_NAME_FRAME",
+      "tags": ["white_book_mistranslation", "bonsai_comedy"]
+    },
+    {
+      "node_id": "C01_NAME_FRAME",
+      "node_type": "choice",
+      "speaker_id": "白音澪",
+      "title": "嫩芽姓名框",
+      "scene_label": "起音村入口",
+      "text": "姓名框还不完整。澪可以保留空白、画下图形或写一个暂称，但不能替阿芽确认完整名字。",
+      "choice_prompt": "记录尚未确认的姓名",
+      "artifact_text": "嫩芽姓名框 · 姓名：＿＿ · 等待阿芽本人确认",
+      "background_key": "village_gate",
+      "active_portrait": "center",
+      "choices": [
+        {
+          "id": "leave_name_blank",
+          "text": "保留姓名框空白",
+          "next_node_id": "C01_NAME_ETHIC",
+          "tone": "primary",
+          "node_name": "LeaveNameBlankButton",
+          "effects": {
+            "ame_name_left_blank": true,
+            "ame_name_record": "blank"
+          }
+        },
+        {
+          "id": "draw_sprout",
+          "text": "画一枚嫩芽图形",
+          "next_node_id": "C01_NAME_ETHIC",
+          "tone": "secondary",
+          "node_name": "DrawSproutButton",
+          "effects": {"ame_name_record": "drawing"}
+        },
+        {
+          "id": "write_temporary_name",
+          "text": "写下明确标注的暂称",
+          "next_node_id": "C01_NAME_ETHIC",
+          "tone": "secondary",
+          "node_name": "WriteTemporaryNameButton",
+          "effects": {"ame_name_record": "temporary"}
+        }
+      ],
+      "tags": ["name_frame", "name_not_assignable"]
+    },
+    {
+      "node_id": "C01_NAME_ETHIC",
+      "node_type": "question",
+      "speaker_id": "白书",
+      "title": "谁来确认名字",
+      "scene_label": "起音村入口",
+      "text": "姓名框仍给阿芽留着最后的确认位置。为什么不能由澪直接把名字填满？",
+      "choice_prompt": "选择符合这次相遇的回答",
+      "artifact_text": "嫩芽姓名框 · 姓名：＿＿ · 等待阿芽本人确认",
+      "background_key": "village_gate",
+      "active_portrait": "right",
+      "choices": [
+        {
+          "id": "ame_confirms_name",
+          "text": "名字应由阿芽自己确认",
+          "next_node_id": "C01_CAMPFIRE",
+          "tone": "primary",
+          "node_name": "AmeConfirmsNameButton",
+          "correct": true,
+          "feedback": "记录可以暂时不完整，确认名字的权利仍属于阿芽。",
+          "effects": {"name_ethic_understood": true}
+        },
+        {
+          "id": "mio_fills_name",
+          "text": "由澪替她补全会更方便",
+          "tone": "secondary",
+          "node_name": "MioFillsNameButton",
+          "correct": false,
+          "feedback": "方便不能代替确认。白书不扣分，只把姓名框重新留空。",
+          "effects": {}
+        }
+      ],
+      "tags": ["name_ethic", "retry_without_penalty"]
+    },
+    {
+      "node_id": "C01_CAMPFIRE",
+      "node_type": "choice",
+      "speaker_id": "阿芽",
+      "title": "火堆与圆糖",
+      "scene_label": "起音村 · 火堆",
+      "text": "夜里，火堆照着不完整姓名框。阿芽分享圆糖；评价只改变此刻的关系台词，不改变战力。",
+      "choice_prompt": "回应这颗圆糖",
+      "artifact_text": "起音村火堆 · 圆糖与回应留在这里",
+      "background_key": "campfire",
+      "active_portrait": "left",
+      "choices": [
+        {
+          "id": "share_round_candy",
+          "text": "一起慢慢尝",
+          "next_node_id": "C01_SHADOW",
+          "tone": "primary",
+          "node_name": "ShareRoundCandyButton",
+          "effects": {
+            "shared_round_candy": true,
+            "round_candy_response": "shared"
+          }
+        },
+        {
+          "id": "praise_round_candy",
+          "text": "告诉阿芽自己喜欢甜味",
+          "next_node_id": "C01_SHADOW",
+          "tone": "secondary",
+          "node_name": "PraiseRoundCandyButton",
+          "effects": {"round_candy_response": "liked"}
+        },
+        {
+          "id": "decline_round_candy",
+          "text": "说明这次不想吃",
+          "next_node_id": "C01_SHADOW",
+          "tone": "secondary",
+          "node_name": "DeclineRoundCandyButton",
+          "effects": {"round_candy_response": "declined"}
+        }
+      ],
+      "tags": ["campfire", "round_candy", "no_combat_bonus"]
+    },
+    {
+      "node_id": "C01_SHADOW",
+      "node_type": "narrative",
+      "speaker_id": "白音澪",
+      "title": "火光之外",
+      "scene_label": "起音村 · 火堆",
+      "text": "火光之外掠过无音王的影子。澪把第一声书页、不完整姓名框和今晚的回应留在身边。",
+      "artifact_text": "起音村火堆 · 火光之外仍有影子",
+      "background_key": "campfire",
+      "active_portrait": "center",
+      "next_node_id": "C01_COMPLETE",
+      "tags": ["silent_king_foreshadow"]
+    },
+    {
+      "node_id": "C01_COMPLETE",
+      "node_type": "transition",
+      "speaker_id": "白书",
+      "title": "第一声抵达",
+      "scene_label": "第一章完成",
+      "text": "第一声已经抵达。姓名框保持可由阿芽确认的状态，火堆旁的故事暂告一段落。",
+      "choice_prompt": "结束第一章纵向切片",
+      "artifact_text": "第一声书页 · あ",
+      "background_key": "campfire",
+      "active_portrait": "right",
+      "save_checkpoint": true,
+      "choices": [
+        {
+          "id": "complete_c01",
+          "text": "返回旅途首页",
+          "tone": "primary",
+          "node_name": "CompleteC01Button",
+          "effects": {
+            "complete_c01": true,
+            "c01_completed": true
+          }
+        }
+      ],
+      "tags": ["chapter_complete"]
+    }
+  ]
+}

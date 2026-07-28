@@ -100,7 +100,11 @@ func move_sort_token(from_index: int, to_index: int) -> bool:
 
 
 func request_audio(slow: bool) -> bool:
-	if _submitted or _voice_playing:
+	if (
+		_submitted
+		or _voice_playing
+		or StringName(_question.get("audio_key", &"")) == &""
+	):
 		return false
 	if slow:
 		_assist_used = true

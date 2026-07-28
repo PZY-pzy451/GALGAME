@@ -33,7 +33,8 @@ func _focus_default() -> void:
 
 
 func _build(root: Control) -> void:
-	controller = BattleResultController.new()
+	var payload: Dictionary = get_meta("route_payload", {})
+	controller = BattleResultController.new(payload)
 	controller.view_model_changed.connect(_apply_view_model)
 	controller.navigation_requested.connect(_on_navigation_requested)
 	controller.replay_requested.connect(

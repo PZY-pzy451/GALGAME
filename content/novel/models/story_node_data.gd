@@ -11,6 +11,7 @@ class_name StoryNodeData
 @export var title: String = ""
 @export var scene_label: String = ""
 @export var choice_prompt: String = ""
+@export var artifact_text: String = ""
 @export var background_key: StringName = &"wind_tower"
 @export var active_portrait: StringName = &"center"
 @export var required_count: int = 0
@@ -49,6 +50,9 @@ static func from_dictionary(data: Dictionary) -> StoryNodeData:
 	model.scene_label = str(data.get("scene_label", "")).strip_edges()
 	model.choice_prompt = str(
 		data.get("choice_prompt", "")
+	).strip_edges()
+	model.artifact_text = str(
+		data.get("artifact_text", "")
 	).strip_edges()
 	model.background_key = StringName(
 		data.get("background_key", "wind_tower")

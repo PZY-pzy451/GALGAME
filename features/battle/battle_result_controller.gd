@@ -28,17 +28,40 @@ var current_view_model: BattleResultViewModel
 var _save_state: StringName = &"SAVED"
 var _save_message: String = "✓ 已安全保存"
 var _locked: bool = false
+var _chapter_id: StringName = &""
+var _encounter_id: StringName = &""
+var _story_node_id: StringName = &""
+var _story_flags: Dictionary = {}
+var _result_data: Dictionary = {}
 
 
-func _init() -> void:
+func _init(payload: Dictionary = {}) -> void:
+	_chapter_id = StringName(payload.get("chapter_id", &""))
+	_encounter_id = StringName(
+		payload.get("encounter_id", &"")
+	)
+	_story_node_id = StringName(
+		payload.get("story_node_id", &"")
+	)
+	_story_flags = _dictionary_value(
+		payload.get("story_flags", {})
+	)
+	_result_data = _dictionary_value(
+		payload.get("battle_result", {})
+	)
 	current_view_model = _build_view_model()
 
 
 func request_replay() -> void:
 	if _locked:
 		return
-	replay_requested.emit(&"asa")
-	toast_requested.emit("正在播放：あさ", &"info")
+	replay_requested.emit(
+		&"question_a" if _is_c01() else &"asa"
+	)
+	toast_requested.emit(
+		"正在播放：あ" if _is_c01() else "正在播放：あさ",
+		&"info"
+	)
 
 
 func request_review() -> void:
@@ -48,7 +71,18 @@ func request_review() -> void:
 	_publish()
 	navigation_requested.emit(
 		&"battle",
-		{"review": true, "replace": true}
+		(
+			{
+				"review": true,
+				"replace": true,
+				"chapter_id": _chapter_id,
+				"encounter_id": _encounter_id,
+				"story_node_id": _story_node_id,
+				"story_flags": _story_flags.duplicate(true),
+			}
+			if _is_c01()
+			else {"review": true, "replace": true}
+		)
 	)
 
 
@@ -56,15 +90,27 @@ func request_continue() -> void:
 	if _locked:
 		return
 	mark_saving()
-	navigation_requested.emit(
-		&"narrative",
-		{
-			"after_battle": true,
-			"narrative_index": 4,
-			"save_result": true,
-			"replace": true,
-		}
-	)
+	var payload := {
+		"after_battle": true,
+		"narrative_index": 4,
+		"save_result": true,
+		"replace": true,
+	}
+	if _is_c01():
+		payload.merge(
+			{
+				"chapter_id": &"C01",
+				"encounter_id": _encounter_id,
+				"story_node_id": (
+					_story_node_id
+					if _story_node_id != &""
+					else &"C01_AFTER_BATTLE"
+				),
+				"story_flags": _story_flags.duplicate(true),
+			},
+			true
+		)
+	navigation_requested.emit(&"narrative", payload)
 
 
 func mark_saving() -> void:
@@ -88,6 +134,34 @@ func mark_save_failed(message: String = "") -> void:
 
 
 func _build_view_model() -> BattleResultViewModel:
+	if _is_c01():
+		return BattleResultViewModel.new(
+			str(_result_data.get("title", "第一声回应了你")),
+			str(
+				_result_data.get(
+					"subtitle",
+					"阿芽的呼唤穿过黑雾"
+				)
+			),
+			[
+				{"label": "听音识别", "value": "完成"},
+				{"label": "字形选择", "value": "完成"},
+				{"label": "无提示提取", "value": "完成"},
+				{"label": "目标假名", "value": "あ"},
+			],
+			[
+				{"label": "完成阶段", "value": "3 / 3"},
+				{"label": "遭遇", "value": "噤声雾团"},
+				{"label": "结局", "value": "击退"},
+				{"label": "母亲", "value": "已回应"},
+			],
+			_typed_dictionaries(
+				_result_data.get("focus_words", [])
+			),
+			_save_state,
+			_save_message,
+			_locked
+		)
 	return BattleResultViewModel.new(
 		"声音回应了你",
 		"风铃镇的第一道回声恢复了清澈",
@@ -103,3 +177,24 @@ func _build_view_model() -> BattleResultViewModel:
 func _publish() -> void:
 	current_view_model = _build_view_model()
 	view_model_changed.emit(current_view_model)
+
+
+func _is_c01() -> bool:
+	return _chapter_id == &"C01" and _encounter_id == &"ENC-01"
+
+
+func _dictionary_value(value: Variant) -> Dictionary:
+	if value is Dictionary:
+		return (value as Dictionary).duplicate(true)
+	return {}
+
+
+func _typed_dictionaries(value: Variant) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is Dictionary:
+				result.append(
+					(entry as Dictionary).duplicate(true)
+				)
+	return result

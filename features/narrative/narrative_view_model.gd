@@ -22,6 +22,7 @@ var stage_title: String
 var choice_prompt: String
 var interaction_status: String
 var scene_label: String
+var artifact_text: String
 
 
 func _init(
@@ -43,7 +44,8 @@ func _init(
 	stage_title_value: String = "",
 	choice_prompt_value: String = "",
 	interaction_status_value: String = "",
-	scene_label_value: String = ""
+	scene_label_value: String = "",
+	artifact_text_value: String = ""
 ) -> void:
 	line_index = line_index_value
 	speaker = speaker_value
@@ -74,3 +76,4 @@ func _init(
 	choice_prompt = choice_prompt_value
 	interaction_status = interaction_status_value
 	scene_label = scene_label_value
+	artifact_text = artifact_text_value
