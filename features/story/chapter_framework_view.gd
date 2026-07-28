@@ -5,6 +5,7 @@ signal back_requested
 signal catalog_requested
 signal previous_requested
 signal next_requested
+signal wait_interaction_requested
 
 var current_view_model := ChapterFrameworkViewModel.new()
 var back_button: V6Button
@@ -18,6 +19,9 @@ var core_label: Label
 var goal_label: Label
 var learning_label: Label
 var encounter_label: Label
+var wait_interaction_panel: PanelContainer
+var wait_interaction_label: Label
+var wait_interaction_button: V6Button
 var mock_state_label: Label
 var acceptance_label: Label
 var input_lock: Control
@@ -145,15 +149,40 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 			"遭遇 · 无独立 encounters.json 配置\n"
 			+ "章节语义 · %s"
 		) % str(chapter.get("encounter", ""))
+	var wait_configured := bool(
+		chapter.get("wait_interaction_configured", false)
+	)
+	var wait_value: Variant = chapter.get(
+		"wait_interaction",
+		{}
+	)
+	var wait_interaction: Dictionary = (
+		wait_value as Dictionary
+		if wait_value is Dictionary
+		else {}
+	)
+	wait_interaction_panel.visible = wait_configured
+	if wait_configured:
+		wait_interaction_label.text = (
+			"等待与同意交互 · %s · 无倒计时\n%s"
+			% [
+				wait_interaction.get("interaction_id", &""),
+				wait_interaction.get("prompt", ""),
+			]
+		)
+	wait_interaction_button.disabled = (
+		view_model.input_locked or not wait_configured
+	)
 	mock_state_label.text = (
 		"FRAMEWORK MOCK · %s\n"
-		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s"
+		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s"
 	) % [
 		chapter.get("mock_status", &""),
 		chapter.get("mock_checkpoint_id", &""),
 		int(chapter.get("mock_story_progress", 0)),
 		chapter.get("mock_encounter_state", &""),
 		chapter.get("mock_learning_state", &""),
+		&"CONFIGURED" if wait_configured else &"NOT_APPLICABLE",
 	]
 	acceptance_label.text = "章节验收语义 · %s" % str(
 		chapter.get("acceptance", "")
@@ -188,6 +217,9 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	)
 	back_button.disabled = view_model.input_locked
 	catalog_button.disabled = view_model.input_locked
+	wait_interaction_button.disabled = (
+		view_model.input_locked or not wait_configured
+	)
 	input_lock.visible = view_model.input_locked
 
 
@@ -317,6 +349,30 @@ func _build_view() -> void:
 		158.0
 	)
 	content.add_child(encounter_label)
+	var wait_row := UIFactory.hbox(DesignTokens.SPACE_M)
+	wait_row.name = "FrameworkWaitInteractionRow"
+	wait_interaction_label = _content_label(
+		"FrameworkWaitInteractionLabel",
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.TEXT_SECONDARY,
+		72.0
+	)
+	wait_interaction_label.size_flags_horizontal = (
+		Control.SIZE_EXPAND_FILL
+	)
+	wait_row.add_child(wait_interaction_label)
+	wait_interaction_button = V6Button.new()
+	wait_interaction_button.name = "FrameworkWaitInteractionButton"
+	wait_interaction_button.text = "体验十次呼吸"
+	wait_interaction_button.visual_style = V6Button.VisualStyle.PRIMARY
+	wait_interaction_button.custom_minimum_size = Vector2(280.0, 72.0)
+	wait_interaction_button.pressed.connect(
+		func() -> void: wait_interaction_requested.emit()
+	)
+	wait_row.add_child(wait_interaction_button)
+	wait_interaction_panel = _section_panel(wait_row)
+	wait_interaction_panel.name = "FrameworkWaitInteractionPanel"
+	content.add_child(wait_interaction_panel)
 	mock_state_label = _content_label(
 		"FrameworkMockStateLabel",
 		DesignTokens.FONT_CAPTION,

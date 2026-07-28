@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CONSENT-P00-UNFINISHED-NOTE",
+    "chapter_id": "P00",
+    "mode": "CONSENT",
+    "prompt": "是否允许小遥读后文？",
+    "context_text": "便签上的表达还没有完成。小遥先征求同意，而不是替澪读出后文。",
+    "primary_label": "允许小遥读后文",
+    "secondary_label": "暂时保留未完成的表达",
+    "completion_text": "小遥只在得到许可后读出后文。",
+    "decline_text": "小遥接受“暂时不读”。拒绝不会降低永久关系，未完成的表达仍属于澪。",
+    "decline_is_valid": true
+  },
+  {
+    "id": "WAIT-C07-TEN-BREATHS",
+    "chapter_id": "C07",
+    "mode": "BREATH_WAIT",
+    "prompt": "在回答以前，实际等待十次完整呼吸。",
+    "context_text": "父亲沉默时催促会重置等待；界面只记录已经完成的呼吸，不显示倒计时。",
+    "primary_label": "开始一次呼吸",
+    "secondary_label": "催促回应",
+    "completion_text": "十次完整呼吸均已记录。等待没有替任何人给出答案。",
+    "breath_target": 10,
+    "breath_phase_seconds": 0.8
+  }
+]

@@ -3,6 +3,7 @@ class_name ChapterFrameworkController
 
 signal view_model_changed(view_model: ChapterFrameworkViewModel)
 signal navigation_requested(route: StringName, payload: Dictionary)
+signal wait_interaction_requested(interaction: Dictionary)
 
 var current_view_model := ChapterFrameworkViewModel.new()
 
@@ -12,11 +13,14 @@ var _frameworks: Array[ChapterFrameworkData] = []
 var _chapters: Array[ChapterContentData] = []
 var _framework: ChapterFrameworkData
 var _chapter: ChapterContentData
+var _wait_interactions: Array[WaitConsentInteractionData] = []
+var _wait_interaction: WaitConsentInteractionData
 var _chapter_view: Dictionary = {}
 var _state: StringName = &"LOADING"
 var _status_message: String = "正在读取章节框架…"
 var _locked: bool = false
 var _loader := ChapterFrameworkLoader.new()
+var _wait_loader := WaitConsentInteractionLoader.new()
 
 
 func _init(
@@ -70,6 +74,18 @@ func request_catalog() -> void:
 func request_back() -> void:
 	if not _locked and _state == &"NORMAL":
 		navigation_requested.emit(&"back", {})
+
+
+func request_wait_interaction() -> void:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _wait_interaction == null
+	):
+		return
+	wait_interaction_requested.emit(
+		_wait_interaction.to_interaction_dictionary()
+	)
 
 
 func is_locked() -> bool:
@@ -126,6 +142,13 @@ func _load_framework() -> void:
 		payload.get("frameworks", [])
 	)
 	_chapters = _chapters_from(payload.get("chapters", []))
+	var wait_payload := _wait_loader.load_all()
+	if not bool(wait_payload.get("ok", false)):
+		_set_error(wait_payload.get("errors", []))
+		return
+	_wait_interactions = _wait_interactions_from(
+		wait_payload.get("interactions", [])
+	)
 	_framework = _loader.find_framework(
 		_frameworks,
 		_requested_chapter_id
@@ -139,6 +162,15 @@ func _load_framework() -> void:
 			["未知清音篇框架章节：%s" % _requested_chapter_id]
 		)
 		return
+	var chapter_wait_interactions := _wait_loader.find_for_chapter(
+		_wait_interactions,
+		_requested_chapter_id
+	)
+	_wait_interaction = (
+		chapter_wait_interactions[0]
+		if not chapter_wait_interactions.is_empty()
+		else null
+	)
 	_chapter_view = _build_chapter_view()
 	_state = &"NORMAL"
 	_status_message = "章节框架已就绪"
@@ -226,6 +258,14 @@ func _build_chapter_view() -> Dictionary:
 		"encounter_settlement_requests": encounter_view.get(
 			"settlement_requests",
 			PackedStringArray()
+		),
+		"wait_interaction_configured": (
+			_wait_interaction != null
+		),
+		"wait_interaction": (
+			_wait_interaction.to_interaction_dictionary()
+			if _wait_interaction != null
+			else {}
 		),
 		"acceptance": _chapter.acceptance,
 		"rewards": " · ".join(
@@ -339,6 +379,7 @@ func _neighbor_title(chapter_id: StringName) -> String:
 func _set_error(errors_value: Variant) -> void:
 	_framework = null
 	_chapter = null
+	_wait_interaction = null
 	_chapter_view.clear()
 	_state = &"ERROR"
 	_locked = false
@@ -376,4 +417,17 @@ func _chapters_from(value: Variant) -> Array[ChapterContentData]:
 		for entry: Variant in value:
 			if entry is ChapterContentData:
 				result.append(entry as ChapterContentData)
+	return result
+
+
+func _wait_interactions_from(
+	value: Variant
+) -> Array[WaitConsentInteractionData]:
+	var result: Array[WaitConsentInteractionData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is WaitConsentInteractionData:
+				result.append(
+					entry as WaitConsentInteractionData
+				)
 	return result

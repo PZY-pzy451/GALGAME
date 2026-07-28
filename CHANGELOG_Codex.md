@@ -1,5 +1,25 @@
 # Codex Changelog
 
+## N12 — V7.0 等待与同意交互（2026-07-28）
+
+- 新增静态类型 `WaitConsentInteractionData`、Loader 与两条正史配置，覆盖 P00 未完成便签许可和 C07 白茧十次呼吸。
+- `WaitConsentController` 实现 `LOADING/READY/INHALE/EXHALE/COMPLETED/ERROR` 状态机；一次呼吸只有完成吸气和呼气后才计数，阶段进行中锁定重复输入。
+- C07 呼吸只显示已完成次数与十个真实 Godot 进度节点，不显示剩余秒数；催促会把已有呼吸清零并记录中断，不提交答案或修改关系。
+- P00 许可的同意与拒绝均为有效唯一终态；拒绝结果明确保留 `refusal_valid`，结构化载荷不含评分、伤害、排名或永久关系变化。
+- Loader 与 Controller 同时拒绝倒计时、截止时间和自动完成字段；非法配置进入 ERROR、显示真实错误文本并保留重试入口。
+- 新增 `WaitConsentOverlay`，C07 清音篇框架页可通过真实按钮打开十次呼吸；暂时离开不会被视为失败。
+- 未提前实现 N13 完全静音或 N16 尾声逻辑，战斗行动对象仍只有 `ActionItemViewModel`。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N12_SUITE_OK: 13 tests`。
+- `N12_WAIT_CONSENT_OK: 10 breaths, valid refusal, no countdown`。
+- `N02_PROLOGUE_STORY_OK`、`N08_SEION_CHAPTER_FRAMEWORK_OK`、`N10_ENCOUNTER_DATA_FRAMEWORK_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`，包含首战三回合胜利门禁。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N11 — V7.0 多模态表达接口（2026-07-28）
 
 - 新增静态类型 `MultimodalExpressionData`、独立 Loader 与五条数据配置，统一支持音频选择、文本输入、排序、手势图标和证据组合。

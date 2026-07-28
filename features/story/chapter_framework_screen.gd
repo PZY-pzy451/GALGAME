@@ -5,6 +5,7 @@ class_name ChapterFrameworkScreen
 
 var view: ChapterFrameworkView
 var controller: ChapterFrameworkController
+var wait_overlay: WaitConsentOverlay
 
 
 func _background_variant() -> int:
@@ -12,6 +13,9 @@ func _background_variant() -> int:
 
 
 func _focus_default() -> void:
+	if wait_overlay != null and wait_overlay.visible:
+		wait_overlay.call_deferred("_focus_default")
+		return
 	if view != null:
 		view.focus_default()
 		return
@@ -47,6 +51,18 @@ func _build(root: Control) -> void:
 		controller.request_previous
 	)
 	view.next_requested.connect(controller.request_next)
+	view.wait_interaction_requested.connect(
+		controller.request_wait_interaction
+	)
+	controller.wait_interaction_requested.connect(
+		_on_wait_interaction_requested
+	)
+	wait_overlay = WaitConsentOverlay.new()
+	wait_overlay.name = "ChapterWaitConsentOverlay"
+	root.add_child(wait_overlay)
+	wait_overlay.closed.connect(
+		func() -> void: view.focus_default()
+	)
 	retry_requested.connect(controller.retry_load)
 	_on_view_model_changed(controller.current_view_model)
 
@@ -66,3 +82,9 @@ func _on_navigation_requested(
 	payload: Dictionary
 ) -> void:
 	emit_navigation(route, payload)
+
+
+func _on_wait_interaction_requested(
+	interaction: Dictionary
+) -> void:
+	wait_overlay.present_interaction(interaction)
