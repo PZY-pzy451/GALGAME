@@ -1,5 +1,22 @@
 # Content Changelog
 
+## N17 — 自动测试（2026-07-28）
+
+- 新增 V7.0 N00–N17 独立测试清单和一键入口，不新增或改写小说正史内容。
+- 跨任务审计确认 P00–E00 共 19 章均有唯一来源映射，36 件关键物品及 5 条失败记录均不可出售、分解或抽取。
+- 13 名角色逐一验证 `refusal`、`rest`、`not_forgiven`、`wrong_answer` 四类事件不会降低永久关系。
+- SELECT、音频选择、文本输入、排序、手势和证据组合六种模式均只发出一次结构化答案。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N17_AUTOMATED_ACCEPTANCE_OK: 19 mappings, 41 protected records, 4 boundaries, 6 single-submit modes`。
+- `V7_N00_N17_SUITE_OK: 18 tests`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 完整验收：`ALL_HEADLESS_SUITES_OK: 40 tests`。
+- APP/C18 136 步首战三回合胜利门禁继续通过。
+- 内容阻塞：无。
+
 ## N16 — 结局与二周目（2026-07-28）
 
 - C16 现在只有在五件失败记录已按原貌读取后，才能交还空白标签并把白书永久改名为众声录。

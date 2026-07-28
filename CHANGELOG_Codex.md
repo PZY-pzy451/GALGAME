@@ -1,5 +1,22 @@
 # Codex Changelog
 
+## N17 — V7.0 自动测试（2026-07-28）
+
+- 新增 `tests/v7_test_manifest.json`，按固定顺序收录 N00–N17 共 18 个内容测试，并记录四条跨任务验收覆盖关系。
+- 新增 N17 Godot 审计场景，直接验证 19 章唯一来源映射、36 件关键物品与 5 条失败记录不可交易、13 名角色的四类关系边界零扣减及六种答案唯一提交。
+- 将原运行器升级为可执行任意清单，并要求每个 Godot 子进程同时满足零退出码与明确 `_OK` 成功标记，避免解析失败被帧上限误报成功。
+- 新增 V7 独立入口和基础/V7 共 40 项统一入口；原有 V6.0 22 项默认命令保持兼容。
+- 战斗对象仍统一为 `ActionItemViewModel`，未新增任何禁止系统或改变 V6.0 UI/UX 架构。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N17_AUTOMATED_ACCEPTANCE_OK: 19 mappings, 41 protected records, 4 boundaries, 6 single-submit modes`。
+- `V7_N00_N17_SUITE_OK: 18 tests`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+- `ALL_HEADLESS_SUITES_OK: 40 tests`。
+- `APP_FULL_FLOW_OK: 136 verified steps` 与 `C18_VERTICAL_SLICE_OK: 136 verified steps`，首战只在第三回合敌人生命归零后结算。
+
 ## N16 — V7.0 结局与二周目（2026-07-28）
 
 - 新增静态类型 `EndingFlowData`、`EndingState`、`EndingFlowLoader` 与独立 JSON，严格关联 C16、E00、五件失败记录及三件结局物品。

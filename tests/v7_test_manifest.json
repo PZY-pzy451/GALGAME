@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "godot_version": "4.7.1",
+  "headless_tests": [
+    {"id": "N00", "scene": "res://tests/n00_content_schema_test.tscn"},
+    {"id": "N01", "scene": "res://tests/n01_source_traceability_test.tscn"},
+    {"id": "N02", "scene": "res://tests/n02_prologue_story_test.tscn"},
+    {"id": "N03", "scene": "res://tests/n03_chapter_one_slice_test.tscn"},
+    {"id": "N04", "scene": "res://tests/n04_chapter_state_save_test.tscn"},
+    {"id": "N05", "scene": "res://tests/n05_character_relationship_test.tscn"},
+    {"id": "N06", "scene": "res://tests/n06_key_items_codex_test.tscn"},
+    {"id": "N07", "scene": "res://tests/n07_location_chapter_map_test.tscn"},
+    {"id": "N08", "scene": "res://tests/n08_seion_chapter_framework_test.tscn"},
+    {"id": "N09", "scene": "res://tests/n09_learning_unit_mapping_test.tscn"},
+    {"id": "N10", "scene": "res://tests/n10_encounter_data_framework_test.tscn"},
+    {"id": "N11", "scene": "res://tests/n11_multimodal_expression_test.tscn"},
+    {"id": "N12", "scene": "res://tests/n12_wait_consent_interaction_test.tscn"},
+    {"id": "N13", "scene": "res://tests/n13_complete_silence_mode_test.tscn"},
+    {"id": "N14", "scene": "res://tests/n14_voiced_chapter_framework_test.tscn"},
+    {"id": "N15", "scene": "res://tests/n15_failure_record_system_test.tscn"},
+    {"id": "N16", "scene": "res://tests/n16_ending_new_game_plus_test.tscn"},
+    {"id": "N17", "scene": "res://tests/n17_automated_acceptance_test.tscn"}
+  ],
+  "acceptance_rules": {
+    "chapter_mapping": ["N01", "N17"],
+    "non_tradable_records": ["N06", "N15", "N17"],
+    "protected_relationship": ["N05", "N12", "N13", "N17"],
+    "single_answer_submission": ["N11", "N12", "N13", "N16", "N17"]
+  }
+}

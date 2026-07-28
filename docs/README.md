@@ -23,6 +23,7 @@
 - `016-voiced-chapter-framework.md`：N14 的 C12–C16/E00 场景、浊音数据、跨篇导航与白钟五类删除状态骨架。
 - `017-failure-record-system.md`：N15 的五件永久失败记录、当前 schema v4 持久化、写入重试与 C16 完整读取。
 - `018-ending-new-game-plus.md`：N16 的众声录改名、空白标签、尾声等待、章节回看、自由复习与二周目继承。
+- `019-v7-automated-acceptance-tests.md`：N17 的 N00–N17 测试清单、四条跨任务审计与 40 项完整运行入口。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。

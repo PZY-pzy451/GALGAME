@@ -23,7 +23,7 @@
 - [x] N14 众声篇章节框架：C12–C16/E00 共 6 个独立 PackedScene、浊音数据、C11 跨篇导航及白钟五类删除状态骨架。
 - [x] N15 失败记录系统：五件正史记录、永久单调保存、当前 schema v4、写入错误重试及 C16 完整读取。
 - [x] N16 结局与二周目：众声录改名、空白标签、无倒计时尾声、19 章回看、自由复习和学习掌握继承。
-- [ ] N17 自动测试。
+- [x] N17 自动测试：独立 N00–N17 清单、四条跨任务审计、显式成功标记门控及 40 项完整运行入口。
 
 ## V6.0 实施状态
 
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N16 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–E00 的章节框架、学习配置、遭遇流程和白钟删除状态，永久保存五件失败记录供 C16 读取，并完成众声录、空白标签、章节回看、自由复习与保留学习掌握的二周目。
+- [x] V7.0 N00–N17 全部完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–E00 的章节框架、学习配置、遭遇流程和白钟删除状态，永久保存五件失败记录供 C16 读取，完成众声录、空白标签、章节回看、自由复习与保留学习掌握的二周目，并用 18 项 V7/40 项完整套件自动验收。
 
 ## 验收口径
 
@@ -129,6 +129,9 @@
 - `tests/n14_voiced_chapter_framework_test.tscn`：`N14_VOICED_CHAPTER_FRAMEWORK_OK: 6 scenes, voiced data, deletion state`，覆盖六个 PackedScene、浊音映射、C11 跨篇导航、19 条目录、五类删除状态、非法恢复/字段拒绝与真实 Label 渲染。
 - `tests/n15_failure_record_system_test.tscn`：`N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v4`，覆盖五条正史映射、永久不可交易状态、v2→v4 迁移、真实磁盘写入/重试、C16 完整读取和真实控件渲染。
 - `tests/n16_ending_new_game_plus_test.tscn`：`N16_ENDING_NEW_GAME_PLUS_OK: codex, blank label, replay, mastery preserved`，覆盖结局数据拒绝、schema v3→v4、C16 写入故障重试、E00 无倒计时等待、三个解锁、二周目继承及真实控件。
+- `tests/n17_automated_acceptance_test.tscn`：`N17_AUTOMATED_ACCEPTANCE_OK: 19 mappings, 41 protected records, 4 boundaries, 6 single-submit modes`，覆盖 19 章唯一来源映射、36 件物品与 5 条失败记录不可交易、13 人关系边界零扣减及六种答案唯一提交。
+- `tools/run_v7_headless_tests.ps1`：`V7_N00_N17_SUITE_OK: 18 tests`。
+- `tools/run_all_tests.ps1`：`ALL_HEADLESS_SUITES_OK: 40 tests`。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -199,3 +202,13 @@
 - `game-developer` 技能的数据驱动、单调状态机、Command 输入锁和 Observer Signal 原则用于 N16。
 - 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N16。
 - 下一项严格按计划进入 N17 自动测试。
+
+## V7.0 N17 自动测试
+
+- 新增 `tests/v7_test_manifest.json`，固定 N00–N17 的 18 个场景、顺序与四条验收规则覆盖关系。
+- N17 专项直接读取真实 Loader 与 Controller，验证 19 章唯一映射、41 条不可交易记录、13 名角色的四类关系保护，以及 SELECT/音频/输入/排序/手势/证据六种答案的单次 Signal 提交。
+- `run_headless_tests.ps1` 继续默认执行 V6.0 的 22 项清单，并新增清单完整性、场景存在性和 `_OK` 成功标记门控，杜绝解析失败后仅靠退出码产生假通过。
+- 新增 V7 独立入口及基础+V7 的 40 项统一入口；三次实跑分别得到 `V7_N00_N17_SUITE_OK: 18 tests`、`HEADLESS_SUITE_OK: 22 tests` 和 `ALL_HEADLESS_SUITES_OK: 40 tests`。
+- APP/C18 均完成 136 步；首战前两回合敌人继续存活，第三回合生命归零后才进入结算。
+- `game-developer` 技能的数据驱动、确定性断言、Controller 输入锁与 Signal 生命周期原则用于 N17；`self-improving` 技能要求的 PRPM 搜索因本机未安装 CLI 无法执行，不影响本地实现和验证。
+- 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N17。

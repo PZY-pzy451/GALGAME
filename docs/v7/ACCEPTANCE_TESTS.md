@@ -15,3 +15,14 @@
 - 姓名牌、声音结晶、关系信物和证据不可出售、分解或抽取。
 - 纵向切片可在60分钟内走完并形成情绪闭环。
 - Windows与Android均能从序章恢复到第一章安全节点。
+
+## 自动执行
+
+```powershell
+.\tools\run_v7_headless_tests.ps1 -GodotExecutable <Godot 4.7.1 console 路径>
+.\tools\run_all_tests.ps1 -GodotExecutable <Godot 4.7.1 console 路径>
+```
+
+- V7 套件严格执行 N00–N17 共 18 项测试。
+- 完整套件执行 V6.0 基础 22 项及 V7.0 内容 18 项，共 40 项。
+- N17 跨任务审计固定验证章节映射、不可交易、关系边界零扣减和答案唯一提交。

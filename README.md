@@ -9,5 +9,13 @@
 ## V6.0 运行与验收
 
 - 直接运行工程：用 Godot 4.7.1 打开 `project.godot`。
-- 全量自动验收：`.\tools\run_headless_tests.ps1 -GodotExecutable <Godot console 路径>`。
+- V6.0 基础验收：`.\tools\run_headless_tests.ps1 -GodotExecutable <Godot console 路径>`。
+- V7.0 内容验收：`.\tools\run_v7_headless_tests.ps1 -GodotExecutable <Godot console 路径>`。
+- 完整 40 项验收：`.\tools\run_all_tests.ps1 -GodotExecutable <Godot console 路径>`。
 - Windows/Android 交付包和 SHA-256：见 `docs/003-cross-platform-release-package.md`。
+
+## V7.0 完成状态
+
+- N00–N17 已全部完成。
+- N17 自动审计 19 章唯一来源映射、41 条不可交易记录、四类关系保护和六种答案唯一提交。
+- `V7_N00_N17_SUITE_OK: 18 tests`、`HEADLESS_SUITE_OK: 22 tests` 与 `ALL_HEADLESS_SUITES_OK: 40 tests` 全部通过。
