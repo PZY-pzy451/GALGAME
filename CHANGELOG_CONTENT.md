@@ -1,5 +1,22 @@
 # Content Changelog
 
+## N08 — 清音篇章节框架（2026-07-28）
+
+- C02–C11 共 11 个清音篇章节均建立独立场景；C10 按交付包保留 C10A 祠堂段与 C10B 龙宫段。
+- 每个框架直接读取 `chapters.json` 的标题、地点、情节核心、目标、学习方向、遭遇摘要与验收语义，不再显示 V6 虚构章节。
+- 章节目录共 13 条：P00/C01 为现有可玩内容，C02–C11 为框架预览；框架预览不会写入完成度、奖励、关系或安全存档。
+- 前后导航严格为 C02→C03→C04→C05→C06→C07→C08→C09→C10A→C10B→C11。
+- N08 只提供 Mock 起始检查点和待配置状态，没有提前实现学习题、遭遇阶段、多模态表达、等待交互或完全静音终局。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK` 至 `N08_SEION_CHAPTER_FRAMEWORK_OK` 全部通过。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 内容阻塞：无。
+
 ## N07 — 地点与章节地图（2026-07-28）
 
 - 导入交付包 `locations.json` 的 16 个地点，保留地点名称、章节引用和叙事作用原文。

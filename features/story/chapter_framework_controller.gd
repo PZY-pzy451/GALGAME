@@ -1,0 +1,239 @@
+extends RefCounted
+class_name ChapterFrameworkController
+
+signal view_model_changed(view_model: ChapterFrameworkViewModel)
+signal navigation_requested(route: StringName, payload: Dictionary)
+
+var current_view_model := ChapterFrameworkViewModel.new()
+
+var _requested_chapter_id: StringName = &""
+var _expected_scene_chapter_id: StringName = &""
+var _frameworks: Array[ChapterFrameworkData] = []
+var _chapters: Array[ChapterContentData] = []
+var _framework: ChapterFrameworkData
+var _chapter: ChapterContentData
+var _chapter_view: Dictionary = {}
+var _state: StringName = &"LOADING"
+var _status_message: String = "正在读取章节框架…"
+var _locked: bool = false
+var _loader := ChapterFrameworkLoader.new()
+
+
+func _init(
+	payload: Dictionary = {},
+	expected_scene_chapter_id: StringName = &""
+) -> void:
+	_requested_chapter_id = StringName(
+		payload.get("chapter_id", expected_scene_chapter_id)
+	)
+	_expected_scene_chapter_id = expected_scene_chapter_id
+	_load_framework()
+
+
+func retry_load() -> void:
+	if _locked or _state != &"ERROR":
+		return
+	_state = &"LOADING"
+	_status_message = "正在重新读取章节框架…"
+	_publish()
+	_load_framework()
+
+
+func request_previous() -> void:
+	_request_neighbor(_framework.previous_chapter_id if _framework else &"")
+
+
+func request_next() -> void:
+	_request_neighbor(_framework.next_chapter_id if _framework else &"")
+
+
+func request_catalog() -> void:
+	if _locked or _state != &"NORMAL" or _framework == null:
+		return
+	var framework_index := (
+		ChapterFrameworkLoader.EXPECTED_IDS.find(
+			_framework.chapter_id
+		)
+	)
+	if framework_index < 0:
+		return
+	_lock_navigation()
+	navigation_requested.emit(
+		&"chapter",
+		{
+			"chapter_index": framework_index + 2,
+			"replace": true,
+		}
+	)
+
+
+func request_back() -> void:
+	if not _locked and _state == &"NORMAL":
+		navigation_requested.emit(&"back", {})
+
+
+func is_locked() -> bool:
+	return _locked
+
+
+func _request_neighbor(chapter_id: StringName) -> void:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or chapter_id == &""
+	):
+		return
+	var target := _loader.find_framework(
+		_frameworks,
+		chapter_id
+	)
+	if target == null:
+		return
+	var payload := _loader.navigation_payload(target, true)
+	if payload.is_empty():
+		return
+	_lock_navigation()
+	navigation_requested.emit(&"seion_chapter", payload)
+
+
+func _lock_navigation() -> void:
+	_locked = true
+	_status_message = "正在前往下一段回声…"
+	_publish()
+
+
+func _load_framework() -> void:
+	if (
+		_expected_scene_chapter_id != &""
+		and _requested_chapter_id
+		!= _expected_scene_chapter_id
+	):
+		_set_error(
+			[
+				"场景章节 %s 与请求章节 %s 不一致"
+				% [
+					_expected_scene_chapter_id,
+					_requested_chapter_id,
+				],
+			]
+		)
+		return
+	var payload := _loader.load_all()
+	if not bool(payload.get("ok", false)):
+		_set_error(payload.get("errors", []))
+		return
+	_frameworks = _frameworks_from(
+		payload.get("frameworks", [])
+	)
+	_chapters = _chapters_from(payload.get("chapters", []))
+	_framework = _loader.find_framework(
+		_frameworks,
+		_requested_chapter_id
+	)
+	_chapter = _loader.find_chapter(
+		_chapters,
+		_requested_chapter_id
+	)
+	if _framework == null or _chapter == null:
+		_set_error(
+			["未知清音篇框架章节：%s" % _requested_chapter_id]
+		)
+		return
+	_chapter_view = _build_chapter_view()
+	_state = &"NORMAL"
+	_status_message = "章节框架已就绪"
+	_locked = false
+	_publish()
+
+
+func _build_chapter_view() -> Dictionary:
+	var index := ChapterFrameworkLoader.EXPECTED_IDS.find(
+		_framework.chapter_id
+	)
+	return {
+		"id": _chapter.chapter_id,
+		"title": _chapter.source_chapter,
+		"duration": _chapter.duration,
+		"location": _chapter.location,
+		"core": _chapter.core,
+		"goal": _chapter.goal,
+		"learning": _chapter.learning_focus,
+		"encounter": _chapter.encounter_summary,
+		"acceptance": _chapter.acceptance,
+		"rewards": " · ".join(
+			PackedStringArray(_chapter.rewards)
+		),
+		"scene_path": _framework.scene_path,
+		"previous_id": _framework.previous_chapter_id,
+		"previous_title": _neighbor_title(
+			_framework.previous_chapter_id
+		),
+		"next_id": _framework.next_chapter_id,
+		"next_title": _neighbor_title(
+			_framework.next_chapter_id
+		),
+		"mock_status": _framework.mock_status,
+		"mock_checkpoint_id": _framework.mock_checkpoint_id,
+		"mock_story_progress": _framework.mock_story_progress,
+		"mock_encounter_state": (
+			_framework.mock_encounter_state
+		),
+		"mock_learning_state": _framework.mock_learning_state,
+		"navigation_index": index,
+		"navigation_total": (
+			ChapterFrameworkLoader.EXPECTED_IDS.size()
+		),
+	}
+
+
+func _neighbor_title(chapter_id: StringName) -> String:
+	if chapter_id == &"":
+		return ""
+	var chapter := _loader.find_chapter(
+		_chapters,
+		chapter_id
+	)
+	return chapter.source_chapter if chapter != null else ""
+
+
+func _set_error(errors_value: Variant) -> void:
+	_framework = null
+	_chapter = null
+	_chapter_view.clear()
+	_state = &"ERROR"
+	_locked = false
+	var first_error := "未知章节框架错误"
+	if errors_value is Array and not errors_value.is_empty():
+		first_error = str(errors_value[0])
+	_status_message = "章节框架读取失败：%s" % first_error
+	_publish()
+
+
+func _publish() -> void:
+	current_view_model = ChapterFrameworkViewModel.new(
+		_state,
+		_status_message,
+		_chapter_view,
+		_locked
+	)
+	view_model_changed.emit(current_view_model)
+
+
+func _frameworks_from(
+	value: Variant
+) -> Array[ChapterFrameworkData]:
+	var result: Array[ChapterFrameworkData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is ChapterFrameworkData:
+				result.append(entry as ChapterFrameworkData)
+	return result
+
+
+func _chapters_from(value: Variant) -> Array[ChapterContentData]:
+	var result: Array[ChapterContentData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is ChapterContentData:
+				result.append(entry as ChapterContentData)
+	return result

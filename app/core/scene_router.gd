@@ -59,7 +59,10 @@ func go(
 	if is_busy():
 		_reject(route, REASON_BUSY)
 		return false
-	if route == current_route():
+	if (
+		route == current_route()
+		and not bool(payload.get("allow_same_route", false))
+	):
 		_reject(route, REASON_DUPLICATE)
 		return false
 
@@ -95,7 +98,10 @@ func begin_transition(
 	if not _transition.is_empty():
 		_reject(route, REASON_BUSY)
 		return false
-	if route == current_route():
+	if (
+		route == current_route()
+		and not bool(payload.get("allow_same_route", false))
+	):
 		cancel_pending_request(REASON_DUPLICATE)
 		return false
 

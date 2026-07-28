@@ -135,6 +135,67 @@ func _ready() -> void:
 	await _click_named(app.current_screen, "ContinueStoryButton")
 	if not await _wait_route(&"chapter", "首页进入章节选择"):
 		return _finish()
+	await _click_named(app.current_screen, "ChapterButton2")
+	_check(
+		app.current_screen.controller.current_view_model
+			.selected_chapter.get("id", &"")
+		== &"C02"
+		and app.current_screen.view.chapter_title_label.text
+			.contains("没有嘴的巨人"),
+		"章节目录没有选中 V7 C02 框架"
+	)
+	await _click_named(app.current_screen, "EnterChapterButton")
+	if not await _wait_route(
+		&"seion_chapter",
+		"章节目录进入 C02 清音篇框架"
+	):
+		return _finish()
+	_check(
+		app.current_screen is ChapterFrameworkScreen
+		and app.current_screen.chapter_id == &"C02"
+		and app.current_screen.view.title_label.text
+			== "第二章 没有嘴的巨人"
+		and app.current_screen.view.mock_state_label.text
+			.contains("C02_FRAMEWORK_START"),
+		"C02 框架场景没有渲染真实章节与 Mock"
+	)
+	await _click_named(
+		app.current_screen,
+		"FrameworkNextButton"
+	)
+	if not await _wait_for(
+		func() -> bool:
+			return (
+				app.current_route == &"seion_chapter"
+				and not app.transition_running
+				and app.current_screen is ChapterFrameworkScreen
+				and app.current_screen.chapter_id == &"C03"
+			),
+		"C02 框架导航到 C03",
+		3000
+	):
+		return _finish()
+	_check(
+		app.current_screen.view.title_label.text
+		== "第三章 同一张脸的城",
+		"C03 框架没有保持相邻章节数据"
+	)
+	await _click_named(
+		app.current_screen,
+		"FrameworkCatalogButton"
+	)
+	if not await _wait_route(
+		&"chapter",
+		"C03 框架返回章节目录"
+	):
+		return _finish()
+	_check(
+		app.current_screen.controller.current_view_model
+			.selected_chapter.get("id", &"")
+		== &"C03",
+		"返回章节目录没有恢复 C03 索引"
+	)
+	await _click_named(app.current_screen, "ChapterButton0")
 	await _click_named(app.current_screen, "EnterChapterButton")
 	if not await _wait_route(&"narrative", "章节进入剧情"):
 		return _finish()

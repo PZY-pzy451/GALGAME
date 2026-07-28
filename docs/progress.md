@@ -14,7 +14,7 @@
 - [x] N05 角色档案与关系事件：13 人数据档案、独立关系事件、边界零扣减、C01 圆糖分支与 schema v2 持久化。
 - [x] N06 关键物品与众声录：36 件不可交易物品档案、来源规则、关联场景和首页众声录入口。
 - [x] N07 地点与章节地图：16 个地点、19 章双向关联、16 个占位 PackedScene、多入口地图与完整导航。
-- [ ] N08 清音篇章节框架。
+- [x] N08 清音篇章节框架：C02–C11 共 11 个独立 PackedScene、严格相邻导航、Mock 起始状态及 13 条 V7 章节目录。
 - [ ] N09 学习单元映射。
 - [ ] N10 遭遇数据框架。
 - [ ] N11 多模态表达接口。
@@ -35,7 +35,7 @@
 - [x] C05 SaveService：原子写入、`.bak` 回退、主文件恢复、安全节点、状态流、失败重试和保存输入锁。
 - [x] C06 SceneRouter：事务式 Payload、深拷贝返回栈、重复请求拒绝、替换历史压缩和全程过渡输入锁。
 - [x] C07 HomeScreen：ViewModel/View/Controller、完整 Mock、主 CTA、保存状态、焦点导航和局部输入锁。
-- [x] C08 ChapterSelect：8 章滚动列表、同源预览/信息、锁定原因、进入校验、焦点导航和局部输入锁。
+- [x] C08 ChapterSelect：升级为 13 条 V7 章节目录、同源预览/信息、可玩/框架状态、进入校验、焦点导航和局部输入锁。
 - [x] C09 Narrative：三角色位、打字机、选择标签路由、提交锁、节点恢复和战后分支。
 - [x] C10 Vocabulary：筛选、搜索、滚动词表、同源详情、互斥语音、状态恢复和复习入口。
 - [x] C11 Battle 静态框架：HUD、状态、角色区、伙伴、敌人意图、阶段与通用行动资源 Mock。
@@ -45,7 +45,7 @@
 - [x] C15 Pause 与 Result：设置后仍暂停、学习/战斗结算、无评级、保存状态和继续门控。
 - [x] C16 输入与响应式：鼠标/触摸同语义、统一返回、有效焦点环、SafeArea 与六种画幅验证。
 - [x] C17 测试与快照：22 项一键 headless 套件、7 场景覆盖映射、Signal 去重和 12 张状态快照。
-- [x] C18 纵向切片联调：121 步真实输入、众声录、P00/C01 数据剧情、三阶段胜利门控、保存失败恢复、Windows/Android 导出与双平台交付包。
+- [x] C18 纵向切片联调：136 步真实输入、众声录、地点地图、C02/C03 框架预览、P00/C01 数据剧情、三阶段胜利门控、保存失败恢复、Windows/Android 导出与双平台交付包。
 
 ## 当前状态
 
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N07 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，并浏览 13 人档案、36 件关键物品及 16 个地点的多入口章节地图。
+- [x] V7.0 N00–N08 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，并预览 C02–C11 的 11 个章节框架。
 
 ## 验收口径
 
@@ -80,7 +80,7 @@
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
 - 持久化：`SaveService` 使用 `user://shion_save.json`；schema v2 分离剧情位置、选择旗标、学习进度、关系状态和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1 并在主文件损坏时自动恢复。
-- 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、重复和未知请求不会修改已提交状态。
+- 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、普通重复和未知请求不会修改已提交状态，只有 Controller 验证并显式授权的章节框架可用新 Payload 替换同一路由。
 - 视觉基线：`tests/snapshots/` 中保存 12 张 1920×1080 实际运行快照。
 - 输入修复：透明通用覆盖层不再拦截底层控件；行动卡片的展示子节点不再吞掉卡片点击、长按或拖放。
 - 跨平台交付：`dist/五十音异世界_V6.0.0_可运行包.zip`，包含 Windows x64 单文件 EXE 与 Android arm64 签名 APK。
@@ -95,7 +95,7 @@
 - `tests/c05_save_service_test.tscn`：`C05_SAVE_SERVICE_OK`，覆盖临时文件校验、原子失败保持主文件、`.bak` 轮换/回退、损坏主文件恢复、完整状态流、创建输入锁和真实鼠标重试。
 - `tests/c06_scene_router_test.tscn`：`C06_SCENE_ROUTER_OK`，覆盖 Payload 深拷贝、重复切换拒绝、真实鼠标/确认键输入阻断、两级返回与 Payload 恢复、替换历史压缩、根页面返回和非法路由。
 - `tests/c07_home_screen_test.tscn`：`C07_HOME_SCREEN_OK`，覆盖九个关键矩形、完整首页 Mock、主 CTA、保存成功/失败状态、重试、真实鼠标、焦点路径和重复导航锁。
-- `tests/c08_chapter_select_test.tscn`：`C08_CHAPTER_SELECT_OK`，覆盖五个关键矩形、8 章滚动、锁定章节查看、同源解锁原因、真实鼠标、焦点路径和唯一 Narrative 导航。
+- `tests/c08_chapter_select_test.tscn`：`C08_CHAPTER_SELECT_OK`，覆盖五个关键矩形、13 条 V7 目录滚动、真实 C02 框架预览、真实鼠标、焦点路径及唯一 P00/框架导航。
 - `tests/c09_narrative_test.tscn`：`C09_NARRATIVE_OK`，覆盖九个关键矩形、三角色位、真实文本打字机、选择唯一提交、battle 标签、输入锁、节点恢复和战后分支。
 - `tests/c10_vocabulary_test.tscn`：`C10_VOCABULARY_OK`，覆盖七个关键矩形、筛选搜索、滚动词表、同源详情、标准/慢速音互斥、Loading/Empty、筛选恢复和唯一复习导航。
 - `tests/c11_battle_static_test.tscn`：`C11_BATTLE_STATIC_OK`，覆盖十个战斗核心矩形、完整静态 Mock、最多五个状态、阶段/生命/资源同源刷新和暂停入口。
@@ -105,7 +105,7 @@
 - `tests/c15_pause_result_test.tscn`：`C15_PAUSE_RESULT_OK`，覆盖暂停遮罩/面板、设置后保持暂停、八个结算矩形、学习/战斗摘要、无评级和保存失败重试门控。
 - `tests/c16_input_responsive_test.tscn`：`C16_INPUT_RESPONSIVE_OK: 6 aspect ratios`，覆盖鼠标/触摸、Android 返回、焦点过滤、SafeArea 与六种画幅。
 - `tests/c17_test_coverage_test.tscn`：`C17_TEST_COVERAGE_OK: 22 tests, 7 scenes, 12 snapshots`，覆盖测试映射、快照完整性和 Signal 生命周期。
-- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 128 verified steps`，包含众声录、地点多入口地图与占位场景、P00/C01 完整流程、三阶段胜利门控、结算真实写入失败和重试恢复。
+- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 136 verified steps`，包含众声录、地点多入口地图、C02→C03 框架导航、目录恢复、P00/C01 完整流程、三阶段胜利门控、结算真实写入失败和重试恢复。
 - `tests/n00_content_schema_test.tscn`：`N00_CONTENT_SCHEMA_OK: 19 chapters, 13 characters, 36 items, 19 learning units, 16 encounters, 16 locations`。
 - `tests/n01_source_traceability_test.tscn`：`N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
 - `tests/n02_prologue_story_test.tscn`：`N02_PROLOGUE_STORY_OK: 15 nodes, complete P00 interaction flow`。
@@ -114,10 +114,11 @@
 - `tests/n05_character_relationship_test.tscn`：`N05_CHARACTER_RELATIONSHIP_OK: 13 profiles, protected boundaries, persisted events`，覆盖 13 人档案、真实文本渲染、四类边界零扣减、事件幂等、C01 分支和真实存档。
 - `tests/n06_key_items_codex_test.tscn`：`N06_KEY_ITEMS_CODEX_OK: 36 non-tradable items with related scenes`，覆盖 36 件物品、来源解析、关联场景、不可交易规则和众声录真实文本。
 - `tests/n07_location_chapter_map_test.tscn`：`N07_LOCATION_CHAPTER_MAP_OK: 16 locations, 19 chapters, 16 scenes`，覆盖地点/章节双向关联、16 个 PackedScene、多入口地图、Controller 拒绝非法入口与真实文本渲染。
+- `tests/n08_seion_chapter_framework_test.tscn`：`N08_SEION_CHAPTER_FRAMEWORK_OK: 11 scenes, 13 catalog entries`，覆盖 11 个 PackedScene、严格前后顺序、C10A/C10B 拆分、Controller 非法请求拒绝、输入锁与真实文本渲染。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 128 verified steps`，覆盖新旅途、众声录、地点地图、旧图书馆 E00 占位场景、P00、C01 战前剧情、三阶段「あ」战、保存失败恢复、姓名框、火堆与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 136 verified steps`，覆盖新旅途、众声录、地点地图、旧图书馆 E00 占位场景、C02/C03 框架预览与目录恢复、P00、C01 战前剧情、三阶段「あ」战、保存失败恢复、姓名框、火堆与返回首页。
 - 主场景无交互启动 240 帧：通过。
 - `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
 - Windows V6 Release EXE 独立启动退出码 0：通过。

@@ -54,7 +54,12 @@ func apply_view_model(
 	for index: int in range(chapter_buttons.size()):
 		var chapter: Dictionary = view_model.chapters[index]
 		var unlocked := bool(chapter.get("unlocked", false))
-		var status_icon := "●" if unlocked else "◆"
+		var status := StringName(chapter.get("status", &"locked"))
+		var status_icon := (
+			"◇"
+			if status == &"framework"
+			else ("●" if unlocked else "◆")
+		)
 		chapter_buttons[index].text = "%s  %s\n%s  %s" % [
 			str(chapter.get("index_label", "%02d" % index)),
 			str(chapter.get("title", "未命名章节")),
@@ -67,6 +72,10 @@ func apply_view_model(
 		chapter_buttons[index].disabled = view_model.locked
 
 	var selected := view_model.selected_chapter
+	arrived_badge_label.text = "%d / %d 已建档" % [
+		view_model.chapters.size(),
+		view_model.chapters.size(),
+	]
 	preview_region_label.text = str(
 		selected.get("region", "UNKNOWN REGION")
 	)
@@ -104,7 +113,12 @@ func apply_view_model(
 	)
 	enter_button.disabled = view_model.locked or not unlocked
 	enter_button.text = (
-		"进入章节  →"
+		(
+			"预览章节框架  →"
+			if StringName(selected.get("status", &""))
+			== &"framework"
+			else "进入章节  →"
+		)
 		if unlocked
 		else "尚未解锁"
 	)
@@ -166,7 +180,7 @@ func _build_top_navigation() -> void:
 		)
 	)
 	arrived_badge_label = _label(
-		"1 / 8 已抵达",
+		"0 / 0 已建档",
 		DesignTokens.FONT_CAPTION,
 		DesignTokens.ACCENT_CYAN,
 		true
@@ -436,6 +450,13 @@ func _rebuild_chapter_buttons() -> void:
 	for child: Node in chapter_list_stack.get_children():
 		child.queue_free()
 	chapter_buttons.clear()
+	chapter_list_stack.custom_minimum_size = Vector2(
+		496.0,
+		maxf(
+			1028.0,
+			float(current_view_model.chapters.size()) * 130.0
+		)
+	)
 	for index: int in range(current_view_model.chapters.size()):
 		var button := V6Button.new()
 		button.name = "ChapterButton%d" % index
@@ -475,7 +496,12 @@ func _configure_focus() -> void:
 
 
 func focus_selected_chapter() -> void:
-	if not chapter_buttons.is_empty():
+	if (
+		not chapter_buttons.is_empty()
+		and current_view_model.selected_index >= 0
+		and current_view_model.selected_index
+		< chapter_buttons.size()
+	):
 		chapter_buttons[current_view_model.selected_index].grab_focus()
 
 

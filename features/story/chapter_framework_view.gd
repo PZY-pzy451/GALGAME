@@ -1,0 +1,320 @@
+extends Control
+class_name ChapterFrameworkView
+
+signal back_requested
+signal catalog_requested
+signal previous_requested
+signal next_requested
+
+var current_view_model := ChapterFrameworkViewModel.new()
+var back_button: V6Button
+var catalog_button: V6Button
+var previous_button: V6Button
+var next_button: V6Button
+var chapter_id_label: Label
+var title_label: Label
+var location_label: Label
+var core_label: Label
+var goal_label: Label
+var learning_label: Label
+var encounter_label: Label
+var mock_state_label: Label
+var acceptance_label: Label
+var input_lock: Control
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_view()
+	apply_view_model(current_view_model)
+
+
+func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
+	current_view_model = view_model
+	if title_label == null:
+		return
+	var normal := view_model.state == &"NORMAL"
+	visible = normal
+	if not normal:
+		return
+	var chapter := view_model.chapter
+	var chapter_id := StringName(chapter.get("id", &""))
+	var index := int(chapter.get("navigation_index", 0))
+	var total := int(chapter.get("navigation_total", 11))
+	chapter_id_label.text = (
+		"CLEAR KANA ARC · %s · %02d / %02d"
+		% [chapter_id, index + 1, total]
+	)
+	title_label.text = str(chapter.get("title", "未命名章节"))
+	location_label.text = "地点 · %s    预计时长 · %s" % [
+		chapter.get("location", ""),
+		chapter.get("duration", ""),
+	]
+	core_label.text = "情节核心\n%s" % str(
+		chapter.get("core", "")
+	)
+	goal_label.text = "玩家目标\n%s" % str(
+		chapter.get("goal", "")
+	)
+	learning_label.text = "学习方向（N09 将配置单元）\n%s" % str(
+		chapter.get("learning", "")
+	)
+	encounter_label.text = "遭遇摘要（N10 将配置阶段）\n%s" % str(
+		chapter.get("encounter", "")
+	)
+	mock_state_label.text = (
+		"FRAMEWORK MOCK · %s\n"
+		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s"
+	) % [
+		chapter.get("mock_status", &""),
+		chapter.get("mock_checkpoint_id", &""),
+		int(chapter.get("mock_story_progress", 0)),
+		chapter.get("mock_encounter_state", &""),
+		chapter.get("mock_learning_state", &""),
+	]
+	acceptance_label.text = "章节验收语义 · %s" % str(
+		chapter.get("acceptance", "")
+	)
+	var previous_id := StringName(
+		chapter.get("previous_id", &"")
+	)
+	var next_id := StringName(chapter.get("next_id", &""))
+	previous_button.text = (
+		"← %s\n%s"
+		% [
+			previous_id,
+			chapter.get("previous_title", ""),
+		]
+		if previous_id != &""
+		else "已到清音篇框架起点"
+	)
+	next_button.text = (
+		"%s →\n%s"
+		% [
+			next_id,
+			chapter.get("next_title", ""),
+		]
+		if next_id != &""
+		else "已到清音篇框架终点"
+	)
+	previous_button.disabled = (
+		view_model.input_locked or previous_id == &""
+	)
+	next_button.disabled = (
+		view_model.input_locked or next_id == &""
+	)
+	back_button.disabled = view_model.input_locked
+	catalog_button.disabled = view_model.input_locked
+	input_lock.visible = view_model.input_locked
+
+
+func focus_default() -> void:
+	if next_button != null and not next_button.disabled:
+		next_button.grab_focus()
+	elif catalog_button != null and not catalog_button.disabled:
+		catalog_button.grab_focus()
+
+
+func _build_view() -> void:
+	var header := UIFactory.hbox(DesignTokens.SPACE_S)
+	header.name = "ChapterFrameworkHeader"
+	UIFactory.place(
+		header,
+		Vector2.ZERO,
+		Vector2(1824.0, 76.0)
+	)
+	add_child(header)
+	back_button = V6Button.new()
+	back_button.name = "FrameworkBackButton"
+	back_button.text = "← 返回"
+	back_button.visual_style = V6Button.VisualStyle.SECONDARY
+	back_button.custom_minimum_size.x = 180.0
+	back_button.pressed.connect(
+		func() -> void: back_requested.emit()
+	)
+	header.add_child(back_button)
+	chapter_id_label = UIFactory.label(
+		"",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.ACCENT_CYAN,
+		&"bold"
+	)
+	chapter_id_label.name = "FrameworkChapterIdLabel"
+	chapter_id_label.size_flags_horizontal = (
+		Control.SIZE_EXPAND_FILL
+	)
+	chapter_id_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	header.add_child(chapter_id_label)
+	catalog_button = V6Button.new()
+	catalog_button.name = "FrameworkCatalogButton"
+	catalog_button.text = "章节目录"
+	catalog_button.visual_style = V6Button.VisualStyle.SECONDARY
+	catalog_button.custom_minimum_size.x = 220.0
+	catalog_button.pressed.connect(
+		func() -> void: catalog_requested.emit()
+	)
+	header.add_child(catalog_button)
+
+	var panel := V6Panel.new()
+	panel.name = "ChapterFrameworkPanel"
+	panel.surface = V6Panel.Surface.RAISED
+	panel.emphasized = true
+	UIFactory.place(
+		panel,
+		Vector2(120.0, 106.0),
+		Vector2(1584.0, 820.0)
+	)
+	add_child(panel)
+	var scroll := ScrollContainer.new()
+	scroll.name = "ChapterFrameworkScroll"
+	scroll.horizontal_scroll_mode = (
+		ScrollContainer.SCROLL_MODE_DISABLED
+	)
+	panel.add_child(scroll)
+	var content := UIFactory.vbox(DesignTokens.SPACE_S)
+	content.name = "ChapterFrameworkContent"
+	content.custom_minimum_size.x = 1500.0
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(content)
+	title_label = _content_label(
+		"FrameworkTitleLabel",
+		DesignTokens.FONT_H1,
+		DesignTokens.TEXT_PRIMARY,
+		64.0,
+		true
+	)
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(title_label)
+	location_label = _content_label(
+		"FrameworkLocationLabel",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.ACCENT_GOLD,
+		42.0,
+		true
+	)
+	location_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_CENTER
+	)
+	content.add_child(location_label)
+	content.add_child(UIFactory.separator())
+
+	var summary_row := UIFactory.hbox(DesignTokens.SPACE_M)
+	summary_row.name = "FrameworkSummaryRow"
+	content.add_child(summary_row)
+	core_label = _content_label(
+		"FrameworkCoreLabel",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.TEXT_PRIMARY,
+		108.0
+	)
+	core_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	summary_row.add_child(_section_panel(core_label))
+	goal_label = _content_label(
+		"FrameworkGoalLabel",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.TEXT_PRIMARY,
+		108.0
+	)
+	goal_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	summary_row.add_child(_section_panel(goal_label))
+
+	learning_label = _content_label(
+		"FrameworkLearningLabel",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.TEXT_SECONDARY,
+		78.0
+	)
+	content.add_child(learning_label)
+	encounter_label = _content_label(
+		"FrameworkEncounterLabel",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.TEXT_SECONDARY,
+		78.0
+	)
+	content.add_child(encounter_label)
+	mock_state_label = _content_label(
+		"FrameworkMockStateLabel",
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.ACCENT_CYAN,
+		72.0,
+		true
+	)
+	content.add_child(_section_panel(mock_state_label))
+	acceptance_label = _content_label(
+		"FrameworkAcceptanceLabel",
+		DesignTokens.FONT_SMALL,
+		DesignTokens.ACCENT_GOLD,
+		64.0,
+		true
+	)
+	content.add_child(acceptance_label)
+	var navigation_row := UIFactory.hbox(
+		DesignTokens.SPACE_M
+	)
+	navigation_row.name = "FrameworkNavigationRow"
+	navigation_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	content.add_child(navigation_row)
+	previous_button = V6Button.new()
+	previous_button.name = "FrameworkPreviousButton"
+	previous_button.visual_style = V6Button.VisualStyle.SECONDARY
+	previous_button.custom_minimum_size = Vector2(600.0, 82.0)
+	previous_button.pressed.connect(
+		func() -> void: previous_requested.emit()
+	)
+	navigation_row.add_child(previous_button)
+	next_button = V6Button.new()
+	next_button.name = "FrameworkNextButton"
+	next_button.visual_style = V6Button.VisualStyle.PRIMARY
+	next_button.custom_minimum_size = Vector2(600.0, 82.0)
+	next_button.pressed.connect(
+		func() -> void: next_requested.emit()
+	)
+	navigation_row.add_child(next_button)
+
+	input_lock = Control.new()
+	input_lock.name = "FrameworkInputLock"
+	input_lock.z_index = 100
+	input_lock.mouse_filter = Control.MOUSE_FILTER_STOP
+	input_lock.visible = false
+	UIFactory.full_rect(input_lock)
+	add_child(input_lock)
+
+
+func _content_label(
+	node_name: String,
+	font_size: int,
+	color: Color,
+	minimum_height: float,
+	bold: bool = false
+) -> Label:
+	var label := UIFactory.label(
+		"",
+		font_size,
+		color,
+		&"bold" if bold else &"normal"
+	)
+	label.name = node_name
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.y = minimum_height
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+
+func _section_panel(content: Control) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override(
+		&"panel",
+		DesignTokens.make_style_box(
+			Color(DesignTokens.PANEL_SECONDARY, 0.72),
+			DesignTokens.RADIUS_MEDIUM,
+			Color(DesignTokens.ACCENT_CYAN, 0.25),
+			1,
+			DesignTokens.SPACE_S
+		)
+	)
+	panel.add_child(content)
+	return panel

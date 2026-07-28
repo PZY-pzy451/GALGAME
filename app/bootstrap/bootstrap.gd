@@ -13,6 +13,9 @@ const SCREEN_SCENES := {
 	&"location": preload(
 		"res://features/map/scenes/location_placeholder_screen.tscn"
 	),
+	&"seion_chapter": preload(
+		"res://features/story/scenes/seion/seion_chapter_placeholder.tscn"
+	),
 }
 
 @onready var active_screen_root: Control = $ActiveScreenRoot
@@ -225,7 +228,7 @@ func _replace_screen(
 		SceneRouter.cancel_transition(&"invalid_scene")
 		overlay.release_global_lock(lock_token)
 		transition_running = false
-		overlay.show_toast("地点场景无法读取。", &"error")
+		overlay.show_toast("目标场景无法读取。", &"error")
 		return
 	current_screen = screen_scene.instantiate()
 	current_screen.set_meta(
@@ -268,7 +271,7 @@ func _screen_scene(
 	payload: Dictionary
 ) -> PackedScene:
 	var fallback := SCREEN_SCENES.get(route) as PackedScene
-	if route != &"location":
+	if route not in [&"location", &"seion_chapter"]:
 		return fallback
 	var path := str(payload.get("scene_path", ""))
 	if path.is_empty() or not ResourceLoader.exists(

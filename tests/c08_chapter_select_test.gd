@@ -26,7 +26,7 @@ func _ready() -> void:
 	await _settle()
 
 	_check_layout()
-	await _check_locked_selection()
+	await _check_framework_selection()
 	await _check_unlocked_enter_and_lock()
 	await _check_scrollable_list()
 	_finish()
@@ -68,8 +68,8 @@ func _check_layout() -> void:
 func _check_scrollable_list() -> void:
 	var view: ChapterSelectView = screen.view
 	_expect(
-		view.chapter_buttons.size() == 8,
-		"章节 Mock 列表没有完整渲染"
+		view.chapter_buttons.size() == 13,
+		"V7 章节目录没有完整渲染 13 条入口"
 	)
 	var bar := view.chapter_list.get_v_scroll_bar()
 	_expect(
@@ -86,54 +86,62 @@ func _check_scrollable_list() -> void:
 	await get_tree().process_frame
 
 
-func _check_locked_selection() -> void:
+func _check_framework_selection() -> void:
 	var view: ChapterSelectView = screen.view
-	var locked_button := view.chapter_buttons[1]
+	var framework_button := view.chapter_buttons[2]
 	_expect(
-		not locked_button.disabled
-		and locked_button.text.contains("◆")
-		and locked_button.text.contains("未解锁"),
-		"锁定章节没有保留可选状态或非颜色标识"
+		not framework_button.disabled
+		and framework_button.text.contains("◇")
+		and framework_button.text.contains("框架预览"),
+		"框架章节没有保留可选状态或非颜色标识"
 	)
-	await _click_control(locked_button, "ChapterButton1")
+	await _click_control(framework_button, "ChapterButton2")
 	_expect(
-		screen.controller.current_view_model.selected_index == 1,
-		"点击锁定章节没有刷新选中状态"
-	)
-	_expect(
-		view.chapter_title_label.text.contains("雨中的足音")
-		and view.preview_region_label.text.contains("RAIN PATH")
-		and view.preview_glyphs_label.text.contains("雨"),
-		"章节选中没有同源刷新预览和信息"
+		screen.controller.current_view_model.selected_index == 2,
+		"点击 C02 框架没有刷新选中状态"
 	)
 	_expect(
-		view.lock_reason_label.visible
-		and view.lock_reason_label.text.begins_with("◆")
-		and view.lock_reason_label.text.contains("完成序章"),
-		"锁定原因没有图形与文字双重表达"
+		view.chapter_title_label.text.contains("没有嘴的巨人")
+		and view.preview_region_label.text.contains("起音村河谷")
+		and view.preview_glyphs_label.text.contains("い・う・え・お"),
+		"C02 选中没有同源刷新真实预览和信息"
 	)
 	_expect(
-		view.enter_button.disabled
-		and view.enter_button.text == "尚未解锁",
-		"锁定章节错误开放进入按钮"
-	)
-
-	screen.controller.request_enter_selected()
-	_expect(
-		overlays.size() == 1
-		and StringName(overlays[0].get("kind", &""))
-		== &"message",
-		"Controller 没有为锁定进入请求提供原因"
-	)
-	var overlay_payload: Dictionary = overlays[0].get(
-		"payload",
-		{}
+		not view.lock_reason_label.visible,
+		"框架预览错误显示解锁原因"
 	)
 	_expect(
-		str(overlay_payload.get("body", "")).contains("完成序章"),
-		"锁定进入覆盖层没有复用同一解锁原因"
+		not view.enter_button.disabled
+		and view.enter_button.text.contains("预览章节框架"),
+		"框架章节没有开放预览按钮"
 	)
-	_expect(routes.is_empty(), "锁定章节错误发出了导航")
+	var controller := ChapterSelectController.new({}, 2)
+	var framework_routes: Array[Dictionary] = []
+	controller.navigation_requested.connect(
+		func(
+			route: StringName,
+			payload: Dictionary
+		) -> void:
+			framework_routes.append(
+				{
+					"route": route,
+					"payload": payload.duplicate(true),
+				}
+			)
+	)
+	controller.request_enter_selected()
+	controller.request_enter_selected()
+	_expect(
+		framework_routes.size() == 1
+		and framework_routes[0].get("route", &"")
+		== &"seion_chapter"
+		and (
+			framework_routes[0].get("payload", {})
+			as Dictionary
+		).get("chapter_id", &"") == &"C02",
+		"Controller 没有唯一发出 C02 框架导航"
+	)
+	_expect(overlays.is_empty(), "框架预览错误弹出锁定提示")
 
 
 func _check_unlocked_enter_and_lock() -> void:

@@ -1,5 +1,25 @@
 # Codex Changelog
 
+## N08 — V7.0 清音篇章节框架（2026-07-28）
+
+- 新增静态类型 `ChapterFrameworkData`、`ChapterFrameworkLoader` 与 `seion_chapter_framework.json`，严格配置 C02–C09、C10A、C10B、C11 共 11 个清音篇框架。
+- 校验 11 个章节 ID、清音篇归属、前后顺序、Mock 起始状态和 `PackedScene`；C09→C10A→C10B→C11 必须连续，不能合并或跳过。
+- 新增章节框架 ViewModel/Controller/View/Screen 分层和 11 个独立 `PackedScene`，以真实 Godot 文本节点展示章节核心、目标、学习方向、遭遇摘要、验收语义和 Mock 状态。
+- 章节目录从 V6 旧 8 条 Mock 升级为 V7 的 13 条真实入口；P00/C01 保持可游玩，C02–C11 可进入框架预览。
+- 相邻章节导航由 Controller 校验并立即锁定输入；SceneRouter 只对显式 `allow_same_route` 的框架替换开放同路由新载荷，普通重复请求继续拒绝。
+- 框架页覆盖加载、错误、重试、返回目录、上一章、下一章和输入锁，且没有提前实现 N09 学习单元、N10 遭遇阶段或后续玩法。
+- 完整真实点击流新增“章节目录 → C02 → C03 → 恢复目录 → P00”，验证步骤由 128 增至 136。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N08_SUITE_OK: 9 tests`。
+- `N08_SEION_CHAPTER_FRAMEWORK_OK: 11 scenes, 13 catalog entries`。
+- `C06_SCENE_ROUTER_OK`、`C08_CHAPTER_SELECT_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N07 — V7.0 地点与章节地图（2026-07-28）
 
 - 从交付包导入 `locations.json` 的 16 个地点，新增 `LocationData`，由 `NovelContentLoader` 统一校验地点 ID、章节引用和占位场景路径。

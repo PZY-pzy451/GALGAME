@@ -1,0 +1,123 @@
+[
+  {
+    "chapter_id": "C02",
+    "scene_path": "res://features/story/scenes/seion/c02.tscn",
+    "previous_chapter_id": "",
+    "next_chapter_id": "C03",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C02_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C03",
+    "scene_path": "res://features/story/scenes/seion/c03.tscn",
+    "previous_chapter_id": "C02",
+    "next_chapter_id": "C04",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C03_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C04",
+    "scene_path": "res://features/story/scenes/seion/c04.tscn",
+    "previous_chapter_id": "C03",
+    "next_chapter_id": "C05",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C04_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C05",
+    "scene_path": "res://features/story/scenes/seion/c05.tscn",
+    "previous_chapter_id": "C04",
+    "next_chapter_id": "C06",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C05_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C06",
+    "scene_path": "res://features/story/scenes/seion/c06.tscn",
+    "previous_chapter_id": "C05",
+    "next_chapter_id": "C07",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C06_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C07",
+    "scene_path": "res://features/story/scenes/seion/c07.tscn",
+    "previous_chapter_id": "C06",
+    "next_chapter_id": "C08",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C07_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C08",
+    "scene_path": "res://features/story/scenes/seion/c08.tscn",
+    "previous_chapter_id": "C07",
+    "next_chapter_id": "C09",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C08_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C09",
+    "scene_path": "res://features/story/scenes/seion/c09.tscn",
+    "previous_chapter_id": "C08",
+    "next_chapter_id": "C10A",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C09_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C10A",
+    "scene_path": "res://features/story/scenes/seion/c10a.tscn",
+    "previous_chapter_id": "C09",
+    "next_chapter_id": "C10B",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C10A_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C10B",
+    "scene_path": "res://features/story/scenes/seion/c10b.tscn",
+    "previous_chapter_id": "C10A",
+    "next_chapter_id": "C11",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C10B_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  },
+  {
+    "chapter_id": "C11",
+    "scene_path": "res://features/story/scenes/seion/c11.tscn",
+    "previous_chapter_id": "C10B",
+    "next_chapter_id": "",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C11_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_STARTED",
+    "mock_learning_state": "NOT_CONFIGURED"
+  }
+]

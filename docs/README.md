@@ -14,6 +14,7 @@
 - `007-character-profiles-relationships.md`：N05 数据驱动角色档案、关系事件与永久关系保护规则。
 - `008-key-items-codex.md`：N06 关键物品、关联章节、不可交易规则与众声录档案。
 - `009-location-chapter-map.md`：N07 地点数据、章节关联、多入口地图与占位场景。
+- `010-seion-chapter-framework.md`：N08 清音篇 11 个章节场景、顺序导航、Mock 状态与 V7 章节目录。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。
