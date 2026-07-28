@@ -47,6 +47,9 @@ func _handle_special_effects(effects: Dictionary) -> bool:
 						"node_id": "C01_COMPLETE",
 					},
 					"choice_flags": story_flags.duplicate(true),
+					"relationship_events": (
+						_relationship_events_for_completion()
+					),
 					"safe_checkpoint": {
 						"route": "home",
 						"chapter_id": "C01",
@@ -65,3 +68,44 @@ func _handle_special_effects(effects: Dictionary) -> bool:
 		)
 		return true
 	return false
+
+
+func _relationship_events_for_completion() -> Array[Dictionary]:
+	var response := str(
+		story_flags.get("round_candy_response", "")
+	)
+	match response:
+		"shared":
+			return [
+				{
+					"event_id": "C01_AME_ROUND_CANDY_SHARED",
+					"character_id": "CHR-AME",
+					"event_type": "support",
+					"permanent_delta": 1,
+					"source_chapter_id": "C01",
+					"description": "澪与阿芽一起慢慢品尝圆糖。",
+				},
+			]
+		"liked":
+			return [
+				{
+					"event_id": "C01_AME_ROUND_CANDY_LIKED",
+					"character_id": "CHR-AME",
+					"event_type": "support",
+					"permanent_delta": 1,
+					"source_chapter_id": "C01",
+					"description": "澪向阿芽表达自己喜欢甜味。",
+				},
+			]
+		"declined":
+			return [
+				{
+					"event_id": "C01_AME_ROUND_CANDY_DECLINED",
+					"character_id": "CHR-AME",
+					"event_type": "refusal",
+					"permanent_delta": 0,
+					"source_chapter_id": "C01",
+					"description": "澪说明这次不想吃，阿芽尊重了拒绝。",
+				},
+			]
+	return []

@@ -335,6 +335,7 @@ func _ready() -> void:
 		"units",
 		{}
 	)
+	var completed_relationships := SaveService.relationship_state()
 	_check(
 		SaveService.story_progress().get("node_id", "")
 		== "C01_COMPLETE"
@@ -343,6 +344,17 @@ func _ready() -> void:
 		and SaveService.safe_checkpoint().get("route", "") == "home"
 		and int(SaveService.summary().get("progress", 0)) == 100,
 		"C01 完成保存覆盖了既有学习状态或没有切回首页安全点"
+	)
+	_check(
+		RelationshipState.permanent_bond(
+			completed_relationships,
+			&"CHR-AME"
+		) == 1
+		and RelationshipState.event_count(
+			completed_relationships,
+			&"CHR-AME"
+		) == 1,
+		"C01 圆糖支持事件没有随完整流程唯一写入关系状态"
 	)
 	_finish()
 

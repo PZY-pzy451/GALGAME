@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N05 — V7.0 角色档案与关系事件（2026-07-28）
+
+- 新增角色档案 ViewModel、Controller 与 View，从 `characters.json` 生成 13 人目录及角色弧、视觉母题、玩法/Godot 接口、关系说明和创作护栏。
+- 首页阿芽陪伴信息改为内容源数据，点击后打开可滚动角色档案覆盖层；档案功能文字全部由真实 Godot `Label` 渲染。
+- 新增静态类型 `RelationshipEventData` 与纯数据 `RelationshipState`，事件按 `event_id` 幂等，未知角色和非法命令被拒绝。
+- 拒绝、休息、暂不原谅和答错被定义为受保护边界事件；即使收到负向变化，持久化前也会钳制为 `0`，同时保留事件记录。
+- schema v2 向后兼容地增加独立 `relationship_state`；旧 v1/v2 存档自动补空区块，不与剧情旗标、学习进度或安全检查点混写。
+- C01 火堆圆糖三分支生成阿芽关系事件：分享/表达喜欢为支持 `+1`，拒绝为边界事件 `0`；关系不影响战力或主线。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N00_CONTENT_SCHEMA_OK` 至 `N05_CHARACTER_RELATIONSHIP_OK` 全部通过。
+- `N05_CHARACTER_RELATIONSHIP_OK: 13 profiles, protected boundaries, persisted events`。
+- `C05_SAVE_SERVICE_OK`、`C07_HOME_SCREEN_OK`、`N03_CHAPTER_ONE_SLICE_OK`、`N04_CHAPTER_STATE_SAVE_OK`。
+- `APP_FULL_FLOW_OK: 116 verified steps`，包含 C01 支持事件的真实落盘断言。
+- `C18_VERTICAL_SLICE_OK: 116 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N04 — V7.0 章节状态与安全存档（2026-07-28）
 
 - 新增静态类型 `ChapterSaveState`，将 schema v2 规范化、增量合并、旧版迁移、摘要和恢复目标从磁盘 IO 中分离。

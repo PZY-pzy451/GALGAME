@@ -13,16 +13,27 @@ var _save_status: StringName
 var _save_error_message: String
 var _selected_tab: StringName = &"home"
 var _locked: bool = false
+var _relationship_state: Dictionary = RelationshipState.empty_state()
+var _companion_summary: Dictionary = (
+	HomeViewModel.DEFAULT_COMPANION.duplicate(true)
+)
 
 
 func _init(
 	save_summary: Dictionary = {},
 	save_status: StringName = &"IDLE",
-	save_error_message: String = ""
+	save_error_message: String = "",
+	relationship_state: Dictionary = {}
 ) -> void:
 	_save_summary = save_summary.duplicate(true)
 	_save_status = save_status
 	_save_error_message = save_error_message
+	var normalized_relationships := RelationshipState.normalize(
+		relationship_state
+	)
+	if not normalized_relationships.is_empty():
+		_relationship_state = normalized_relationships
+	_load_companion_summary()
 	current_view_model = _build_view_model()
 
 
@@ -95,11 +106,11 @@ func request_profile() -> void:
 
 func request_companion() -> void:
 	request_overlay(
-		&"message",
+		&"character_archive",
 		{
-			"title": "希音的回声",
-			"body": str(
-				current_view_model.companion.get("line", "")
+			"selected_character_id": &"CHR-AME",
+			"relationship_state": (
+				_relationship_state.duplicate(true)
 			),
 		}
 	)
@@ -156,5 +167,32 @@ func _build_view_model() -> HomeViewModel:
 		_save_status,
 		_save_error_message,
 		_selected_tab,
-		_locked
+		_locked,
+		_companion_summary
 	)
+
+
+func _load_companion_summary() -> void:
+	var payload := NovelContentLoader.new().load_all()
+	if not bool(payload.get("ok", false)):
+		return
+	var characters_value: Variant = payload.get("characters", [])
+	if not characters_value is Array:
+		return
+	for character_value: Variant in characters_value:
+		if (
+			character_value is CharacterData
+			and (
+				character_value as CharacterData
+			).character_id == &"CHR-AME"
+		):
+			var character := character_value as CharacterData
+			_companion_summary = {
+				"name": character.display_name,
+				"role": character.tier,
+				"line": character.source_role,
+				"next_goal": (
+					"玩法接口：%s" % character.gameplay_role
+				),
+			}
+			return

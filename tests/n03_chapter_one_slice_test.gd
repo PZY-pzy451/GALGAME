@@ -391,6 +391,32 @@ func _check_postbattle_story() -> void:
 		== &"home",
 		"C01 火堆结束没有唯一返回首页"
 	)
+	if not routes.is_empty():
+		var route_payload: Dictionary = routes[0].get("payload", {})
+		var chapter_update: Dictionary = route_payload.get(
+			"chapter_state_update",
+			{}
+		)
+		var relationship_events: Array = chapter_update.get(
+			"relationship_events",
+			[]
+		)
+		_expect(
+			relationship_events.size() == 1
+			and StringName(
+				relationship_events[0].get(
+					"event_type",
+					&""
+				)
+			) == &"refusal"
+			and int(
+				relationship_events[0].get(
+					"permanent_delta",
+					-1
+				)
+			) == 0,
+			"C01 拒绝圆糖没有生成零扣减关系事件"
+		)
 
 
 func _select_action_and_open_question(

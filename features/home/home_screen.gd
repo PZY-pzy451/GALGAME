@@ -27,7 +27,8 @@ func _build(root: Control) -> void:
 	controller = HomeController.new(
 		SaveService.summary(),
 		SaveService.current_status,
-		SaveService.last_error_message
+		SaveService.last_error_message,
+		SaveService.relationship_state()
 	)
 	controller.view_model_changed.connect(view.apply_view_model)
 	controller.navigation_requested.connect(_on_navigation_requested)

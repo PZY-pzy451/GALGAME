@@ -20,10 +20,10 @@ const DEFAULT_VOCABULARY: Dictionary = {
 	"recent": ["あ", "いえ", "うえ"],
 }
 const DEFAULT_COMPANION: Dictionary = {
-	"name": "希音",
-	"role": "声音精灵",
-	"line": "“你听见了吗？风里藏着今天的第一个音。”",
-	"next_goal": "下一目标：找到风铃塔下的「か」",
+	"name": "阿芽 / あめ",
+	"role": "核心伙伴/感情线",
+	"line": "起音村向导，名字不完整；会迷路、爱圆糖。",
+	"next_goal": "玩法接口：环境线索、方向与同意提示。",
 }
 const DEFAULT_SYSTEM_STATUS: Array[Dictionary] = [
 	{"icon": "●", "label": "自动存档", "tone": &"success"},
@@ -49,13 +49,18 @@ func _init(
 	save_status_value: StringName = &"IDLE",
 	save_error_message: String = "",
 	selected_tab_value: StringName = &"home",
-	locked_value: bool = false
+	locked_value: bool = false,
+	companion_value: Dictionary = {}
 ) -> void:
 	player = DEFAULT_PLAYER.duplicate(true)
 	story = DEFAULT_STORY.duplicate(true)
 	review = DEFAULT_REVIEW.duplicate(true)
 	vocabulary = DEFAULT_VOCABULARY.duplicate(true)
-	companion = DEFAULT_COMPANION.duplicate(true)
+	companion = (
+		companion_value.duplicate(true)
+		if not companion_value.is_empty()
+		else DEFAULT_COMPANION.duplicate(true)
+	)
 	system_status = _duplicate_status(DEFAULT_SYSTEM_STATUS)
 	selected_tab = selected_tab_value
 	save_status = save_status_value

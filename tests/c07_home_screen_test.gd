@@ -100,9 +100,9 @@ func _check_mock_rendering() -> void:
 		"单词书 Mock 没有完整渲染"
 	)
 	_expect(
-		view.companion_line_label.text.contains("今天的第一个音")
-		and view.companion_goal_label.text.contains("「か」"),
-		"陪伴区域 Mock 没有完整渲染"
+		view.companion_line_label.text.contains("名字不完整")
+		and view.companion_goal_label.text.contains("环境线索"),
+		"陪伴区域没有渲染 characters.json 的阿芽数据"
 	)
 	_expect(
 		view.status_labels.size() == 3
@@ -174,8 +174,8 @@ func _check_overlay_actions() -> void:
 	)
 	await _click_control(view.companion_button, "CompanionButton")
 	_expect(
-		overlays.back() == &"message",
-		"陪伴区域没有请求角色信息"
+		overlays.back() == &"character_archive",
+		"陪伴区域没有请求数据驱动角色档案"
 	)
 	await _click_control(view.status_button, "StatusDetailButton")
 	_expect(

@@ -94,6 +94,10 @@ func learning_progress() -> Dictionary:
 	return ChapterSaveState.learning_progress(data)
 
 
+func relationship_state() -> Dictionary:
+	return ChapterSaveState.relationship_state(data)
+
+
 func safe_checkpoint() -> Dictionary:
 	return ChapterSaveState.safe_checkpoint(data)
 

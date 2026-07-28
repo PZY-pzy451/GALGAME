@@ -23,6 +23,7 @@ static func new_game_snapshot() -> Dictionary:
 			"learned_count": 3,
 			"units": {},
 		},
+		"relationship_state": RelationshipState.empty_state(),
 		"safe_checkpoint": {
 			"route": "home",
 			"chapter_id": str(DEFAULT_CHAPTER_ID),
@@ -69,6 +70,12 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 	var learning := _normalize_learning_progress(
 		candidate.get("learning_progress", {})
 	)
+	var relationships := RelationshipState.normalize(
+		candidate.get(
+			"relationship_state",
+			RelationshipState.empty_state()
+		)
+	)
 	var checkpoint := _normalize_safe_checkpoint(
 		candidate.get("safe_checkpoint", {})
 	)
@@ -87,6 +94,7 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		story.is_empty()
 		or flags_invalid
 		or learning.is_empty()
+		or relationships.is_empty()
 		or checkpoint.is_empty()
 		or display.is_empty()
 	):
@@ -96,6 +104,7 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		"story_progress": story,
 		"choice_flags": flags,
 		"learning_progress": learning,
+		"relationship_state": relationships,
 		"safe_checkpoint": checkpoint,
 		"display_summary": display,
 	}
@@ -147,6 +156,33 @@ static func apply_update(
 			candidate.get("learning_progress", {}),
 			learning_value as Dictionary
 		)
+
+	if update.has("relationship_state"):
+		var relationships_value: Variant = update.get(
+			"relationship_state"
+		)
+		var relationships := RelationshipState.normalize(
+			relationships_value
+		)
+		if relationships.is_empty():
+			return {}
+		candidate["relationship_state"] = relationships
+
+	if update.has("relationship_events"):
+		var known_character_ids := _known_character_ids()
+		if known_character_ids.is_empty():
+			return {}
+		var relationships := RelationshipState.apply_events(
+			candidate.get(
+				"relationship_state",
+				RelationshipState.empty_state()
+			),
+			update.get("relationship_events"),
+			known_character_ids
+		)
+		if relationships.is_empty():
+			return {}
+		candidate["relationship_state"] = relationships
 
 	if update.has("safe_checkpoint"):
 		var checkpoint_value: Variant = update.get(
@@ -289,6 +325,10 @@ static func resume_target(snapshot: Dictionary) -> Dictionary:
 			"choice_flags",
 			{}
 		).duplicate(true),
+		"relationship_state": normalized.get(
+			"relationship_state",
+			RelationshipState.empty_state()
+		).duplicate(true),
 	}
 	var chapter_id := StringName(
 		checkpoint.get("chapter_id", &"")
@@ -334,6 +374,18 @@ static func learning_progress(snapshot: Dictionary) -> Dictionary:
 	var normalized := normalize_snapshot(snapshot)
 	return (
 		normalized.get("learning_progress", {}).duplicate(true)
+		if not normalized.is_empty()
+		else {}
+	)
+
+
+static func relationship_state(snapshot: Dictionary) -> Dictionary:
+	var normalized := normalize_snapshot(snapshot)
+	return (
+		normalized.get(
+			"relationship_state",
+			RelationshipState.empty_state()
+		).duplicate(true)
 		if not normalized.is_empty()
 		else {}
 	)
@@ -434,6 +486,7 @@ static func _migrate_legacy_snapshot(snapshot: Dictionary) -> Dictionary:
 			"learned_count": learned,
 			"units": {},
 		},
+		"relationship_state": RelationshipState.empty_state(),
 		"safe_checkpoint": {
 			"route": str(route),
 			"chapter_id": str(chapter_id),
@@ -652,3 +705,19 @@ static func _is_json_scalar(value: Variant) -> bool:
 
 static func _is_number(value: Variant) -> bool:
 	return value is int or value is float
+
+
+static func _known_character_ids() -> Array[StringName]:
+	var payload := NovelContentLoader.new().load_all()
+	if not bool(payload.get("ok", false)):
+		return []
+	var result: Array[StringName] = []
+	var characters_value: Variant = payload.get("characters", [])
+	if not characters_value is Array:
+		return result
+	for character_value: Variant in characters_value:
+		if character_value is CharacterData:
+			result.append(
+				(character_value as CharacterData).character_id
+			)
+	return result

@@ -15,6 +15,8 @@ var modal_content: VBoxContainer
 var toast_root: VBoxContainer
 var transition_rect: ColorRect
 var global_input_lock: Control
+var character_archive_controller: CharacterArchiveController
+var character_archive_view: CharacterArchiveView
 
 var _controller: OverlayController
 var _focus_restore: WeakRef
@@ -265,6 +267,8 @@ func _render_modal(entry: Dictionary) -> void:
 			_build_announcement()
 		&"profile":
 			_build_profile()
+		&"character_archive":
+			_build_character_archive(payload)
 		&"status":
 			_build_status()
 		&"confirm_abandon":
@@ -305,6 +309,8 @@ func _render_modal(entry: Dictionary) -> void:
 func _clear_modal_content() -> void:
 	if modal_content == null:
 		return
+	character_archive_controller = null
+	character_archive_view = null
 	for child: Node in modal_content.get_children():
 		modal_content.remove_child(child)
 		child.queue_free()
@@ -443,6 +449,8 @@ func _title_for(kind: StringName, payload: Dictionary) -> String:
 			return "世界回声"
 		&"profile":
 			return "旅者档案"
+		&"character_archive":
+			return "角色档案"
 		&"status":
 			return "系统状态"
 		&"confirm_abandon":
@@ -536,6 +544,27 @@ func _build_profile() -> void:
 	row.add_child(details)
 	modal_content.add_child(row)
 	_build_message("已学习 18 个词汇 · 连续聆听 3 天\n下一次复习：今天")
+
+
+func _build_character_archive(payload: Dictionary) -> void:
+	character_archive_view = CharacterArchiveView.new()
+	character_archive_view.name = "CharacterArchiveView"
+	character_archive_controller = CharacterArchiveController.new(
+		payload
+	)
+	character_archive_controller.view_model_changed.connect(
+		character_archive_view.apply_view_model
+	)
+	character_archive_view.profile_selected.connect(
+		character_archive_controller.select_profile
+	)
+	character_archive_view.retry_requested.connect(
+		character_archive_controller.retry_load
+	)
+	modal_content.add_child(character_archive_view)
+	character_archive_view.apply_view_model(
+		character_archive_controller.current_view_model
+	)
 
 
 func _build_status() -> void:
