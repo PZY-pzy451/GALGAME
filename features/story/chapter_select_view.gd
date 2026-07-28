@@ -15,6 +15,7 @@ var current_view_model := ChapterSelectViewModel.new()
 var back_button: V6Button
 var help_button: V6Button
 var arrived_badge_label: Label
+var heading_label: Label
 var chapter_list: ScrollContainer
 var chapter_list_stack: VBoxContainer
 var chapter_buttons: Array[V6Button] = []
@@ -56,7 +57,9 @@ func apply_view_model(
 		var unlocked := bool(chapter.get("unlocked", false))
 		var status := StringName(chapter.get("status", &"locked"))
 		var status_icon := (
-			"◇"
+			"↺"
+			if status == &"replay"
+			else "◇"
 			if status == &"framework"
 			else ("●" if unlocked else "◆")
 		)
@@ -76,6 +79,14 @@ func apply_view_model(
 		view_model.chapters.size(),
 		view_model.chapters.size(),
 	]
+	if view_model.replay_mode:
+		arrived_badge_label.text = "%d / %d 可回看" % [
+			view_model.chapters.size(),
+			view_model.chapters.size(),
+		]
+	heading_label.text = (
+		"章节回看" if view_model.replay_mode else "主线章节"
+	)
 	preview_region_label.text = str(
 		selected.get("region", "UNKNOWN REGION")
 	)
@@ -114,7 +125,9 @@ func apply_view_model(
 	enter_button.disabled = view_model.locked or not unlocked
 	enter_button.text = (
 		(
-			"预览章节框架  →"
+			"回看本章  →"
+			if view_model.replay_mode
+			else "预览章节框架  →"
 			if StringName(selected.get("status", &""))
 			== &"framework"
 			else "进入章节  →"
@@ -153,17 +166,17 @@ func _build_top_navigation() -> void:
 		Vector2(16.0, 16.0),
 		Vector2(176.0, 64.0)
 	)
-	var heading := _label(
+	heading_label = _label(
 		"主线章节",
 		DesignTokens.FONT_H2,
 		DesignTokens.TEXT_PRIMARY,
 		true
 	)
-	heading.name = "ChapterHeading"
-	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	content.add_child(heading)
+	heading_label.name = "ChapterHeading"
+	heading_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	content.add_child(heading_label)
 	UIFactory.place(
-		heading,
+		heading_label,
 		Vector2(220.0, 16.0),
 		Vector2(960.0, 64.0)
 	)

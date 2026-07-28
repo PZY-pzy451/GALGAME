@@ -26,7 +26,9 @@ func _build(root: Control) -> void:
 	UIFactory.full_rect(view)
 	controller = ChapterSelectController.new(
 		SaveService.summary(),
-		int(payload.get("chapter_index", 0))
+		int(payload.get("chapter_index", 0)),
+		bool(payload.get("replay_mode", false)),
+		SaveService.ending_state()
 	)
 	controller.view_model_changed.connect(view.apply_view_model)
 	controller.navigation_requested.connect(_on_navigation_requested)

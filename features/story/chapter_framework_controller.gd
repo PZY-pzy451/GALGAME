@@ -24,6 +24,11 @@ var _failure_record_state: Dictionary = (
 var _failure_record_status: StringName = &"READY"
 var _failure_record_message: String = ""
 var _pending_failure_operation: StringName = &""
+var _ending_flow: EndingFlowData
+var _ending_state: Dictionary = EndingState.empty_state()
+var _ending_status: StringName = &"READY"
+var _ending_message: String = ""
+var _pending_ending_operation: StringName = &""
 var _chapter_view: Dictionary = {}
 var _state: StringName = &"LOADING"
 var _status_message: String = "正在读取章节框架…"
@@ -33,6 +38,7 @@ var _voiced_loader := VoicedChapterFrameworkLoader.new()
 var _wait_loader := WaitConsentInteractionLoader.new()
 var _silent_loader := SilentModeLoader.new()
 var _failure_record_loader := FailureRecordLoader.new()
+var _ending_loader := EndingFlowLoader.new()
 
 
 func _init(
@@ -60,6 +66,15 @@ func request_previous() -> void:
 
 
 func request_next() -> void:
+	if (
+		_requested_chapter_id == &"C16"
+		and not EndingState.c16_complete(_ending_state)
+	):
+		_ending_message = (
+			"先完成第二种答案，再前往尾声。"
+		)
+		_rebuild_and_publish()
+		return
 	_request_neighbor(_framework.next_chapter_id if _framework else &"")
 
 
@@ -182,6 +197,195 @@ func retry_failure_record_save() -> bool:
 	return _complete_failure_record_save(saved)
 
 
+func request_complete_c16_ending() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"C16"
+		or _ending_flow == null
+		or _ending_status == &"ERROR"
+		or EndingState.c16_complete(_ending_state)
+		or not FailureRecordState.c16_read_complete(
+			_failure_record_state
+		)
+	):
+		return false
+	return await _save_ending_update(
+		{
+			"c16_completed": true,
+			"codex_renamed": true,
+			"blank_label_unlocked": true,
+		},
+		&"COMPLETE_C16",
+		"正在交还空白标签并将白书改名…"
+	)
+
+
+func request_wait_at_final_light() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"E00"
+		or _ending_flow == null
+		or _ending_status == &"ERROR"
+		or not EndingState.c16_complete(_ending_state)
+		or bool(
+			_ending_state.get(
+				"waited_at_final_light",
+				false
+			)
+		)
+	):
+		return false
+	return await _save_ending_update(
+		{"waited_at_final_light": true},
+		&"WAIT_FINAL_LIGHT",
+		"正在保存这次没有倒计时的等待…"
+	)
+
+
+func request_close_book() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"E00"
+		or _ending_flow == null
+		or _ending_status == &"ERROR"
+		or not EndingState.c16_complete(_ending_state)
+		or EndingState.epilogue_complete(_ending_state)
+	):
+		return false
+	return await _save_ending_update(
+		{
+			"epilogue_completed": true,
+			"chapter_replay_unlocked": true,
+			"free_review_unlocked": true,
+			"new_game_plus_unlocked": true,
+		},
+		&"CLOSE_BOOK",
+		"正在保存尾声与新的入口…"
+	)
+
+
+func request_chapter_replay() -> void:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"E00"
+		or not bool(
+			_ending_state.get(
+				"chapter_replay_unlocked",
+				false
+			)
+		)
+	):
+		return
+	_lock_navigation()
+	navigation_requested.emit(
+		&"chapter",
+		{
+			"chapter_index": 0,
+			"replay_mode": true,
+			"replace": true,
+		}
+	)
+
+
+func request_free_review() -> void:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"E00"
+		or not bool(
+			_ending_state.get(
+				"free_review_unlocked",
+				false
+			)
+		)
+	):
+		return
+	_lock_navigation()
+	navigation_requested.emit(
+		&"vocabulary",
+		{
+			"filter": &"all",
+			"free_review": true,
+			"source": &"ending",
+		}
+	)
+
+
+func request_new_game_plus() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"E00"
+		or _ending_flow == null
+		or _ending_status == &"ERROR"
+		or EndingState.run_number(_ending_state)
+		>= EndingState.MAX_RUN_NUMBER
+		or not bool(
+			_ending_state.get(
+				"new_game_plus_unlocked",
+				false
+			)
+		)
+	):
+		return false
+	_pending_ending_operation = &"NEW_GAME_PLUS"
+	_locked = true
+	_ending_status = &"SAVING"
+	_ending_message = "正在保留学习掌握并准备二周目…"
+	_rebuild_and_publish()
+	var saved: bool = await SaveService.start_new_game_plus()
+	return _complete_ending_save(saved)
+
+
+func request_save_blank_label(label: String) -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"C16"
+		or _ending_flow == null
+		or _ending_status == &"ERROR"
+		or EndingState.run_number(_ending_state) < 2
+		or not bool(
+			_ending_state.get(
+				"blank_label_unlocked",
+				false
+			)
+		)
+		or not EndingState.valid_custom_label(
+			label,
+			_ending_flow.custom_label_min_length,
+			_ending_flow.custom_label_max_length
+		)
+	):
+		return false
+	return await _save_ending_update(
+		{"blank_label_text": label.strip_edges()},
+		&"SAVE_BLANK_LABEL",
+		"正在保存你的空白标签…"
+	)
+
+
+func retry_ending_save() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _ending_status != &"ERROR"
+		or _pending_ending_operation == &""
+		or not SaveService.has_pending_retry()
+	):
+		return false
+	_locked = true
+	_ending_status = &"SAVING"
+	_ending_message = "正在重试保存结局状态…"
+	_rebuild_and_publish()
+	var saved: bool = await SaveService.retry_last_operation()
+	return _complete_ending_save(saved)
+
+
 func is_locked() -> bool:
 	return _locked
 
@@ -259,6 +463,21 @@ func _load_framework() -> void:
 	_failure_record_status = &"READY"
 	_failure_record_message = ""
 	_pending_failure_operation = &""
+	var ending_payload := _ending_loader.load_flow()
+	if not bool(ending_payload.get("ok", false)):
+		_set_error(ending_payload.get("errors", []))
+		return
+	var ending_value: Variant = ending_payload.get("flow")
+	if not ending_value is EndingFlowData:
+		_set_error(["结局配置未生成有效模型"])
+		return
+	_ending_flow = ending_value as EndingFlowData
+	_ending_state = SaveService.ending_state()
+	if _ending_state.is_empty():
+		_ending_state = EndingState.empty_state()
+	_ending_status = &"READY"
+	_ending_message = ""
+	_pending_ending_operation = &""
 	var wait_payload := _wait_loader.load_all()
 	if not bool(wait_payload.get("ok", false)):
 		_set_error(wait_payload.get("errors", []))
@@ -323,6 +542,7 @@ func _build_chapter_view() -> Dictionary:
 	var encounter_view := _encounter_view(encounter)
 	var voiced_view := _voiced_framework_view(_framework)
 	var failure_record_view := _failure_record_view()
+	var ending_view := _ending_view()
 	return {
 		"id": _chapter.chapter_id,
 		"release_arc": _chapter.release_arc,
@@ -458,6 +678,64 @@ func _build_chapter_view() -> Dictionary:
 				false
 			)
 		),
+		"ending_configured": ending_view.get(
+			"configured",
+			false
+		),
+		"ending_flow": ending_view.get("flow", {}),
+		"ending_status": ending_view.get(
+			"status",
+			&"READY"
+		),
+		"ending_message": ending_view.get("message", ""),
+		"ending_run_number": ending_view.get(
+			"run_number",
+			1
+		),
+		"ending_c16_complete": ending_view.get(
+			"c16_complete",
+			false
+		),
+		"ending_wait_complete": ending_view.get(
+			"wait_complete",
+			false
+		),
+		"ending_epilogue_complete": ending_view.get(
+			"epilogue_complete",
+			false
+		),
+		"ending_can_complete_c16": ending_view.get(
+			"can_complete_c16",
+			false
+		),
+		"ending_can_wait": ending_view.get(
+			"can_wait",
+			false
+		),
+		"ending_can_close_book": ending_view.get(
+			"can_close_book",
+			false
+		),
+		"ending_chapter_replay_unlocked": ending_view.get(
+			"chapter_replay_unlocked",
+			false
+		),
+		"ending_free_review_unlocked": ending_view.get(
+			"free_review_unlocked",
+			false
+		),
+		"ending_new_game_plus_unlocked": ending_view.get(
+			"new_game_plus_unlocked",
+			false
+		),
+		"ending_blank_label_editable": ending_view.get(
+			"blank_label_editable",
+			false
+		),
+		"ending_blank_label_text": ending_view.get(
+			"blank_label_text",
+			""
+		),
 		"acceptance": _chapter.acceptance,
 		"rewards": " · ".join(
 			PackedStringArray(_chapter.rewards)
@@ -560,6 +838,108 @@ func _failure_record_view() -> Dictionary:
 			and _failure_record_status == &"READY"
 		),
 		"c16_read_complete": read_complete,
+	}
+
+
+func _ending_view() -> Dictionary:
+	if (
+		_ending_flow == null
+		or _requested_chapter_id not in [
+			_ending_flow.c16_chapter_id,
+			_ending_flow.epilogue_chapter_id,
+		]
+	):
+		return {"configured": false}
+	var c16_complete := EndingState.c16_complete(
+		_ending_state
+	)
+	var epilogue_complete := EndingState.epilogue_complete(
+		_ending_state
+	)
+	var waited := bool(
+		_ending_state.get("waited_at_final_light", false)
+	)
+	var run_number := EndingState.run_number(_ending_state)
+	var message := _ending_message
+	if message.is_empty():
+		if _requested_chapter_id == &"C16":
+			if c16_complete:
+				message = _ending_flow.c16_complete_message
+				if run_number >= 2:
+					message += "\n" + (
+						_ending_flow.custom_label_prompt
+					)
+			elif FailureRecordState.c16_read_complete(
+				_failure_record_state
+			):
+				message = _ending_flow.c16_prompt
+			else:
+				message = "先按原貌读取五件失败记录。"
+		elif not c16_complete:
+			message = "C16 的第二种答案尚未完成。"
+		elif epilogue_complete:
+			message = _ending_flow.close_book_message
+		elif waited:
+			message = _ending_flow.wait_complete_message
+		else:
+			message = _ending_flow.epilogue_prompt
+	return {
+		"configured": true,
+		"flow": _ending_flow.to_view_dictionary(),
+		"status": _ending_status,
+		"message": message,
+		"run_number": run_number,
+		"c16_complete": c16_complete,
+		"wait_complete": waited,
+		"epilogue_complete": epilogue_complete,
+		"can_complete_c16": (
+			_requested_chapter_id == &"C16"
+			and not c16_complete
+			and FailureRecordState.c16_read_complete(
+				_failure_record_state
+			)
+			and _ending_status == &"READY"
+		),
+		"can_wait": (
+			_requested_chapter_id == &"E00"
+			and c16_complete
+			and not waited
+			and not epilogue_complete
+			and _ending_status == &"READY"
+		),
+		"can_close_book": (
+			_requested_chapter_id == &"E00"
+			and c16_complete
+			and not epilogue_complete
+			and _ending_status == &"READY"
+		),
+		"chapter_replay_unlocked": bool(
+			_ending_state.get(
+				"chapter_replay_unlocked",
+				false
+			)
+		),
+		"free_review_unlocked": bool(
+			_ending_state.get(
+				"free_review_unlocked",
+				false
+			)
+		),
+		"new_game_plus_unlocked": bool(
+			_ending_state.get(
+				"new_game_plus_unlocked",
+				false
+			)
+		) and run_number < EndingState.MAX_RUN_NUMBER,
+		"blank_label_editable": (
+			_requested_chapter_id == &"C16"
+			and c16_complete
+			and run_number >= 2
+			and _ending_status == &"READY"
+		),
+		"blank_label_text": str(
+			_ending_state.get("blank_label_text", "")
+		),
 	}
 
 
@@ -684,6 +1064,60 @@ func _complete_failure_record_save(saved: bool) -> bool:
 	return saved
 
 
+func _save_ending_update(
+	update: Dictionary,
+	operation: StringName,
+	message: String
+) -> bool:
+	_pending_ending_operation = operation
+	_locked = true
+	_ending_status = &"SAVING"
+	_ending_message = message
+	_rebuild_and_publish()
+	var saved: bool = await SaveService.update_chapter_state(
+		{"ending_state": update}
+	)
+	return _complete_ending_save(saved)
+
+
+func _complete_ending_save(saved: bool) -> bool:
+	var completed_operation := _pending_ending_operation
+	_locked = false
+	if saved:
+		_ending_state = SaveService.ending_state()
+		_ending_status = &"READY"
+		_ending_message = ""
+		_pending_ending_operation = &""
+	else:
+		_ending_status = &"ERROR"
+		_ending_message = (
+			"结局状态尚未保存：%s"
+			% SaveService.last_error_message
+		)
+	_rebuild_and_publish()
+	if not saved:
+		return false
+	if completed_operation == &"CLOSE_BOOK":
+		_lock_navigation()
+		navigation_requested.emit(
+			&"main_menu",
+			{"replace": true, "source": &"ending"}
+		)
+	elif completed_operation == &"NEW_GAME_PLUS":
+		_lock_navigation()
+		navigation_requested.emit(
+			&"home",
+			{
+				"replace": true,
+				"new_game_plus_started": true,
+				"run_number": EndingState.run_number(
+					_ending_state
+				),
+			}
+		)
+	return true
+
+
 func _rebuild_and_publish() -> void:
 	if _framework != null and _chapter != null:
 		_chapter_view = _build_chapter_view()
@@ -719,6 +1153,11 @@ func _set_error(errors_value: Variant) -> void:
 	_failure_record_status = &"READY"
 	_failure_record_message = ""
 	_pending_failure_operation = &""
+	_ending_flow = null
+	_ending_state = EndingState.empty_state()
+	_ending_status = &"READY"
+	_ending_message = ""
+	_pending_ending_operation = &""
 	_chapter_view.clear()
 	_state = &"ERROR"
 	_locked = false

@@ -10,7 +10,7 @@
 - [x] N01 源内容追踪：19 条唯一映射、跨表一致性校验及剧情页开发模式来源标签。
 - [x] N02 序章数据化：15 个 P00 节点、三种等价朗读、两下敲击、阅读许可、现实线索、白书问答与 C01 安全转场。
 - [x] N03 第一章纵向切片：11 个 C01 剧情节点、四个通用行动项、三阶段「あ」战、姓名框、圆糖与火堆。
-- [x] N04 章节状态与安全存档：当前 schema v3 分离剧情、选择、学习、关系、失败记录和安全检查点，支持 v1/v2 迁移与安全恢复。
+- [x] N04 章节状态与安全存档：当前 schema v4 分离剧情、选择、学习、关系、失败记录、结局状态和安全检查点，支持 v1/v2/v3 迁移与安全恢复。
 - [x] N05 角色档案与关系事件：13 人数据档案、独立关系事件、边界零扣减、C01 圆糖分支与独立持久化。
 - [x] N06 关键物品与众声录：36 件不可交易物品档案、来源规则、关联场景和首页众声录入口。
 - [x] N07 地点与章节地图：16 个地点、19 章双向关联、16 个占位 PackedScene、多入口地图与完整导航。
@@ -21,8 +21,8 @@
 - [x] N12 等待与同意交互：C07 十次吸气/呼气、催促归零、P00 请求许可、有效拒绝、无倒计时与 C07 框架真实入口。
 - [x] N13 完全静音模式：C11 关闭文字与标准音，以四种角色图形和触觉节奏完成同伴辨认。
 - [x] N14 众声篇章节框架：C12–C16/E00 共 6 个独立 PackedScene、浊音数据、C11 跨篇导航及白钟五类删除状态骨架。
-- [x] N15 失败记录系统：五件正史记录、永久单调保存、schema v3、写入错误重试及 C16 完整读取。
-- [ ] N16 结局与二周目。
+- [x] N15 失败记录系统：五件正史记录、永久单调保存、当前 schema v4、写入错误重试及 C16 完整读取。
+- [x] N16 结局与二周目：众声录改名、空白标签、无倒计时尾声、19 章回看、自由复习和学习掌握继承。
 - [ ] N17 自动测试。
 
 ## V6.0 实施状态
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N15 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–E00 的章节框架、学习配置、遭遇流程和白钟删除状态，永久保存五件失败记录供 C16 读取，并使用多模态表达、无倒计时等待/同意及 C11 完全静音接口。
+- [x] V7.0 N00–N16 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–E00 的章节框架、学习配置、遭遇流程和白钟删除状态，永久保存五件失败记录供 C16 读取，并完成众声录、空白标签、章节回看、自由复习与保留学习掌握的二周目。
 
 ## 验收口径
 
@@ -85,7 +85,7 @@
 - 失败记录：C04、C08、C10B、C14 保存失败计划、错误歌词、零分笑话、画反地图和失败照片；五件齐全后 C16 才能按原貌读取。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
-- 持久化：`SaveService` 使用 `user://shion_save.json`；schema v3 分离剧情位置、选择旗标、学习进度、关系状态、失败记录和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1/v2 并在主文件损坏时自动恢复。
+- 持久化：`SaveService` 使用 `user://shion_save.json`；schema v4 分离剧情位置、选择旗标、学习进度、关系状态、失败记录、结局元进度和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1/v2/v3 并在主文件损坏时自动恢复。
 - 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、普通重复和未知请求不会修改已提交状态，只有 Controller 验证并显式授权的章节框架可用新 Payload 替换同一路由。
 - 视觉基线：`tests/snapshots/` 中保存 12 张 1920×1080 实际运行快照。
 - 输入修复：透明通用覆盖层不再拦截底层控件；行动卡片的展示子节点不再吞掉卡片点击、长按或拖放。
@@ -116,7 +116,7 @@
 - `tests/n01_source_traceability_test.tscn`：`N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
 - `tests/n02_prologue_story_test.tscn`：`N02_PROLOGUE_STORY_OK: 15 nodes, complete P00 interaction flow`。
 - `tests/n03_chapter_one_slice_test.tscn`：`N03_CHAPTER_ONE_SLICE_OK: 11 story nodes, 3 battle phases, name frame and campfire`。
-- `tests/n04_chapter_state_save_test.tscn`：`N04_CHAPTER_STATE_SAVE_OK: schema v3, separated state, safe resume, migration`，覆盖独立状态更新、非法安全路由拒绝、真实继续恢复和 v1 迁移回写。
+- `tests/n04_chapter_state_save_test.tscn`：`N04_CHAPTER_STATE_SAVE_OK: schema v4, separated state, safe resume, migration`，覆盖独立状态更新、非法安全路由拒绝、真实继续恢复和 v1 迁移回写。
 - `tests/n05_character_relationship_test.tscn`：`N05_CHARACTER_RELATIONSHIP_OK: 13 profiles, protected boundaries, persisted events`，覆盖 13 人档案、真实文本渲染、四类边界零扣减、事件幂等、C01 分支和真实存档。
 - `tests/n06_key_items_codex_test.tscn`：`N06_KEY_ITEMS_CODEX_OK: 36 non-tradable items with related scenes`，覆盖 36 件物品、来源解析、关联场景、不可交易规则和众声录真实文本。
 - `tests/n07_location_chapter_map_test.tscn`：`N07_LOCATION_CHAPTER_MAP_OK: 16 locations, 19 chapters, 16 scenes`，覆盖地点/章节双向关联、16 个 PackedScene、多入口地图、Controller 拒绝非法入口与真实文本渲染。
@@ -127,7 +127,8 @@
 - `tests/n12_wait_consent_interaction_test.tscn`：`N12_WAIT_CONSENT_OK: 10 breaths, valid refusal, no countdown`，覆盖十次真实呼吸、阶段输入锁、催促归零、许可双有效、无关系扣减、倒计时字段拒绝、错误重试和 C07 真实入口。
 - `tests/n13_complete_silence_mode_test.tscn`：`N13_COMPLETE_SILENCE_OK: 4 companions, haptic + visual only, C11 entry`，覆盖四种角色特征和触觉节奏、无文字/无标准音节点、错误重播、输入锁、唯一完成、非法数据拒绝与 C11 真实入口。
 - `tests/n14_voiced_chapter_framework_test.tscn`：`N14_VOICED_CHAPTER_FRAMEWORK_OK: 6 scenes, voiced data, deletion state`，覆盖六个 PackedScene、浊音映射、C11 跨篇导航、19 条目录、五类删除状态、非法恢复/字段拒绝与真实 Label 渲染。
-- `tests/n15_failure_record_system_test.tscn`：`N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v3`，覆盖五条正史映射、永久不可交易状态、v2→v3 迁移、真实磁盘写入/重试、C16 完整读取和真实控件渲染。
+- `tests/n15_failure_record_system_test.tscn`：`N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v4`，覆盖五条正史映射、永久不可交易状态、v2→v4 迁移、真实磁盘写入/重试、C16 完整读取和真实控件渲染。
+- `tests/n16_ending_new_game_plus_test.tscn`：`N16_ENDING_NEW_GAME_PLUS_OK: codex, blank label, replay, mastery preserved`，覆盖结局数据拒绝、schema v3→v4、C16 写入故障重试、E00 无倒计时等待、三个解锁、二周目继承及真实控件。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -184,3 +185,17 @@
 - `game-developer` 技能的数据驱动、状态机、Command 输入锁和 Observer Signal 原则用于 N15。
 - 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N15。
 - 下一项严格按计划进入 N16 结局与二周目。
+
+## V7.0 N16 结局与二周目
+
+- 新增 `EndingFlowData`、`EndingState`、Loader 和独立 JSON，将 C16/E00、五件失败记录、众声录、空白标签及给下次来的糖建立严格引用。
+- C16 必须先读取完整五件失败记录，才能交还空白标签、把白书改名为众声录并开放 E00；保存期间锁定输入，故障后可重试。
+- E00 的双向门等待没有倒计时；最终按钮严格显示“暂时合上书”，成功后永久解锁章节回看、自由复习和二周目。
+- 章节回看复用 P00–E00 共 19 章的现有目录；普通目录会在 C16 完成前锁定 E00，回看模式由结局存档授权。
+- 存档升级为 schema v4。二周目回到 P00 并清空本周目选择，但逐字段保留学习掌握、永久关系、五件失败记录和结局解锁。
+- 二周目 C16 可保存玩家自定义空白标签，标签与学习答案完全分离；第三周目和提前标签写入均由状态机拒绝。
+- `V7_N00_N16_SUITE_OK: 17 tests`、N16 专项、N04/N06/C08/N08/N14/N15/C10 相关回归、APP/C18 136 步和 `HEADLESS_SUITE_OK: 22 tests` 全部通过。
+- 完整流程继续验证首战前两回合敌人存活时不会结算，第三回合生命归零后才进入结果页。
+- `game-developer` 技能的数据驱动、单调状态机、Command 输入锁和 Observer Signal 原则用于 N16。
+- 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N16。
+- 下一项严格按计划进入 N17 自动测试。

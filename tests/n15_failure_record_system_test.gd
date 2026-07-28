@@ -197,9 +197,13 @@ func _check_state_and_schema_migration() -> void:
 	}
 	var migrated := ChapterSaveState.normalize_snapshot(schema_v2)
 	_expect(
-		int(migrated.get("_schema_version", 0)) == 3
+		int(migrated.get("_schema_version", 0)) == 4
 		and not migrated.get(
 			"failure_record_state",
+			{}
+		).is_empty()
+		and not migrated.get(
+			"ending_state",
 			{}
 		).is_empty()
 		and int(
@@ -208,7 +212,7 @@ func _check_state_and_schema_migration() -> void:
 				{}
 			).get("learned_count", 0)
 		) == 9,
-		"schema v2 没有迁移为空记录的 schema v3 或学习进度丢失"
+		"schema v2 没有迁移为空记录的 schema v4 或学习进度丢失"
 	)
 
 
@@ -480,7 +484,7 @@ func _finish() -> void:
 	if failures.is_empty():
 		print(
 			"N15_FAILURE_RECORD_SYSTEM_OK: "
-			+ "5 permanent records, C16 read, schema v3"
+			+ "5 permanent records, C16 read, schema v4"
 		)
 		get_tree().quit(0)
 		return

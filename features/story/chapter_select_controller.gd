@@ -12,6 +12,8 @@ var current_view_model: ChapterSelectViewModel
 var _selected_index: int = 0
 var _save_progress: int = 34
 var _locked: bool = false
+var _replay_mode: bool = false
+var _ending_state: Dictionary = EndingState.empty_state()
 var _chapters: Array[Dictionary] = []
 var _loader := ChapterFrameworkLoader.new()
 var _voiced_loader := VoicedChapterFrameworkLoader.new()
@@ -19,7 +21,9 @@ var _voiced_loader := VoicedChapterFrameworkLoader.new()
 
 func _init(
 	save_summary: Dictionary = {},
-	initial_index: int = 0
+	initial_index: int = 0,
+	replay_mode_requested: bool = false,
+	ending_state_value: Dictionary = {}
 ) -> void:
 	var progress_value := float(
 		save_summary.get("progress", 34.0)
@@ -30,6 +34,15 @@ func _init(
 		int(round(progress_value)),
 		0,
 		100
+	)
+	var normalized_ending := EndingState.normalize(
+		ending_state_value
+	)
+	if not normalized_ending.is_empty():
+		_ending_state = normalized_ending
+	_replay_mode = (
+		replay_mode_requested
+		and EndingState.epilogue_complete(_ending_state)
 	)
 	_chapters = _load_chapter_entries()
 	_selected_index = clampi(
@@ -83,6 +96,7 @@ func request_enter_selected() -> void:
 		),
 		"chapter_index": _selected_index,
 		"narrative_index": 0,
+		"chapter_replay": _replay_mode,
 	}
 	if route == &"seion_chapter":
 		var scene_path := str(
@@ -113,10 +127,18 @@ func request_help() -> void:
 		overlay_requested.emit(
 			&"help",
 			{
-				"title": "主线章节目录",
+				"title": (
+					"章节回看"
+					if _replay_mode
+					else "主线章节目录"
+				),
 				"body": (
-					"P00 与 C01 已可游玩；C02–E00 "
-					+ "可进入数据驱动的章节框架预览。"
+					"结局已完成，可按原始章节顺序回看 P00–E00。"
+					if _replay_mode
+					else (
+						"P00 与 C01 已可游玩；C02–E00 "
+						+ "可进入数据驱动的章节框架预览。"
+					)
 				),
 			}
 		)
@@ -180,6 +202,11 @@ func _entry_dictionary(
 	framework: ChapterFrameworkData
 ) -> Dictionary:
 	var is_framework := framework != null
+	var epilogue_locked := (
+		chapter.chapter_id == &"E00"
+		and not EndingState.c16_complete(_ending_state)
+		and not _replay_mode
+	)
 	var learning_unit := (
 		chapter.learning_units[0] as LearningUnitData
 	)
@@ -191,10 +218,14 @@ func _entry_dictionary(
 		"index_label": str(chapter.chapter_id),
 		"title": chapter.source_chapter,
 		"status": (
-			&"framework" if is_framework else &"playable"
+			&"replay"
+			if _replay_mode
+			else (&"framework" if is_framework else &"playable")
 		),
 		"status_text": (
-			"框架预览" if is_framework else "可游玩"
+			"章节回看"
+			if _replay_mode
+			else ("框架预览" if is_framework else "可游玩")
 		),
 		"progress": progress,
 		"description": chapter.core,
@@ -215,8 +246,12 @@ func _entry_dictionary(
 		"reward": " · ".join(
 			PackedStringArray(chapter.rewards)
 		),
-		"unlocked": true,
-		"lock_reason": "",
+		"unlocked": not epilogue_locked,
+		"lock_reason": (
+			"先在 C16 完成第二种答案。"
+			if epilogue_locked
+			else ""
+		),
 		"route": (
 			&"seion_chapter"
 			if is_framework
@@ -277,7 +312,8 @@ func _build_view_model() -> ChapterSelectViewModel:
 	return ChapterSelectViewModel.new(
 		_chapters,
 		_selected_index,
-		_locked
+		_locked,
+		_replay_mode
 	)
 
 

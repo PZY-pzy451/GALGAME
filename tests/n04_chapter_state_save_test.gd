@@ -10,13 +10,13 @@ var app: Control
 
 func _ready() -> void:
 	_cleanup_all()
-	await _check_schema_v3_state_separation()
+	await _check_schema_v4_state_separation()
 	await _check_safe_resume_navigation()
 	await _check_schema_v1_migration()
 	await _finish()
 
 
-func _check_schema_v3_state_separation() -> void:
+func _check_schema_v4_state_separation() -> void:
 	_expect(
 		SaveService.configure_storage_path(STATE_SAVE_PATH),
 		"N04 无法配置隔离存档路径"
@@ -25,20 +25,21 @@ func _check_schema_v3_state_separation() -> void:
 	_expect(await SaveService.new_game(), "N04 新旅途存档失败")
 	var initial := SaveService.data.duplicate(true)
 	_expect(
-		int(initial.get("_schema_version", 0)) == 3,
-		"新旅途没有写入 schema v3"
+		int(initial.get("_schema_version", 0)) == 4,
+		"新旅途没有写入 schema v4"
 	)
 	for required_key: String in [
 		"story_progress",
 		"choice_flags",
 		"learning_progress",
 		"failure_record_state",
+		"ending_state",
 		"safe_checkpoint",
 		"display_summary",
 	]:
 		_expect(
 			initial.has(required_key),
-			"schema v3 缺少独立区块：%s" % required_key
+			"schema v4 缺少独立区块：%s" % required_key
 		)
 	for removed_key: String in [
 		"chapter",
@@ -49,7 +50,7 @@ func _check_schema_v3_state_separation() -> void:
 	]:
 		_expect(
 			not initial.has(removed_key),
-			"schema v3 仍保存旧扁平字段：%s" % removed_key
+			"schema v4 仍保存旧扁平字段：%s" % removed_key
 		)
 
 	var p00_update := {
@@ -267,8 +268,8 @@ func _check_schema_v1_migration() -> void:
 	_write_json(LEGACY_SAVE_PATH, legacy)
 	_expect(SaveService.load_save(), "schema v1 存档迁移读取失败")
 	_expect(
-		int(SaveService.data.get("_schema_version", 0)) == 3,
-		"schema v1 没有迁移为运行时 schema v3"
+		int(SaveService.data.get("_schema_version", 0)) == 4,
+		"schema v1 没有迁移为运行时 schema v4"
 	)
 	_expect(
 		SaveService.story_progress().get("node_id", "")
@@ -293,11 +294,11 @@ func _check_schema_v1_migration() -> void:
 	)
 	_expect(
 		await SaveService.write_save(),
-		"迁移后的 schema v3 回写失败"
+		"迁移后的 schema v4 回写失败"
 	)
 	var rewritten := _read_json(LEGACY_SAVE_PATH)
 	_expect(
-		int(rewritten.get("_schema_version", 0)) == 3
+		int(rewritten.get("_schema_version", 0)) == 4
 		and rewritten.has("story_progress")
 		and not rewritten.has("safe_node"),
 		"迁移回写仍包含旧扁平 schema"
@@ -396,7 +397,7 @@ func _finish() -> void:
 	if failures.is_empty():
 		print(
 			"N04_CHAPTER_STATE_SAVE_OK: "
-			+ "schema v3, separated state, safe resume, migration"
+			+ "schema v4, separated state, safe resume, migration"
 		)
 		get_tree().quit(0)
 		return

@@ -73,6 +73,30 @@ func _build(root: Control) -> void:
 	view.failure_record_retry_requested.connect(
 		controller.retry_failure_record_save
 	)
+	view.ending_complete_c16_requested.connect(
+		controller.request_complete_c16_ending
+	)
+	view.ending_wait_requested.connect(
+		controller.request_wait_at_final_light
+	)
+	view.ending_close_book_requested.connect(
+		controller.request_close_book
+	)
+	view.ending_chapter_replay_requested.connect(
+		controller.request_chapter_replay
+	)
+	view.ending_free_review_requested.connect(
+		controller.request_free_review
+	)
+	view.ending_new_game_plus_requested.connect(
+		controller.request_new_game_plus
+	)
+	view.ending_blank_label_submitted.connect(
+		controller.request_save_blank_label
+	)
+	view.ending_retry_requested.connect(
+		controller.retry_ending_save
+	)
 	controller.silent_mode_requested.connect(
 		_on_silent_mode_requested
 	)

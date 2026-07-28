@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ChapterSaveState
 
-const SCHEMA_VERSION: int = 3
+const SCHEMA_VERSION: int = 4
 const DEFAULT_CHAPTER_ID: StringName = &"P00"
 const DEFAULT_STORY_NODE_ID: StringName = &"P00_MIRROR_BREATHING"
 const ALLOWED_SAFE_ROUTES: Array[StringName] = [
@@ -25,6 +25,7 @@ static func new_game_snapshot() -> Dictionary:
 		},
 		"relationship_state": RelationshipState.empty_state(),
 		"failure_record_state": FailureRecordState.empty_state(),
+		"ending_state": EndingState.empty_state(),
 		"safe_checkpoint": {
 			"route": "home",
 			"chapter_id": str(DEFAULT_CHAPTER_ID),
@@ -38,6 +39,45 @@ static func new_game_snapshot() -> Dictionary:
 			"updated_at": "刚刚",
 		},
 	}
+
+
+static func new_game_plus_snapshot(snapshot: Dictionary) -> Dictionary:
+	var current := normalize_snapshot(snapshot)
+	if current.is_empty():
+		return {}
+	var ending := EndingState.normalize(
+		current.get("ending_state", {})
+	)
+	if (
+		ending.is_empty()
+		or not EndingState.epilogue_complete(ending)
+		or not bool(
+			ending.get("new_game_plus_unlocked", false)
+		)
+	):
+		return {}
+	var advanced_ending := EndingState.merge(
+		ending,
+		{
+			"run_number": (
+				EndingState.run_number(ending) + 1
+			),
+		}
+	)
+	if advanced_ending.is_empty():
+		return {}
+	var result := new_game_snapshot()
+	for preserved_key: StringName in [
+		&"learning_progress",
+		&"relationship_state",
+		&"failure_record_state",
+	]:
+		result[preserved_key] = current.get(
+			preserved_key,
+			{}
+		).duplicate(true)
+	result["ending_state"] = advanced_ending
+	return normalize_snapshot(result)
 
 
 static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
@@ -67,8 +107,15 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		candidate["failure_record_state"] = (
 			FailureRecordState.empty_state()
 		)
+		candidate["ending_state"] = EndingState.empty_state()
 		candidate["_schema_version"] = SCHEMA_VERSION
-	elif not candidate.has("failure_record_state"):
+	elif version == 3:
+		candidate["ending_state"] = EndingState.empty_state()
+		candidate["_schema_version"] = SCHEMA_VERSION
+	elif (
+		not candidate.has("failure_record_state")
+		or not candidate.has("ending_state")
+	):
 		return {}
 
 	var story := _normalize_story_progress(
@@ -88,6 +135,9 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 	)
 	var failure_records := FailureRecordState.normalize(
 		candidate.get("failure_record_state", {})
+	)
+	var ending := EndingState.normalize(
+		candidate.get("ending_state", {})
 	)
 	var checkpoint := _normalize_safe_checkpoint(
 		candidate.get("safe_checkpoint", {})
@@ -109,6 +159,7 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		or learning.is_empty()
 		or relationships.is_empty()
 		or failure_records.is_empty()
+		or ending.is_empty()
 		or checkpoint.is_empty()
 		or display.is_empty()
 	):
@@ -120,6 +171,7 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		"learning_progress": learning,
 		"relationship_state": relationships,
 		"failure_record_state": failure_records,
+		"ending_state": ending,
 		"safe_checkpoint": checkpoint,
 		"display_summary": display,
 	}
@@ -210,6 +262,18 @@ static func apply_update(
 		if failure_records.is_empty():
 			return {}
 		candidate["failure_record_state"] = failure_records
+
+	if update.has("ending_state"):
+		var ending := EndingState.merge(
+			candidate.get(
+				"ending_state",
+				EndingState.empty_state()
+			),
+			update.get("ending_state")
+		)
+		if ending.is_empty():
+			return {}
+		candidate["ending_state"] = ending
 
 	if update.has("safe_checkpoint"):
 		var checkpoint_value: Variant = update.get(
@@ -430,6 +494,18 @@ static func failure_record_state(snapshot: Dictionary) -> Dictionary:
 	)
 
 
+static func ending_state(snapshot: Dictionary) -> Dictionary:
+	var normalized := normalize_snapshot(snapshot)
+	return (
+		normalized.get(
+			"ending_state",
+			EndingState.empty_state()
+		).duplicate(true)
+		if not normalized.is_empty()
+		else {}
+	)
+
+
 static func safe_checkpoint(snapshot: Dictionary) -> Dictionary:
 	var normalized := normalize_snapshot(snapshot)
 	return (
@@ -527,6 +603,7 @@ static func _migrate_legacy_snapshot(snapshot: Dictionary) -> Dictionary:
 		},
 		"relationship_state": RelationshipState.empty_state(),
 		"failure_record_state": FailureRecordState.empty_state(),
+		"ending_state": EndingState.empty_state(),
 		"safe_checkpoint": {
 			"route": str(route),
 			"chapter_id": str(chapter_id),

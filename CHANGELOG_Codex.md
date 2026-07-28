@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N16 — V7.0 结局与二周目（2026-07-28）
+
+- 新增静态类型 `EndingFlowData`、`EndingState`、`EndingFlowLoader` 与独立 JSON，严格关联 C16、E00、五件失败记录及三件结局物品。
+- `EndingState` 使用单调状态机保存众声录改名、空白标签、最终等待、尾声完成和三个永久解锁；未知字段、倒计时、提前解锁与回退状态均被拒绝。
+- `ChapterSaveState` 升级到 schema v4，并新增二周目快照命令；只重建剧情运行区块，完整复制学习、关系、失败记录和结局元进度。
+- 共用章节框架新增真实 C16/E00 控件、异步输入锁、错误重试、合书导航、回看/复习/二周目入口与二周目标签输入；View 只渲染 ViewModel 并发 Signal。
+- 章节目录新增受存档验证的回看模式，复用全部 19 章入口；普通模式下 E00 会在 C16 完成以前保持锁定。
+- 战斗对象仍统一为 `ActionItemViewModel`，没有新增卡牌、抽取、交易、支付、排行、评级或后端。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N16_SUITE_OK: 17 tests`。
+- `N16_ENDING_NEW_GAME_PLUS_OK: codex, blank label, replay, mastery preserved`。
+- N04、N06、C08、N08、N14、N15、C10 相关回归全部通过。
+- `APP_FULL_FLOW_OK: 136 verified steps`，包含首战三回合胜利门禁。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N15 — V7.0 失败记录系统（2026-07-28）
 
 - 新增静态类型 `FailureRecordData`、`FailureRecordState`、`FailureRecordLoader` 与独立 JSON，严格建模五件永久失败记录。

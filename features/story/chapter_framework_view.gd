@@ -10,6 +10,14 @@ signal silent_mode_requested
 signal failure_record_save_requested(record_id: StringName)
 signal failure_records_read_requested
 signal failure_record_retry_requested
+signal ending_complete_c16_requested
+signal ending_wait_requested
+signal ending_close_book_requested
+signal ending_chapter_replay_requested
+signal ending_free_review_requested
+signal ending_new_game_plus_requested
+signal ending_blank_label_submitted(label: String)
+signal ending_retry_requested
 
 var current_view_model := ChapterFrameworkViewModel.new()
 var back_button: V6Button
@@ -37,6 +45,18 @@ var failure_record_list: VBoxContainer
 var failure_record_buttons: Dictionary = {}
 var failure_record_read_button: V6Button
 var failure_record_retry_button: V6Button
+var ending_panel: PanelContainer
+var ending_status_label: Label
+var ending_complete_c16_button: V6Button
+var ending_wait_button: V6Button
+var ending_close_book_button: V6Button
+var ending_replay_button: V6Button
+var ending_review_button: V6Button
+var ending_new_game_plus_button: V6Button
+var ending_blank_label_row: HBoxContainer
+var ending_blank_label_input: LineEdit
+var ending_blank_label_button: V6Button
+var ending_retry_button: V6Button
 var mock_state_label: Label
 var acceptance_label: Label
 var input_lock: Control
@@ -260,6 +280,7 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 			" / ".join(target_parts),
 		]
 	_apply_failure_record_state(chapter, view_model.input_locked)
+	_apply_ending_state(chapter, view_model.input_locked)
 	mock_state_label.text = (
 		"FRAMEWORK MOCK · %s\n"
 		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s · 静音 %s · 众声 %s"
@@ -302,7 +323,18 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 		view_model.input_locked or previous_id == &""
 	)
 	next_button.disabled = (
-		view_model.input_locked or next_id == &""
+		view_model.input_locked
+		or next_id == &""
+		or (
+			chapter_id == &"C16"
+			and bool(chapter.get("ending_configured", false))
+			and not bool(
+				chapter.get(
+					"ending_c16_complete",
+					false
+				)
+			)
+		)
 	)
 	back_button.disabled = view_model.input_locked
 	catalog_button.disabled = view_model.input_locked
@@ -335,11 +367,24 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 		or chapter.get("failure_record_status", &"READY")
 		!= &"ERROR"
 	)
+	_apply_ending_input_lock(chapter, view_model.input_locked)
 	input_lock.visible = view_model.input_locked
 
 
 func focus_default() -> void:
-	if next_button != null and not next_button.disabled:
+	if (
+		ending_complete_c16_button != null
+		and ending_complete_c16_button.visible
+		and not ending_complete_c16_button.disabled
+	):
+		ending_complete_c16_button.grab_focus()
+	elif (
+		ending_close_book_button != null
+		and ending_close_book_button.visible
+		and not ending_close_book_button.disabled
+	):
+		ending_close_book_button.grab_focus()
+	elif next_button != null and not next_button.disabled:
 		next_button.grab_focus()
 	elif catalog_button != null and not catalog_button.disabled:
 		catalog_button.grab_focus()
@@ -581,6 +626,141 @@ func _build_view() -> void:
 	)
 	failure_record_panel.name = "FrameworkFailureRecordPanel"
 	content.add_child(failure_record_panel)
+	var ending_content := UIFactory.vbox(DesignTokens.SPACE_XS)
+	ending_content.name = "FrameworkEndingContent"
+	ending_status_label = _content_label(
+		"FrameworkEndingStatusLabel",
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.TEXT_SECONDARY,
+		76.0
+	)
+	ending_content.add_child(ending_status_label)
+	ending_complete_c16_button = V6Button.new()
+	ending_complete_c16_button.name = (
+		"FrameworkCompleteC16EndingButton"
+	)
+	ending_complete_c16_button.visual_style = (
+		V6Button.VisualStyle.PRIMARY
+	)
+	ending_complete_c16_button.custom_minimum_size.y = 64.0
+	ending_complete_c16_button.pressed.connect(
+		func() -> void: ending_complete_c16_requested.emit()
+	)
+	ending_content.add_child(ending_complete_c16_button)
+	ending_blank_label_row = UIFactory.hbox(
+		DesignTokens.SPACE_S
+	)
+	ending_blank_label_row.name = "FrameworkBlankLabelRow"
+	ending_blank_label_input = LineEdit.new()
+	ending_blank_label_input.name = "FrameworkBlankLabelInput"
+	ending_blank_label_input.placeholder_text = "空白标签"
+	ending_blank_label_input.max_length = EndingState.MAX_LABEL_LENGTH
+	ending_blank_label_input.custom_minimum_size = Vector2(
+		780.0,
+		64.0
+	)
+	ending_blank_label_input.size_flags_horizontal = (
+		Control.SIZE_EXPAND_FILL
+	)
+	ending_blank_label_input.text_changed.connect(
+		_on_blank_label_text_changed
+	)
+	ending_blank_label_row.add_child(
+		ending_blank_label_input
+	)
+	ending_blank_label_button = V6Button.new()
+	ending_blank_label_button.name = (
+		"FrameworkSaveBlankLabelButton"
+	)
+	ending_blank_label_button.visual_style = (
+		V6Button.VisualStyle.SECONDARY
+	)
+	ending_blank_label_button.custom_minimum_size = Vector2(
+		320.0,
+		64.0
+	)
+	ending_blank_label_button.pressed.connect(
+		func() -> void:
+			ending_blank_label_submitted.emit(
+				ending_blank_label_input.text
+			)
+	)
+	ending_blank_label_row.add_child(
+		ending_blank_label_button
+	)
+	ending_content.add_child(ending_blank_label_row)
+	var epilogue_actions := UIFactory.hbox(
+		DesignTokens.SPACE_S
+	)
+	epilogue_actions.name = "FrameworkEpilogueActions"
+	ending_wait_button = V6Button.new()
+	ending_wait_button.name = "FrameworkEndingWaitButton"
+	ending_wait_button.visual_style = (
+		V6Button.VisualStyle.SECONDARY
+	)
+	ending_wait_button.custom_minimum_size = Vector2(
+		520.0,
+		64.0
+	)
+	ending_wait_button.pressed.connect(
+		func() -> void: ending_wait_requested.emit()
+	)
+	epilogue_actions.add_child(ending_wait_button)
+	ending_close_book_button = V6Button.new()
+	ending_close_book_button.name = (
+		"FrameworkCloseBookButton"
+	)
+	ending_close_book_button.visual_style = (
+		V6Button.VisualStyle.PRIMARY
+	)
+	ending_close_book_button.custom_minimum_size = Vector2(
+		520.0,
+		64.0
+	)
+	ending_close_book_button.pressed.connect(
+		func() -> void: ending_close_book_requested.emit()
+	)
+	epilogue_actions.add_child(ending_close_book_button)
+	ending_content.add_child(epilogue_actions)
+	var unlocked_actions := UIFactory.hbox(
+		DesignTokens.SPACE_S
+	)
+	unlocked_actions.name = "FrameworkEndingUnlockedActions"
+	ending_replay_button = _ending_action_button(
+		"FrameworkChapterReplayButton",
+		ending_chapter_replay_requested
+	)
+	unlocked_actions.add_child(ending_replay_button)
+	ending_review_button = _ending_action_button(
+		"FrameworkFreeReviewButton",
+		ending_free_review_requested
+	)
+	unlocked_actions.add_child(ending_review_button)
+	ending_new_game_plus_button = _ending_action_button(
+		"FrameworkNewGamePlusButton",
+		ending_new_game_plus_requested
+	)
+	ending_new_game_plus_button.visual_style = (
+		V6Button.VisualStyle.PRIMARY
+	)
+	unlocked_actions.add_child(
+		ending_new_game_plus_button
+	)
+	ending_content.add_child(unlocked_actions)
+	ending_retry_button = V6Button.new()
+	ending_retry_button.name = "FrameworkRetryEndingButton"
+	ending_retry_button.text = "重试保存结局状态"
+	ending_retry_button.visual_style = (
+		V6Button.VisualStyle.SECONDARY
+	)
+	ending_retry_button.custom_minimum_size.y = 64.0
+	ending_retry_button.pressed.connect(
+		func() -> void: ending_retry_requested.emit()
+	)
+	ending_content.add_child(ending_retry_button)
+	ending_panel = _section_panel(ending_content)
+	ending_panel.name = "FrameworkEndingPanel"
+	content.add_child(ending_panel)
 	mock_state_label = _content_label(
 		"FrameworkMockStateLabel",
 		DesignTokens.FONT_CAPTION,
@@ -732,6 +912,223 @@ func _apply_failure_record_state(
 	)
 
 
+func _apply_ending_state(
+	chapter: Dictionary,
+	input_locked_value: bool
+) -> void:
+	var configured := bool(
+		chapter.get("ending_configured", false)
+	)
+	ending_panel.visible = configured
+	if not configured:
+		return
+	var flow_value: Variant = chapter.get("ending_flow", {})
+	var flow: Dictionary = (
+		flow_value as Dictionary
+		if flow_value is Dictionary
+		else {}
+	)
+	var chapter_id := StringName(chapter.get("id", &""))
+	var c16_mode := chapter_id == &"C16"
+	var epilogue_mode := chapter_id == &"E00"
+	var c16_complete := bool(
+		chapter.get("ending_c16_complete", false)
+	)
+	var epilogue_complete := bool(
+		chapter.get("ending_epilogue_complete", false)
+	)
+	var run_number := int(
+		chapter.get("ending_run_number", 1)
+	)
+	ending_status_label.text = (
+		"结局与二周目 · 第 %d 周目 · %s\n%s"
+		% [
+			run_number,
+			"众声录" if c16_complete else "白书",
+			chapter.get("ending_message", ""),
+		]
+	)
+	ending_complete_c16_button.visible = c16_mode
+	ending_complete_c16_button.text = str(
+		flow.get(
+			"c16_action_label",
+			"交还空白标签并将白书改名"
+		)
+	)
+	ending_complete_c16_button.disabled = (
+		input_locked_value
+		or not bool(
+			chapter.get(
+				"ending_can_complete_c16",
+				false
+			)
+		)
+	)
+	var blank_label_visible := (
+		c16_mode and c16_complete and run_number >= 2
+	)
+	ending_blank_label_row.visible = blank_label_visible
+	ending_blank_label_input.max_length = int(
+		flow.get(
+			"custom_label_max_length",
+			EndingState.MAX_LABEL_LENGTH
+		)
+	)
+	ending_blank_label_input.placeholder_text = str(
+		flow.get(
+			"custom_label_prompt",
+			"为空白标签写下名字"
+		)
+	)
+	ending_blank_label_button.text = str(
+		flow.get(
+			"custom_label_submit_label",
+			"保存我的标签"
+		)
+	)
+	if (
+		not ending_blank_label_input.has_focus()
+		and StringName(
+			chapter.get("ending_status", &"READY")
+		) == &"READY"
+	):
+		ending_blank_label_input.text = str(
+			chapter.get("ending_blank_label_text", "")
+		)
+	ending_wait_button.visible = (
+		epilogue_mode and not epilogue_complete
+	)
+	ending_wait_button.text = str(
+		flow.get(
+			"wait_action_label",
+			"在双向门微光旁等待"
+		)
+	)
+	ending_close_book_button.visible = (
+		epilogue_mode and not epilogue_complete
+	)
+	ending_close_book_button.text = str(
+		flow.get("close_book_label", "暂时合上书")
+	)
+	var unlocked_actions_visible := (
+		epilogue_mode and epilogue_complete
+	)
+	ending_replay_button.visible = unlocked_actions_visible
+	ending_review_button.visible = unlocked_actions_visible
+	ending_new_game_plus_button.visible = (
+		unlocked_actions_visible
+	)
+	ending_replay_button.text = str(
+		flow.get("chapter_replay_label", "章节回看")
+	)
+	ending_review_button.text = str(
+		flow.get("free_review_label", "自由复习")
+	)
+	ending_new_game_plus_button.text = str(
+		flow.get("new_game_plus_label", "开始二周目")
+	)
+	var status := StringName(
+		chapter.get("ending_status", &"READY")
+	)
+	ending_retry_button.visible = status == &"ERROR"
+	_apply_ending_input_lock(chapter, input_locked_value)
+
+
+func _apply_ending_input_lock(
+	chapter: Dictionary,
+	input_locked_value: bool
+) -> void:
+	if not bool(chapter.get("ending_configured", false)):
+		return
+	var editable := bool(
+		chapter.get("ending_blank_label_editable", false)
+	)
+	ending_wait_button.disabled = (
+		input_locked_value
+		or not bool(chapter.get("ending_can_wait", false))
+	)
+	ending_close_book_button.disabled = (
+		input_locked_value
+		or not bool(
+			chapter.get("ending_can_close_book", false)
+		)
+	)
+	ending_replay_button.disabled = (
+		input_locked_value
+		or not bool(
+			chapter.get(
+				"ending_chapter_replay_unlocked",
+				false
+			)
+		)
+	)
+	ending_review_button.disabled = (
+		input_locked_value
+		or not bool(
+			chapter.get(
+				"ending_free_review_unlocked",
+				false
+			)
+		)
+	)
+	ending_new_game_plus_button.disabled = (
+		input_locked_value
+		or not bool(
+			chapter.get(
+				"ending_new_game_plus_unlocked",
+				false
+			)
+		)
+	)
+	ending_blank_label_input.editable = (
+		not input_locked_value and editable
+	)
+	ending_blank_label_button.disabled = (
+		input_locked_value
+		or not editable
+		or not _blank_label_text_valid(
+			ending_blank_label_input.text
+		)
+	)
+	ending_retry_button.disabled = (
+		input_locked_value
+		or StringName(
+			chapter.get("ending_status", &"READY")
+		) != &"ERROR"
+	)
+
+
+func _on_blank_label_text_changed(_value: String) -> void:
+	if current_view_model.chapter.is_empty():
+		return
+	_apply_ending_input_lock(
+		current_view_model.chapter,
+		current_view_model.input_locked
+	)
+
+
+func _blank_label_text_valid(value: String) -> bool:
+	var flow_value: Variant = current_view_model.chapter.get(
+		"ending_flow",
+		{}
+	)
+	var flow: Dictionary = (
+		flow_value as Dictionary
+		if flow_value is Dictionary
+		else {}
+	)
+	return EndingState.valid_custom_label(
+		value,
+		int(flow.get("custom_label_min_length", 1)),
+		int(
+			flow.get(
+				"custom_label_max_length",
+				EndingState.MAX_LABEL_LENGTH
+			)
+		)
+	)
+
+
 func _rebuild_failure_record_buttons(
 	entries: Array[Dictionary]
 ) -> void:
@@ -774,6 +1171,21 @@ func _on_failure_record_pressed(
 	record_id: StringName
 ) -> void:
 	failure_record_save_requested.emit(record_id)
+
+
+func _ending_action_button(
+	node_name: String,
+	requested_signal: Signal
+) -> V6Button:
+	var button := V6Button.new()
+	button.name = node_name
+	button.visual_style = V6Button.VisualStyle.SECONDARY
+	button.custom_minimum_size = Vector2(380.0, 64.0)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.pressed.connect(
+		func() -> void: requested_signal.emit()
+	)
+	return button
 
 
 func _content_label(

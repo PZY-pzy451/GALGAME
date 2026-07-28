@@ -102,6 +102,10 @@ func failure_record_state() -> Dictionary:
 	return ChapterSaveState.failure_record_state(data)
 
 
+func ending_state() -> Dictionary:
+	return ChapterSaveState.ending_state(data)
+
+
 func safe_checkpoint() -> Dictionary:
 	return ChapterSaveState.safe_checkpoint(data)
 
@@ -113,6 +117,14 @@ func resume_target() -> Dictionary:
 func new_game() -> bool:
 	var snapshot := ChapterSaveState.new_game_snapshot()
 	return await _save_snapshot(snapshot, &"new_game")
+
+
+func start_new_game_plus() -> bool:
+	var snapshot := ChapterSaveState.new_game_plus_snapshot(data)
+	if snapshot.is_empty():
+		_set_error("二周目状态校验失败，未写入磁盘。")
+		return false
+	return await _save_snapshot(snapshot, &"new_game_plus")
 
 
 func update_chapter_state(update: Dictionary) -> bool:

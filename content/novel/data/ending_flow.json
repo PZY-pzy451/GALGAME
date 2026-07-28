@@ -1,0 +1,63 @@
+{
+  "flow_id": "N16_ENDING",
+  "c16_chapter_id": "C16",
+  "epilogue_chapter_id": "E00",
+  "required_failure_record_ids": [
+    "REC-FAILURE-PLAN",
+    "REC-WRONG-LYRICS",
+    "REC-ZERO-JOKE",
+    "REC-REVERSED-MAP",
+    "REC-FAILED-PHOTO"
+  ],
+  "codex_item_id": "ITM-BOOK",
+  "blank_label_item_id": "ITM-LABEL",
+  "next_visit_item_id": "ITM-CANDY-NEXT",
+  "c16_prompt": "五件失败记录已经贴回钟面。把解释权交还每个说话者，让白书成为众声录。",
+  "c16_action_label": "交还空白标签并将白书改名",
+  "c16_complete_message": "空白标签交还每个说话者，白书改名为众声录。",
+  "epilogue_prompt": "双向门只亮微光。你可以等待、浏览，或暂时合上书。",
+  "wait_action_label": "在双向门微光旁等待",
+  "wait_complete_message": "微光仍在，没有倒计时，也没有替你完成等待。",
+  "close_book_label": "暂时合上书",
+  "close_book_message": "这不是结束；旧图书馆为下一次抵达留下了位置。",
+  "chapter_replay_label": "章节回看",
+  "free_review_label": "自由复习",
+  "new_game_plus_label": "开始二周目",
+  "custom_label_prompt": "为自己的表达写下标签；它不会改变学习答案。",
+  "custom_label_submit_label": "保存我的标签",
+  "custom_label_min_length": 1,
+  "custom_label_max_length": 24,
+  "replay_chapter_ids": [
+    "P00",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10A",
+    "C10B",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "E00"
+  ],
+  "reset_state_keys": [
+    "story_progress",
+    "choice_flags",
+    "safe_checkpoint",
+    "display_summary"
+  ],
+  "preserve_state_keys": [
+    "learning_progress",
+    "relationship_state",
+    "failure_record_state",
+    "ending_state"
+  ]
+}

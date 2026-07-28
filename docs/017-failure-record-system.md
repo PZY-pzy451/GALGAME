@@ -30,14 +30,16 @@ N15 保存五件既有失败记录，并让 C16 在五件全部持久化后按�
 
 ## 持久化
 
-存档升级为 schema v3，新增独立 `failure_record_state`：
+N15 最初将存档升级为 schema v3 并新增独立 `failure_record_state`；N16
+加入结局元进度后，当前存档为 schema v4：
 
 - `saved_record_ids`：已经永久保存的记录；
 - `c16_read_record_ids`：C16 已按原貌读取的五条记录。
 
 状态只能单调增加，不能移除或覆盖既有记录。出售、分解、抽取、删除、消耗、未知 ID 和重复 ID 均会被拒绝。C16 的读取集合只能为空或完整五条，并且只有五条都已保存时才能写入。
 
-旧 schema v1/v2 存档会迁移到 schema v3，并补充空失败记录状态；剧情、选择、学习、关系和安全检查点保持不变。
+旧 schema v1/v2/v3 存档会迁移到当前 schema v4，并补充缺少的失败记录
+或结局状态；剧情、选择、学习、关系和安全检查点保持不变。
 
 ## 交互分层
 
@@ -58,6 +60,6 @@ N15 保存五件既有失败记录，并让 C16 在五件全部持久化后按�
 
 专项标记：
 
-- `N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v3`
+- `N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v4`
 - `V7_N00_N15_SUITE_OK: 16 tests`
 - `HEADLESS_SUITE_OK: 22 tests`

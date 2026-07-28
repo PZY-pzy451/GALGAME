@@ -1,5 +1,26 @@
 # Content Changelog
 
+## N16 — 结局与二周目（2026-07-28）
+
+- C16 现在只有在五件失败记录已按原貌读取后，才能交还空白标签并把白书永久改名为众声录。
+- E00 提供没有倒计时的双向门微光等待；最终按钮严格为“暂时合上书”，完成后开放章节回看、自由复习和二周目。
+- 章节回看复用 P00–E00 共 19 章的既有目录；自由复习复用单词书，不产生评分或修改学习答案。
+- 空白标签在二周目允许玩家写入自己的标签，但标签状态与 `learning_progress` 完全分离。
+- 二周目只重置剧情位置、选择旗标、安全检查点和显示摘要；学习掌握、永久关系、失败记录与结局解锁逐字段保留。
+- 存档升级为 schema v4；旧 schema v3 自动补充空结局状态，v1/v2 仍可沿既有迁移链安全升级。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N16_SUITE_OK: 17 tests`。
+- `N16_ENDING_NEW_GAME_PLUS_OK: codex, blank label, replay, mastery preserved`。
+- `N04_CHAPTER_STATE_SAVE_OK: schema v4, separated state, safe resume, migration`。
+- `N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v4`。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 内容阻塞：无。
+
 ## N15 — 失败记录系统（2026-07-28）
 
 - 新增五件正史失败记录：C04 失败计划、C10B 错误歌词、C14 零分笑话、C08 画反地图和 C14 失败照片。
