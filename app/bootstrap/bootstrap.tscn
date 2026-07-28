@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://be65orc7n5y8v"]
 
-[ext_resource type="Script" path="res://app/bootstrap/bootstrap.gd" id="1"]
+[ext_resource type="Script" uid="uid://bnynlkagsxy1o" path="res://app/bootstrap/bootstrap.gd" id="1"]
 [ext_resource type="PackedScene" path="res://app/shared/common_overlay_layer.tscn" id="2"]
 
-[node name="BootstrapScreen" type="Control"]
+[node name="BootstrapScreen" type="Control" unique_id=480693640]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="ActiveScreenRoot" type="Control" parent="."]
+[node name="ActiveScreenRoot" type="Control" parent="." unique_id=35360120]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,4 +20,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CommonOverlayLayer" parent="." instance=ExtResource("2")]
+[node name="CommonOverlayLayer" parent="." unique_id=2115131455 instance=ExtResource("2")]
