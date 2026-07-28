@@ -24,6 +24,12 @@ var text_submit_button: V6Button
 var sort_row: HBoxContainer
 var sort_buttons: Array[V6Button] = []
 var sort_submit_button: V6Button
+var gesture_grid: GridContainer
+var gesture_buttons: Array[V6Button] = []
+var evidence_grid: GridContainer
+var evidence_buttons: Array[V6Button] = []
+var evidence_state_label: Label
+var evidence_submit_button: V6Button
 var input_lock: Control
 var assist_label: Label
 var submitted: bool = false
@@ -149,6 +155,8 @@ func _build() -> void:
 	_build_selection_input()
 	_build_text_input()
 	_build_sort_input()
+	_build_gesture_input()
+	_build_evidence_input()
 	assist_label = UIFactory.label(
 		"",
 		19,
@@ -234,13 +242,64 @@ func _build_sort_input() -> void:
 	)
 
 
-func reset_question(question: Dictionary = {}) -> void:
-	controller.reset(question)
+func _build_gesture_input() -> void:
+	gesture_grid = GridContainer.new()
+	gesture_grid.name = "GestureAnswerGrid"
+	gesture_grid.columns = 2
+	gesture_grid.add_theme_constant_override(&"h_separation", 16)
+	gesture_grid.add_theme_constant_override(&"v_separation", 14)
+	answer_region.add_child(gesture_grid)
+	UIFactory.full_rect(gesture_grid)
+
+
+func _build_evidence_input() -> void:
+	evidence_grid = GridContainer.new()
+	evidence_grid.name = "EvidenceAnswerGrid"
+	evidence_grid.columns = 3
+	evidence_grid.add_theme_constant_override(&"h_separation", 8)
+	evidence_grid.add_theme_constant_override(&"v_separation", 8)
+	answer_region.add_child(evidence_grid)
+	UIFactory.place(
+		evidence_grid,
+		Vector2.ZERO,
+		Vector2(736.0, 112.0)
+	)
+	evidence_state_label = UIFactory.label(
+		"",
+		DesignTokens.FONT_CAPTION,
+		UIFactory.MINT,
+		&"bold"
+	)
+	evidence_state_label.name = "EvidenceSelectionState"
+	evidence_state_label.vertical_alignment = (
+		VERTICAL_ALIGNMENT_CENTER
+	)
+	answer_region.add_child(evidence_state_label)
+	UIFactory.place(
+		evidence_state_label,
+		Vector2(0.0, 120.0),
+		Vector2(478.0, 46.0)
+	)
+	evidence_submit_button = V6Button.new()
+	evidence_submit_button.name = "SubmitEvidenceAnswerButton"
+	evidence_submit_button.text = "提交证据组合"
+	evidence_submit_button.pressed.connect(controller.submit)
+	answer_region.add_child(evidence_submit_button)
+	UIFactory.place(
+		evidence_submit_button,
+		Vector2(500.0, 118.0),
+		Vector2(236.0, 48.0)
+	)
+
+
+func reset_question(question: Dictionary = {}) -> bool:
+	var accepted := controller.reset(question)
 	call_deferred("_focus_default")
+	return accepted
 
 
-func present_question(question: Dictionary) -> void:
-	reset_question(question)
+func present_question(question: Dictionary) -> bool:
+	return reset_question(question)
 
 
 func _submit(option_id: StringName) -> void:
@@ -280,12 +339,23 @@ func _apply_view_state(view_state: QuestionViewState) -> void:
 		if view_state.assist_used
 		else UIFactory.MUTED
 	)
-	selection_grid.visible = view_state.mode == &"SELECT"
+	selection_grid.visible = view_state.mode in [
+		&"SELECT",
+		&"AUDIO_SELECT",
+	]
 	text_input.visible = view_state.mode == &"INPUT"
 	text_submit_button.visible = view_state.mode == &"INPUT"
 	sort_row.visible = view_state.mode == &"SORT"
 	sort_submit_button.visible = view_state.mode == &"SORT"
-	if view_state.mode == &"SELECT":
+	gesture_grid.visible = view_state.mode == &"GESTURE"
+	evidence_grid.visible = view_state.mode == &"EVIDENCE"
+	evidence_state_label.visible = (
+		view_state.mode == &"EVIDENCE"
+	)
+	evidence_submit_button.visible = (
+		view_state.mode == &"EVIDENCE"
+	)
+	if view_state.mode in [&"SELECT", &"AUDIO_SELECT"]:
 		_rebuild_options(view_state.options)
 		for button: Button in option_buttons:
 			button.disabled = view_state.submitted
@@ -298,9 +368,46 @@ func _apply_view_state(view_state: QuestionViewState) -> void:
 			text_input.text = view_state.input_text
 		text_input.editable = not view_state.submitted
 		text_submit_button.disabled = not view_state.submit_enabled
-	else:
+	elif view_state.mode == &"SORT":
 		_rebuild_sort_tokens(view_state.sort_tokens)
 		sort_submit_button.disabled = not view_state.submit_enabled
+	elif view_state.mode == &"GESTURE":
+		_rebuild_gesture_options(view_state.options)
+		for button: V6Button in gesture_buttons:
+			button.disabled = view_state.submitted
+			button.button_pressed = (
+				StringName(button.get_meta("option_id", &""))
+				== view_state.selected_option
+			)
+	elif view_state.mode == &"EVIDENCE":
+		_rebuild_evidence_options(view_state.options)
+		var at_maximum := (
+			view_state.selected_evidence_ids.size()
+			>= view_state.max_selections
+		)
+		for button: V6Button in evidence_buttons:
+			var option_id := StringName(
+				button.get_meta("option_id", &"")
+			)
+			var selected := (
+				option_id in view_state.selected_evidence_ids
+			)
+			button.button_pressed = selected
+			button.disabled = (
+				view_state.submitted
+				or (at_maximum and not selected)
+			)
+		evidence_state_label.text = (
+			"已选 %d 项 · 允许 %d–%d 项 · 不生成总分"
+			% [
+				view_state.selected_evidence_ids.size(),
+				view_state.min_selections,
+				view_state.max_selections,
+			]
+		)
+		evidence_submit_button.disabled = (
+			not view_state.submit_enabled
+		)
 
 
 func _rebuild_options(options: Array[Dictionary]) -> void:
@@ -354,6 +461,95 @@ func _rebuild_sort_tokens(tokens: Array[String]) -> void:
 		sort_buttons.append(button)
 
 
+func _rebuild_gesture_options(
+	options: Array[Dictionary]
+) -> void:
+	var existing_ids := _button_option_ids(gesture_buttons)
+	var next_ids := _option_ids(options)
+	if existing_ids == next_ids:
+		return
+	_clear_button_container(gesture_grid)
+	gesture_buttons.clear()
+	for option: Dictionary in options:
+		var option_id := StringName(option.get("id", &""))
+		var button := V6Button.new()
+		button.name = "Gesture%sButton" % (
+			str(option_id).to_pascal_case()
+		)
+		button.text = "%s  %s" % [
+			option.get("icon", "◇"),
+			option.get("text", ""),
+		]
+		button.visual_style = V6Button.VisualStyle.SECONDARY
+		button.toggle_mode = true
+		button.set_meta("option_id", option_id)
+		button.pressed.connect(_submit.bind(option_id))
+		gesture_grid.add_child(button)
+		button.custom_minimum_size = Vector2(360.0, 76.0)
+		gesture_buttons.append(button)
+
+
+func _rebuild_evidence_options(
+	options: Array[Dictionary]
+) -> void:
+	var existing_ids := _button_option_ids(evidence_buttons)
+	var next_ids := _option_ids(options)
+	if existing_ids == next_ids:
+		return
+	_clear_button_container(evidence_grid)
+	evidence_buttons.clear()
+	for option: Dictionary in options:
+		var option_id := StringName(option.get("id", &""))
+		var button := V6Button.new()
+		button.name = "Evidence%sButton" % (
+			str(option_id).to_pascal_case()
+		)
+		button.text = "[%s] %s" % [
+			option.get("evidence_type", "证据"),
+			option.get("text", ""),
+		]
+		button.visual_style = V6Button.VisualStyle.SECONDARY
+		button.toggle_mode = true
+		button.set_meta("option_id", option_id)
+		button.add_theme_font_size_override(&"font_size", 16)
+		button.pressed.connect(
+			_on_evidence_pressed.bind(option_id)
+		)
+		evidence_grid.add_child(button)
+		button.custom_minimum_size = Vector2(234.0, 52.0)
+		evidence_buttons.append(button)
+
+
+func _on_evidence_pressed(option_id: StringName) -> void:
+	controller.toggle_evidence(option_id)
+
+
+func _button_option_ids(buttons: Array) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for button_value: Variant in buttons:
+		var button := button_value as Button
+		if button != null:
+			result.append(
+				StringName(button.get_meta("option_id", &""))
+			)
+	return result
+
+
+func _option_ids(
+	options: Array[Dictionary]
+) -> Array[StringName]:
+	var result: Array[StringName] = []
+	for option: Dictionary in options:
+		result.append(StringName(option.get("id", &"")))
+	return result
+
+
+func _clear_button_container(container: Container) -> void:
+	for child: Node in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+
+
 func _on_sort_token_pressed(index: int) -> void:
 	if controller.current_view_state.submitted:
 		return
@@ -385,6 +581,12 @@ func _focus_default() -> void:
 		&"SORT":
 			if not sort_buttons.is_empty():
 				sort_buttons[0].grab_focus()
+		&"GESTURE":
+			if not gesture_buttons.is_empty():
+				gesture_buttons[0].grab_focus()
+		&"EVIDENCE":
+			if not evidence_buttons.is_empty():
+				evidence_buttons[0].grab_focus()
 		_:
 			if not option_buttons.is_empty():
 				option_buttons[0].grab_focus()

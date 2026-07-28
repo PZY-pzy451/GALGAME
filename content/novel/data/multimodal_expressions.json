@@ -1,0 +1,65 @@
+[
+  {
+    "id": "EXP-C02-AUDIO-VOWEL",
+    "chapter_id": "C02",
+    "mode": "AUDIO_SELECT",
+    "prompt": "聆听河流声，选择对应的元音",
+    "target_text": "声音从河面抵达，不需要抢先作答",
+    "audio_key": "c02_river_u",
+    "options": [
+      {"id": "u", "text": "う"},
+      {"id": "i", "text": "い"},
+      {"id": "e", "text": "え"}
+    ]
+  },
+  {
+    "id": "EXP-C09-NAME-TEXT",
+    "chapter_id": "C09",
+    "mode": "INPUT",
+    "prompt": "记录已经由本人确认的名字",
+    "target_text": "只写下本人已经说出的内容",
+    "audio_key": "",
+    "options": [],
+    "sort_tokens": []
+  },
+  {
+    "id": "EXP-C10B-LYRIC-SORT",
+    "chapter_id": "C10B",
+    "mode": "SORT",
+    "prompt": "把返乡歌中的「かえる」恢复为原顺序",
+    "target_text": "保留原词、错误记忆和篡改版的来源",
+    "audio_key": "",
+    "options": [],
+    "sort_tokens": ["る", "か", "え"]
+  },
+  {
+    "id": "EXP-C01-RESCUE-GESTURE",
+    "chapter_id": "C01",
+    "mode": "GESTURE",
+    "prompt": "在靠近阿芽以前，用手势表达你的意图",
+    "target_text": "手势不会替阿芽决定是否接受帮助",
+    "audio_key": "",
+    "options": [
+      {"id": "seen", "icon": "◉", "text": "我看见了"},
+      {"id": "wait", "icon": "✋", "text": "先等一下"},
+      {"id": "point", "icon": "→", "text": "指向母亲"}
+    ]
+  },
+  {
+    "id": "EXP-C14-EVIDENCE-STACK",
+    "chapter_id": "C14",
+    "mode": "EVIDENCE",
+    "prompt": "组合能够独立回看的证词",
+    "target_text": "至少选择三类证据；不会生成流利度总分",
+    "audio_key": "",
+    "options": [
+      {"id": "voice", "evidence_type": "声音", "text": "带停顿的原始录音"},
+      {"id": "text", "evidence_type": "文字", "text": "未被覆盖的文字记录"},
+      {"id": "gesture", "evidence_type": "手势", "text": "现场手势说明"},
+      {"id": "waveform", "evidence_type": "波形", "text": "可复查的波形片段"},
+      {"id": "partner", "evidence_type": "伙伴", "text": "伙伴独立证词"}
+    ],
+    "min_selections": 3,
+    "max_selections": 5
+  }
+]

@@ -9,6 +9,9 @@ var options: Array[Dictionary]
 var selected_option: StringName
 var input_text: String
 var sort_tokens: Array[String]
+var selected_evidence_ids: Array[StringName]
+var min_selections: int
+var max_selections: int
 var assist_used: bool
 var voice_playing: bool
 var voice_slow: bool
@@ -25,6 +28,9 @@ func _init(
 	selected_option_value: StringName = &"",
 	input_text_value: String = "",
 	sort_tokens_value: Array[String] = [],
+	selected_evidence_ids_value: Array[StringName] = [],
+	min_selections_value: int = 1,
+	max_selections_value: int = 1,
 	assist_used_value: bool = false,
 	voice_playing_value: bool = false,
 	voice_slow_value: bool = false,
@@ -39,6 +45,11 @@ func _init(
 	selected_option = selected_option_value
 	input_text = input_text_value
 	sort_tokens = sort_tokens_value.duplicate()
+	selected_evidence_ids = (
+		selected_evidence_ids_value.duplicate()
+	)
+	min_selections = min_selections_value
+	max_selections = max_selections_value
 	assist_used = assist_used_value
 	voice_playing = voice_playing_value
 	voice_slow = voice_slow_value

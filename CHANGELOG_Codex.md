@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N11 — V7.0 多模态表达接口（2026-07-28）
+
+- 新增静态类型 `MultimodalExpressionData`、独立 Loader 与五条数据配置，统一支持音频选择、文本输入、排序、手势图标和证据组合。
+- Loader 校验表达 ID、章节引用、模式白名单、音频键、选项/排序项唯一性、手势图标和证据最小/最大组合范围，并拒绝重复 ID 与错误字段类型。
+- `QuestionController` 保留 V6 `SELECT` 兼容，同时统一验证五种 N11 模式；只发布包含表达/章节/模式/值/辅助状态的结构化提交，不生成正确率、伤害、评级或关系变化。
+- `QuestionOverlay` 使用真实 Godot `Button`、`Label` 和文本输入节点呈现所有模式；手势提交稳定 ID，证据支持选择、取消、数量门控、上限禁用和唯一提交锁。
+- 证据组合仅表达 C14 的声音、文字、手势、波形和同伴协作，不加入出售、分解、抽取、计分或排名系统；等待同意与完全静音分别留给 N12/N13。
+- 旧选择、输入、排序与标准/慢速音频互斥行为保持兼容，战斗行动对象仍只有 `ActionItemViewModel`。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N11_SUITE_OK: 12 tests`。
+- `N11_MULTIMODAL_EXPRESSION_OK: 5 modes, 5 structured submissions`。
+- `C13_QUESTION_OVERLAY_OK`、`N03_CHAPTER_ONE_SLICE_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`，包含首战三回合胜利门禁。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N10 — V7.0 遭遇数据框架（2026-07-28）
 
 - 新增静态类型 `EncounterPhaseData`，并扩展 `EncounterData` 为目标、机制、有序阶段、阶段演出请求、完成条件、结算规则和结算演出请求的完整数据框架。

@@ -17,7 +17,7 @@
 - [x] N08 清音篇章节框架：C02–C11 共 11 个独立 PackedScene、严格相邻导航、Mock 起始状态及 13 条 V7 章节目录。
 - [x] N09 学习单元映射：19 章假名/词汇/题型/复习方向配置、严格向前复习图、清音篇真实文本展示。
 - [x] N10 遭遇数据框架：16 条遭遇、48 个有序阶段、目标/演出请求/完成条件/结算配置及框架展示。
-- [ ] N11 多模态表达接口。
+- [x] N11 多模态表达接口：音频选择、文本、排序、手势图标与证据组合共用数据 Schema、Controller 校验和结构化无评分提交。
 - [ ] N12 等待与同意交互。
 - [ ] N13 完全静音模式。
 - [ ] N14 众声篇章节框架。
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N10 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，并预览 C02–C11 的章节框架、学习配置和遭遇流程。
+- [x] V7.0 N00–N11 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–C11 的章节框架、学习配置和遭遇流程，并通过统一接口提交五种多模态表达。
 
 ## 验收口径
 
@@ -79,6 +79,7 @@
 - 辅助流程：单词书、复习入口、众声录、公告、帮助、设置、玩家档案、13 人角色档案、状态详情。
 - 学习映射：P00–E00 共 19 单元，统一配置假名、词汇、选择/输入/排序题型、复习方向、向前复习来源与情绪安全标签。
 - 遭遇框架：16 条遭遇、48 个阶段统一配置目标、演出请求、完成条件与结算；C10A 无独立遭遇，C01 三阶段与运行战斗一致。
+- 多模态表达：音频选择、文本、排序、手势图标和证据组合统一由数据配置、Controller 验证并提交结构化结果，不生成总分、评级、伤害或关系变化。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
 - 持久化：`SaveService` 使用 `user://shion_save.json`；schema v2 分离剧情位置、选择旗标、学习进度、关系状态和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1 并在主文件损坏时自动恢复。
@@ -119,6 +120,7 @@
 - `tests/n08_seion_chapter_framework_test.tscn`：`N08_SEION_CHAPTER_FRAMEWORK_OK: 11 scenes, 13 catalog entries`，覆盖 11 个 PackedScene、严格前后顺序、C10A/C10B 拆分、Controller 非法请求拒绝、输入锁与真实文本渲染。
 - `tests/n09_learning_unit_mapping_test.tscn`：`N09_LEARNING_UNIT_MAPPING_OK: 19 units, 3 question modes`，覆盖一章一单元、字段完整性、题型白名单、严格向前复习引用、C02/C10A/C10B/C11 精确映射、异常数据拒绝与真实 Label 渲染。
 - `tests/n10_encounter_data_framework_test.tscn`：`N10_ENCOUNTER_DATA_FRAMEWORK_OK: 16 encounters, 48 phases`，覆盖唯一章节挂接、阶段完整性、C01 运行阶段对齐、关键结算护栏、异常数据拒绝、C10A 不适用与真实 Label 渲染。
+- `tests/n11_multimodal_expression_test.tscn`：`N11_MULTIMODAL_EXPRESSION_OK: 5 modes, 5 structured submissions`，覆盖五种模式、真实鼠标、音频互斥、手势图标、证据组合门控、唯一提交、非法数据拒绝与无评分载荷。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
