@@ -37,7 +37,7 @@ func _check_loader_and_scenes() -> void:
 			ChapterFrameworkLoader.EXPECTED_IDS[index + 1]
 			if index + 1
 			< ChapterFrameworkLoader.EXPECTED_IDS.size()
-			else &""
+			else ChapterFrameworkLoader.NEXT_ARC_ID
 		)
 		_expect(
 			framework.previous_chapter_id
@@ -74,8 +74,9 @@ func _check_loader_and_scenes() -> void:
 		and ids[7] == &"C09"
 		and ids[8] == &"C10A"
 		and ids[9] == &"C10B"
-		and ids[10] == &"C11",
-		"C09→C10A→C10B→C11 链路错误"
+		and ids[10] == &"C11"
+		and frameworks[10].next_chapter_id == &"C12",
+		"C09→C10A→C10B→C11→C12 链路错误"
 	)
 
 
@@ -140,7 +141,7 @@ func _check_controller_validation() -> void:
 	_expect(
 		unknown.current_view_model.state == &"ERROR"
 		and unknown.current_view_model.status_message.contains(
-			"未知清音篇框架章节"
+			"未知章节框架"
 		),
 		"Controller 没有拒绝未知章节"
 	)
@@ -150,8 +151,8 @@ func _check_chapter_catalog() -> void:
 	var controller := ChapterSelectController.new({}, 2)
 	var view_model := controller.current_view_model
 	_expect(
-		view_model.chapters.size() == 13,
-		"V7 章节目录没有生成 P00、C01 与 11 个框架"
+		view_model.chapters.size() == 19,
+		"V7 章节目录没有生成 P00、C01 与 17 个框架"
 	)
 	_expect(
 		view_model.selected_chapter.get("id", &"") == &"C02"
@@ -278,7 +279,7 @@ func _finish() -> void:
 	if failures.is_empty():
 		print(
 			"N08_SEION_CHAPTER_FRAMEWORK_OK: "
-			+ "11 scenes, 13 catalog entries"
+			+ "11 scenes, 19 catalog entries"
 		)
 		get_tree().quit(0)
 		return

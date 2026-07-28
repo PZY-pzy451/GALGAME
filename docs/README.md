@@ -20,6 +20,7 @@
 - `013-multimodal-expression-interface.md`：N11 的音频选择、文本、排序、手势图标、证据组合与结构化无评分提交约束。
 - `014-wait-consent-interactions.md`：N12 的十次呼吸、请求许可、有效拒绝、无倒计时等待与输入锁约束。
 - `015-complete-silence-mode.md`：N13 的 C11 无文字/无标准音、振动节奏、角色视觉特征与四轮辨认约束。
+- `016-voiced-chapter-framework.md`：N14 的 C12–C16/E00 场景、浊音数据、跨篇导航与白钟五类删除状态骨架。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。

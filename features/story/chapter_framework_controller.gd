@@ -22,6 +22,7 @@ var _state: StringName = &"LOADING"
 var _status_message: String = "正在读取章节框架…"
 var _locked: bool = false
 var _loader := ChapterFrameworkLoader.new()
+var _voiced_loader := VoicedChapterFrameworkLoader.new()
 var _wait_loader := WaitConsentInteractionLoader.new()
 var _silent_loader := SilentModeLoader.new()
 
@@ -58,7 +59,7 @@ func request_catalog() -> void:
 	if _locked or _state != &"NORMAL" or _framework == null:
 		return
 	var framework_index := (
-		ChapterFrameworkLoader.EXPECTED_IDS.find(
+		_framework_order().find(
 			_framework.chapter_id
 		)
 	)
@@ -156,6 +157,16 @@ func _load_framework() -> void:
 		payload.get("frameworks", [])
 	)
 	_chapters = _chapters_from(payload.get("chapters", []))
+	var voiced_payload := _voiced_loader.load_all()
+	if not bool(voiced_payload.get("ok", false)):
+		_set_error(voiced_payload.get("errors", []))
+		return
+	for voiced_framework: VoicedChapterFrameworkData in (
+		_voiced_frameworks_from(
+			voiced_payload.get("frameworks", [])
+		)
+	):
+		_frameworks.append(voiced_framework)
 	var wait_payload := _wait_loader.load_all()
 	if not bool(wait_payload.get("ok", false)):
 		_set_error(wait_payload.get("errors", []))
@@ -182,7 +193,7 @@ func _load_framework() -> void:
 	)
 	if _framework == null or _chapter == null:
 		_set_error(
-			["未知清音篇框架章节：%s" % _requested_chapter_id]
+			["未知章节框架：%s" % _requested_chapter_id]
 		)
 		return
 	var chapter_wait_interactions := _wait_loader.find_for_chapter(
@@ -204,7 +215,7 @@ func _load_framework() -> void:
 
 
 func _build_chapter_view() -> Dictionary:
-	var index := ChapterFrameworkLoader.EXPECTED_IDS.find(
+	var index := _framework_order().find(
 		_framework.chapter_id
 	)
 	var learning_unit := (
@@ -218,8 +229,10 @@ func _build_chapter_view() -> Dictionary:
 		else null
 	)
 	var encounter_view := _encounter_view(encounter)
+	var voiced_view := _voiced_framework_view(_framework)
 	return {
 		"id": _chapter.chapter_id,
+		"release_arc": _chapter.release_arc,
 		"title": _chapter.source_chapter,
 		"duration": _chapter.duration,
 		"location": _chapter.location,
@@ -298,6 +311,22 @@ func _build_chapter_view() -> Dictionary:
 			if _silent_mode != null
 			else {}
 		),
+		"voiced_framework_configured": voiced_view.get(
+			"configured",
+			false
+		),
+		"voicing_stage": voiced_view.get(
+			"voicing_stage",
+			&""
+		),
+		"voiced_kana": voiced_view.get(
+			"voiced_kana",
+			PackedStringArray()
+		),
+		"white_bell_deletion": voiced_view.get(
+			"white_bell_deletion",
+			{}
+		),
 		"acceptance": _chapter.acceptance,
 		"rewards": " · ".join(
 			PackedStringArray(_chapter.rewards)
@@ -320,7 +349,25 @@ func _build_chapter_view() -> Dictionary:
 		"mock_learning_state": _framework.mock_learning_state,
 		"navigation_index": index,
 		"navigation_total": (
-			ChapterFrameworkLoader.EXPECTED_IDS.size()
+			_framework_order().size()
+		),
+	}
+
+
+func _voiced_framework_view(
+	framework: ChapterFrameworkData
+) -> Dictionary:
+	if not framework is VoicedChapterFrameworkData:
+		return {"configured": false}
+	var voiced := framework as VoicedChapterFrameworkData
+	return {
+		"configured": true,
+		"voicing_stage": voiced.voicing_stage,
+		"voiced_kana": voiced.voiced_kana.duplicate(),
+		"white_bell_deletion": (
+			voiced.deletion_state.to_dictionary()
+			if voiced.deletion_state != null
+			else {}
 		),
 	}
 
@@ -440,6 +487,27 @@ func _frameworks_from(
 		for entry: Variant in value:
 			if entry is ChapterFrameworkData:
 				result.append(entry as ChapterFrameworkData)
+	return result
+
+
+func _voiced_frameworks_from(
+	value: Variant
+) -> Array[VoicedChapterFrameworkData]:
+	var result: Array[VoicedChapterFrameworkData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is VoicedChapterFrameworkData:
+				result.append(
+					entry as VoicedChapterFrameworkData
+				)
+	return result
+
+
+func _framework_order() -> Array[StringName]:
+	var result := ChapterFrameworkLoader.EXPECTED_IDS.duplicate()
+	result.append_array(
+		VoicedChapterFrameworkLoader.EXPECTED_IDS
+	)
 	return result
 
 

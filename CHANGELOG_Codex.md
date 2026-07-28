@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N14 — V7.0 众声篇章节框架（2026-07-28）
+
+- 新增静态类型 `GlobalDeletionState`、`VoicedChapterFrameworkData`、`VoicedChapterFrameworkLoader` 与六章独立 JSON 配置。
+- C12–C16/E00 各自拥有 `PackedScene`，继续复用 ChapterFramework 的 ViewModel/Controller/View/Screen；UI 只渲染只读状态并发 Signal，Controller 负责跨数据校验。
+- 清音篇 Loader 将 C11 的下一章扩展为 C12；框架 Controller 和章节目录 Controller 合并两套已验证数据，目录扩展为 19 条。
+- View 使用真实 `Label` 显示众声阶段、目标假名及白钟五类删除状态；场景路径支持 `scenes/seion/` 与 `scenes/voiced/`，没有把具体控件放入 Autoload。
+- 删除状态校验覆盖类别白名单、章节顺序、删除后不可提前恢复、C16 全删除、E00 全恢复，并拒绝 N15 的具体记录字段。
+- 战斗对象仍统一为 `ActionItemViewModel`，没有新增 CardType、CardRole、EffectResolver、DeckBuilder、抽卡、支付、排名或后端。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N14_SUITE_OK: 15 tests`。
+- `N14_VOICED_CHAPTER_FRAMEWORK_OK: 6 scenes, voiced data, deletion state`。
+- `N08_SEION_CHAPTER_FRAMEWORK_OK: 11 scenes, 19 catalog entries`、`N09_LEARNING_UNIT_MAPPING_OK`、`N10_ENCOUNTER_DATA_FRAMEWORK_OK`、`N13_COMPLETE_SILENCE_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`，包含首战三回合胜利门禁。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N13 — V7.0 完全静音模式（2026-07-28）
 
 - 新增静态类型 `SilentModeData`、`SilentSignatureData`、Loader 与 C11 独立数据配置，校验章节、遭遇、阶段、角色映射、四轮顺序及触觉序列。

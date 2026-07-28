@@ -14,13 +14,13 @@
 - [x] N05 角色档案与关系事件：13 人数据档案、独立关系事件、边界零扣减、C01 圆糖分支与 schema v2 持久化。
 - [x] N06 关键物品与众声录：36 件不可交易物品档案、来源规则、关联场景和首页众声录入口。
 - [x] N07 地点与章节地图：16 个地点、19 章双向关联、16 个占位 PackedScene、多入口地图与完整导航。
-- [x] N08 清音篇章节框架：C02–C11 共 11 个独立 PackedScene、严格相邻导航、Mock 起始状态及 13 条 V7 章节目录。
+- [x] N08 清音篇章节框架：C02–C11 共 11 个独立 PackedScene、严格相邻导航与 Mock 起始状态；N14 已把目录扩展为 19 条。
 - [x] N09 学习单元映射：19 章假名/词汇/题型/复习方向配置、严格向前复习图、清音篇真实文本展示。
 - [x] N10 遭遇数据框架：16 条遭遇、48 个有序阶段、目标/演出请求/完成条件/结算配置及框架展示。
 - [x] N11 多模态表达接口：音频选择、文本、排序、手势图标与证据组合共用数据 Schema、Controller 校验和结构化无评分提交。
 - [x] N12 等待与同意交互：C07 十次吸气/呼气、催促归零、P00 请求许可、有效拒绝、无倒计时与 C07 框架真实入口。
 - [x] N13 完全静音模式：C11 关闭文字与标准音，以四种角色图形和触觉节奏完成同伴辨认。
-- [ ] N14 众声篇章节框架。
+- [x] N14 众声篇章节框架：C12–C16/E00 共 6 个独立 PackedScene、浊音数据、C11 跨篇导航及白钟五类删除状态骨架。
 - [ ] N15 失败记录系统。
 - [ ] N16 结局与二周目。
 - [ ] N17 自动测试。
@@ -35,7 +35,7 @@
 - [x] C05 SaveService：原子写入、`.bak` 回退、主文件恢复、安全节点、状态流、失败重试和保存输入锁。
 - [x] C06 SceneRouter：事务式 Payload、深拷贝返回栈、重复请求拒绝、替换历史压缩和全程过渡输入锁。
 - [x] C07 HomeScreen：ViewModel/View/Controller、完整 Mock、主 CTA、保存状态、焦点导航和局部输入锁。
-- [x] C08 ChapterSelect：升级为 13 条 V7 章节目录、同源预览/信息、可玩/框架状态、进入校验、焦点导航和局部输入锁。
+- [x] C08 ChapterSelect：升级为 19 条 V7 章节目录、同源预览/信息、可玩/框架状态、进入校验、焦点导航和局部输入锁。
 - [x] C09 Narrative：三角色位、打字机、选择标签路由、提交锁、节点恢复和战后分支。
 - [x] C10 Vocabulary：筛选、搜索、滚动词表、同源详情、互斥语音、状态恢复和复习入口。
 - [x] C11 Battle 静态框架：HUD、状态、角色区、伙伴、敌人意图、阶段与通用行动资源 Mock。
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N13 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–C11 的章节框架、学习配置和遭遇流程，并使用多模态表达、无倒计时等待/同意及 C11 完全静音接口。
+- [x] V7.0 N00–N14 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–E00 的章节框架、学习配置、遭遇流程和白钟删除状态，并使用多模态表达、无倒计时等待/同意及 C11 完全静音接口。
 
 ## 验收口径
 
@@ -100,7 +100,7 @@
 - `tests/c05_save_service_test.tscn`：`C05_SAVE_SERVICE_OK`，覆盖临时文件校验、原子失败保持主文件、`.bak` 轮换/回退、损坏主文件恢复、完整状态流、创建输入锁和真实鼠标重试。
 - `tests/c06_scene_router_test.tscn`：`C06_SCENE_ROUTER_OK`，覆盖 Payload 深拷贝、重复切换拒绝、真实鼠标/确认键输入阻断、两级返回与 Payload 恢复、替换历史压缩、根页面返回和非法路由。
 - `tests/c07_home_screen_test.tscn`：`C07_HOME_SCREEN_OK`，覆盖九个关键矩形、完整首页 Mock、主 CTA、保存成功/失败状态、重试、真实鼠标、焦点路径和重复导航锁。
-- `tests/c08_chapter_select_test.tscn`：`C08_CHAPTER_SELECT_OK`，覆盖五个关键矩形、13 条 V7 目录滚动、真实 C02 框架预览、真实鼠标、焦点路径及唯一 P00/框架导航。
+- `tests/c08_chapter_select_test.tscn`：`C08_CHAPTER_SELECT_OK`，覆盖五个关键矩形、19 条 V7 目录滚动、真实 C02 框架预览、真实鼠标、焦点路径及唯一 P00/框架导航。
 - `tests/c09_narrative_test.tscn`：`C09_NARRATIVE_OK`，覆盖九个关键矩形、三角色位、真实文本打字机、选择唯一提交、battle 标签、输入锁、节点恢复和战后分支。
 - `tests/c10_vocabulary_test.tscn`：`C10_VOCABULARY_OK`，覆盖七个关键矩形、筛选搜索、滚动词表、同源详情、标准/慢速音互斥、Loading/Empty、筛选恢复和唯一复习导航。
 - `tests/c11_battle_static_test.tscn`：`C11_BATTLE_STATIC_OK`，覆盖十个战斗核心矩形、完整静态 Mock、最多五个状态、阶段/生命/资源同源刷新和暂停入口。
@@ -125,6 +125,7 @@
 - `tests/n11_multimodal_expression_test.tscn`：`N11_MULTIMODAL_EXPRESSION_OK: 5 modes, 5 structured submissions`，覆盖五种模式、真实鼠标、音频互斥、手势图标、证据组合门控、唯一提交、非法数据拒绝与无评分载荷。
 - `tests/n12_wait_consent_interaction_test.tscn`：`N12_WAIT_CONSENT_OK: 10 breaths, valid refusal, no countdown`，覆盖十次真实呼吸、阶段输入锁、催促归零、许可双有效、无关系扣减、倒计时字段拒绝、错误重试和 C07 真实入口。
 - `tests/n13_complete_silence_mode_test.tscn`：`N13_COMPLETE_SILENCE_OK: 4 companions, haptic + visual only, C11 entry`，覆盖四种角色特征和触觉节奏、无文字/无标准音节点、错误重播、输入锁、唯一完成、非法数据拒绝与 C11 真实入口。
+- `tests/n14_voiced_chapter_framework_test.tscn`：`N14_VOICED_CHAPTER_FRAMEWORK_OK: 6 scenes, voiced data, deletion state`，覆盖六个 PackedScene、浊音映射、C11 跨篇导航、19 条目录、五类删除状态、非法恢复/字段拒绝与真实 Label 渲染。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -153,3 +154,17 @@
 - `game-developer` 技能的数据驱动、有限状态机、Command 输入和 Observer Signal 原则用于 N13。
 - 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N13。
 - 下一项严格按计划进入 N14 众声篇章节框架。
+
+## V7.0 N14 众声篇章节框架
+
+- 新增 `GlobalDeletionState`、`VoicedChapterFrameworkData`、Loader 和独立 JSON，为 C12–C16/E00 建立六条静态类型框架数据。
+- 六章各自拥有独立 `PackedScene`，继续复用 ChapterFramework 的 ViewModel/Controller/View/Screen；Controller 合并清音与众声数据，View 只渲染只读状态并发出 Signal。
+- C11 的下一章现在为 C12，完整链路延伸至 E00；章节目录同步从 13 条扩展为 P00–E00 共 19 条。
+- 众声阶段和假名严格对齐现有学习映射：G、Z、D、B/P、综合与句子复习；E00 保持无独立遭遇。
+- 白钟状态只定义浊音、拒绝、低频声音、失败记录和第二种答案五类；C16 全删除、E00 全恢复，E00 前禁止已删除类别恢复。
+- Loader 主动拒绝具体失败记录 ID，避免提前实现 N15；没有新增卡牌、抽取、支付、排行、物品交易或永久关系扣减。
+- `V7_N00_N14_SUITE_OK: 15 tests`、`N14_VOICED_CHAPTER_FRAMEWORK_OK: 6 scenes, voiced data, deletion state`、`APP_FULL_FLOW_OK: 136 verified steps`、`C18_VERTICAL_SLICE_OK: 136 verified steps` 与 `HEADLESS_SUITE_OK: 22 tests` 全部通过。
+- 完整流程继续验证首战敌人在前两回合存活时不会结算，第三回合生命归零后才进入结果页。
+- `game-developer` 技能的数据驱动模型、共享 UI、类型化状态和 Observer Signal 原则用于 N14。
+- 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N14。
+- 下一项严格按计划进入 N15 失败记录系统。

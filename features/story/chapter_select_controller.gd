@@ -14,6 +14,7 @@ var _save_progress: int = 34
 var _locked: bool = false
 var _chapters: Array[Dictionary] = []
 var _loader := ChapterFrameworkLoader.new()
+var _voiced_loader := VoicedChapterFrameworkLoader.new()
 
 
 func _init(
@@ -112,9 +113,9 @@ func request_help() -> void:
 		overlay_requested.emit(
 			&"help",
 			{
-				"title": "清音篇章节目录",
+				"title": "主线章节目录",
 				"body": (
-					"P00 与 C01 已可游玩；C02–C11 "
+					"P00 与 C01 已可游玩；C02–E00 "
 					+ "可进入数据驱动的章节框架预览。"
 				),
 			}
@@ -139,6 +140,20 @@ func _load_chapter_entries() -> Array[Dictionary]:
 	var frameworks := _frameworks_from(
 		payload.get("frameworks", [])
 	)
+	var voiced_payload := _voiced_loader.load_all()
+	if not bool(voiced_payload.get("ok", false)):
+		var voiced_errors: Variant = voiced_payload.get("errors", [])
+		var voiced_message := "众声篇章节目录读取失败"
+		if voiced_errors is Array and not voiced_errors.is_empty():
+			voiced_message = str(voiced_errors[0])
+		result.append(_error_entry(voiced_message))
+		return result
+	for voiced_framework: VoicedChapterFrameworkData in (
+		_voiced_frameworks_from(
+			voiced_payload.get("frameworks", [])
+		)
+	):
+		frameworks.append(voiced_framework)
 	for chapter_id: StringName in PLAYABLE_IDS:
 		var chapter := _loader.find_chapter(
 			chapters,
@@ -192,7 +207,10 @@ func _entry_dictionary(
 				)
 			),
 		],
-		"region": "清音篇 · %s" % chapter.location,
+		"region": "%s · %s" % [
+			chapter.release_arc,
+			chapter.location,
+		],
 		"glyphs": "・".join(learning_unit.kana),
 		"reward": " · ".join(
 			PackedStringArray(chapter.rewards)
@@ -271,6 +289,19 @@ func _frameworks_from(
 		for entry: Variant in value:
 			if entry is ChapterFrameworkData:
 				result.append(entry as ChapterFrameworkData)
+	return result
+
+
+func _voiced_frameworks_from(
+	value: Variant
+) -> Array[VoicedChapterFrameworkData]:
+	var result: Array[VoicedChapterFrameworkData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is VoicedChapterFrameworkData:
+				result.append(
+					entry as VoicedChapterFrameworkData
+				)
 	return result
 
 

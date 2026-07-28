@@ -113,7 +113,7 @@
     "chapter_id": "C11",
     "scene_path": "res://features/story/scenes/seion/c11.tscn",
     "previous_chapter_id": "C10B",
-    "next_chapter_id": "",
+    "next_chapter_id": "C12",
     "mock_status": "FRAMEWORK_READY",
     "mock_checkpoint_id": "C11_FRAMEWORK_START",
     "mock_story_progress": 0,

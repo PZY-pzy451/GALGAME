@@ -17,6 +17,7 @@ const EXPECTED_IDS: Array[StringName] = [
 	&"C10B",
 	&"C11",
 ]
+const NEXT_ARC_ID: StringName = &"C12"
 
 
 func load_all() -> Dictionary:
@@ -143,7 +144,7 @@ func _validate_sequence(
 		var expected_next: StringName = (
 			EXPECTED_IDS[index + 1]
 			if index + 1 < EXPECTED_IDS.size()
-			else &""
+			else NEXT_ARC_ID
 		)
 		var framework := frameworks[index]
 		if framework.previous_chapter_id != expected_previous:

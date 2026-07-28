@@ -26,6 +26,8 @@ var wait_interaction_button: V6Button
 var silent_mode_panel: PanelContainer
 var silent_mode_label: Label
 var silent_mode_button: V6Button
+var voiced_status_panel: PanelContainer
+var voiced_status_label: Label
 var mock_state_label: Label
 var acceptance_label: Label
 var input_lock: Control
@@ -50,8 +52,13 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	var index := int(chapter.get("navigation_index", 0))
 	var total := int(chapter.get("navigation_total", 11))
 	chapter_id_label.text = (
-		"CLEAR KANA ARC · %s · %02d / %02d"
-		% [chapter_id, index + 1, total]
+		"%s · %s · %02d / %02d"
+		% [
+			chapter.get("release_arc", &"清音篇"),
+			chapter_id,
+			index + 1,
+			total,
+		]
 	)
 	title_label.text = str(chapter.get("title", "未命名章节"))
 	location_label.text = "地点 · %s    预计时长 · %s" % [
@@ -195,9 +202,57 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	silent_mode_button.disabled = (
 		view_model.input_locked or not silent_configured
 	)
+	var voiced_configured := bool(
+		chapter.get("voiced_framework_configured", false)
+	)
+	var deletion_value: Variant = chapter.get(
+		"white_bell_deletion",
+		{}
+	)
+	var deletion: Dictionary = (
+		deletion_value as Dictionary
+		if deletion_value is Dictionary
+		else {}
+	)
+	var target_states_value: Variant = deletion.get(
+		"target_states",
+		{}
+	)
+	var target_states: Dictionary = (
+		target_states_value as Dictionary
+		if target_states_value is Dictionary
+		else {}
+	)
+	var target_parts := PackedStringArray()
+	for target_id: StringName in GlobalDeletionState.TARGET_IDS:
+		target_parts.append(
+			"%s:%s"
+			% [
+				target_id,
+				target_states.get(target_id, &"PRESERVED"),
+			]
+		)
+	voiced_status_panel.visible = voiced_configured
+	if voiced_configured:
+		voiced_status_label.text = (
+			"众声篇浊音框架 · %s · %s\n"
+			+ "白钟删除状态 · %s · %s"
+		) % [
+			chapter.get("voicing_stage", &""),
+			"・".join(
+				PackedStringArray(
+					chapter.get(
+						"voiced_kana",
+						PackedStringArray()
+					)
+				)
+			),
+			deletion.get("system_state", &""),
+			" / ".join(target_parts),
+		]
 	mock_state_label.text = (
 		"FRAMEWORK MOCK · %s\n"
-		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s · 静音 %s"
+		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s · 静音 %s · 众声 %s"
 	) % [
 		chapter.get("mock_status", &""),
 		chapter.get("mock_checkpoint_id", &""),
@@ -206,6 +261,7 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 		chapter.get("mock_learning_state", &""),
 		&"CONFIGURED" if wait_configured else &"NOT_APPLICABLE",
 		&"CONFIGURED" if silent_configured else &"NOT_APPLICABLE",
+		&"CONFIGURED" if voiced_configured else &"NOT_APPLICABLE",
 	]
 	acceptance_label.text = "章节验收语义 · %s" % str(
 		chapter.get("acceptance", "")
@@ -423,6 +479,15 @@ func _build_view() -> void:
 	silent_mode_panel = _section_panel(silent_row)
 	silent_mode_panel.name = "FrameworkSilentModePanel"
 	content.add_child(silent_mode_panel)
+	voiced_status_label = _content_label(
+		"FrameworkVoicedStatusLabel",
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.TEXT_SECONDARY,
+		92.0
+	)
+	voiced_status_panel = _section_panel(voiced_status_label)
+	voiced_status_panel.name = "FrameworkVoicedStatusPanel"
+	content.add_child(voiced_status_panel)
 	mock_state_label = _content_label(
 		"FrameworkMockStateLabel",
 		DesignTokens.FONT_CAPTION,

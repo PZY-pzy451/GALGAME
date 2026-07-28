@@ -1,5 +1,25 @@
 # Content Changelog
 
+## N14 — 众声篇章节框架（2026-07-28）
+
+- C12–C16 与 E00 现在各有独立可加载场景，并通过共用 ChapterFramework 页面按 C11 → C12 → C13 → C14 → C15 → C16 → E00 连续导航。
+- 六章的浊音、半浊音、拗音和句子复习目标严格复用 `learning_map.json`，没有在 Screen 脚本嵌入剧情文字或杜撰正史事实。
+- 新增白钟五类删除状态：浊音、拒绝、低频声音、失败记录和第二种答案；C16 五类全部删除，E00 五类全部恢复。
+- N14 只交付删除类别与章节状态快照，明确拒绝具体失败记录 ID；记录内容、查询与恢复流程留给 N15。
+- 章节目录由 13 条扩展到 P00–E00 共 19 条；C11 可进入 C12，E00 保持无独立遭遇和无下一章。
+- 拒绝、休息、延迟原谅和无障碍辅助不会降低永久关系；姓名、声音结晶、证据和关系物品仍不可出售、分解或抽取。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N14_SUITE_OK: 15 tests`。
+- `N14_VOICED_CHAPTER_FRAMEWORK_OK: 6 scenes, voiced data, deletion state`。
+- `N08_SEION_CHAPTER_FRAMEWORK_OK: 11 scenes, 19 catalog entries`。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 内容阻塞：无。
+
 ## N13 — 完全静音模式（2026-07-28）
 
 - C11 / ENC-11 的 `complete_silence` 阶段现在具备可运行交互，严格关闭文字与标准音，只保留振动和角色视觉特征。

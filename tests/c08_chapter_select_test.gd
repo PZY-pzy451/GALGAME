@@ -68,8 +68,8 @@ func _check_layout() -> void:
 func _check_scrollable_list() -> void:
 	var view: ChapterSelectView = screen.view
 	_expect(
-		view.chapter_buttons.size() == 13,
-		"V7 章节目录没有完整渲染 13 条入口"
+		view.chapter_buttons.size() == 19,
+		"V7 章节目录没有完整渲染 19 条入口"
 	)
 	var bar := view.chapter_list.get_v_scroll_bar()
 	_expect(

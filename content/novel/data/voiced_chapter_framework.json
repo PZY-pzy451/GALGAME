@@ -1,0 +1,140 @@
+[
+  {
+    "chapter_id": "C12",
+    "scene_path": "res://features/story/scenes/voiced/c12.tscn",
+    "previous_chapter_id": "C11",
+    "next_chapter_id": "C13",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C12_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "CONFIGURED",
+    "mock_learning_state": "CONFIGURED",
+    "voicing_stage": "G",
+    "voiced_kana": ["が", "ぎ", "ぐ", "げ", "ご"],
+    "white_bell_deletion": {
+      "system_state": "THREATENED",
+      "target_states": {
+        "VOICED_SOUND": "THREATENED",
+        "REFUSAL": "PRESERVED",
+        "LOW_FREQUENCY": "PRESERVED",
+        "FAILURE_RECORDS": "PRESERVED",
+        "SECOND_ANSWERS": "PRESERVED"
+      }
+    }
+  },
+  {
+    "chapter_id": "C13",
+    "scene_path": "res://features/story/scenes/voiced/c13.tscn",
+    "previous_chapter_id": "C12",
+    "next_chapter_id": "C14",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C13_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "CONFIGURED",
+    "mock_learning_state": "CONFIGURED",
+    "voicing_stage": "Z",
+    "voiced_kana": ["ざ", "じ", "ず", "ぜ", "ぞ"],
+    "white_bell_deletion": {
+      "system_state": "THREATENED",
+      "target_states": {
+        "VOICED_SOUND": "THREATENED",
+        "REFUSAL": "THREATENED",
+        "LOW_FREQUENCY": "PRESERVED",
+        "FAILURE_RECORDS": "PRESERVED",
+        "SECOND_ANSWERS": "PRESERVED"
+      }
+    }
+  },
+  {
+    "chapter_id": "C14",
+    "scene_path": "res://features/story/scenes/voiced/c14.tscn",
+    "previous_chapter_id": "C13",
+    "next_chapter_id": "C15",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C14_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "CONFIGURED",
+    "mock_learning_state": "CONFIGURED",
+    "voicing_stage": "D",
+    "voiced_kana": ["だ", "ぢ", "づ", "で", "ど"],
+    "white_bell_deletion": {
+      "system_state": "DELETING",
+      "target_states": {
+        "VOICED_SOUND": "THREATENED",
+        "REFUSAL": "THREATENED",
+        "LOW_FREQUENCY": "PRESERVED",
+        "FAILURE_RECORDS": "DELETED",
+        "SECOND_ANSWERS": "THREATENED"
+      }
+    }
+  },
+  {
+    "chapter_id": "C15",
+    "scene_path": "res://features/story/scenes/voiced/c15.tscn",
+    "previous_chapter_id": "C14",
+    "next_chapter_id": "C16",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C15_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "CONFIGURED",
+    "mock_learning_state": "CONFIGURED",
+    "voicing_stage": "B_P",
+    "voiced_kana": ["ば", "び", "ぶ", "べ", "ぼ", "ぱ", "ぴ", "ぷ", "ぺ", "ぽ", "びょ"],
+    "white_bell_deletion": {
+      "system_state": "DELETING",
+      "target_states": {
+        "VOICED_SOUND": "THREATENED",
+        "REFUSAL": "THREATENED",
+        "LOW_FREQUENCY": "DELETED",
+        "FAILURE_RECORDS": "DELETED",
+        "SECOND_ANSWERS": "THREATENED"
+      }
+    }
+  },
+  {
+    "chapter_id": "C16",
+    "scene_path": "res://features/story/scenes/voiced/c16.tscn",
+    "previous_chapter_id": "C15",
+    "next_chapter_id": "E00",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "C16_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "CONFIGURED",
+    "mock_learning_state": "CONFIGURED",
+    "voicing_stage": "COMPREHENSIVE",
+    "voiced_kana": ["が", "ざ", "だ", "ば", "ぱ", "きゃ", "っ", "ー"],
+    "white_bell_deletion": {
+      "system_state": "DELETING",
+      "target_states": {
+        "VOICED_SOUND": "DELETED",
+        "REFUSAL": "DELETED",
+        "LOW_FREQUENCY": "DELETED",
+        "FAILURE_RECORDS": "DELETED",
+        "SECOND_ANSWERS": "DELETED"
+      }
+    }
+  },
+  {
+    "chapter_id": "E00",
+    "scene_path": "res://features/story/scenes/voiced/e00.tscn",
+    "previous_chapter_id": "C16",
+    "next_chapter_id": "",
+    "mock_status": "FRAMEWORK_READY",
+    "mock_checkpoint_id": "E00_FRAMEWORK_START",
+    "mock_story_progress": 0,
+    "mock_encounter_state": "NOT_APPLICABLE",
+    "mock_learning_state": "CONFIGURED",
+    "voicing_stage": "SENTENCE_REVIEW",
+    "voiced_kana": ["お", "あ", "ま", "こ"],
+    "white_bell_deletion": {
+      "system_state": "RESTORED",
+      "target_states": {
+        "VOICED_SOUND": "RESTORED",
+        "REFUSAL": "RESTORED",
+        "LOW_FREQUENCY": "RESTORED",
+        "FAILURE_RECORDS": "RESTORED",
+        "SECOND_ANSWERS": "RESTORED"
+      }
+    }
+  }
+]
