@@ -4,6 +4,7 @@
 - `001-ui-framework-implementation.md`：V5.0 UI/UX 框架的实现说明、场景索引与验证命令。
 - `002-windows-release-package.md`：Windows x64 独立运行包、导出命令与校验值。
 - `003-cross-platform-release-package.md`：V6.0 Windows/Android 运行包、签名、验证与校验值。
+- `004-battle-victory-gate.md`：首场战斗胜利门控缺陷、修复约束与验收口径。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。

@@ -24,7 +24,7 @@
 - [x] C15 Pause 与 Result：设置后仍暂停、学习/战斗结算、无评级、保存状态和继续门控。
 - [x] C16 输入与响应式：鼠标/触摸同语义、统一返回、有效焦点环、SafeArea 与六种画幅验证。
 - [x] C17 测试与快照：22 项一键 headless 套件、7 场景覆盖映射、Signal 去重和 12 张状态快照。
-- [x] C18 纵向切片联调：51 步真实输入、保存失败恢复、Windows/Android 导出与双平台交付包。
+- [x] C18 纵向切片联调：69 步真实输入、三回合胜利门控、保存失败恢复、Windows/Android 导出与双平台交付包。
 
 ## 当前状态
 
@@ -35,6 +35,7 @@
 - [x] 运行 Godot 静态检查与场景测试。
 - [x] 启动项目并进行视觉验收。
 - [x] 修复主菜单与战斗卡片的鼠标输入拦截问题。
+- [x] 修复首场战斗敌人未击败便提前结算的问题。
 - [x] 使用真实 Viewport 鼠标事件完成全流程端到端验证。
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
@@ -52,7 +53,7 @@
 
 - 主流程：启动 → 主菜单 → 首页 → 章节 → 剧情 → 战斗 → 结算 → 剧情/首页。
 - 辅助流程：单词书、复习入口、公告、帮助、设置、玩家档案、状态详情。
-- 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 回合结束 → 安全结算。
+- 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
 - 持久化：`SaveService` 使用 `user://shion_save.json`，经临时文件校验后原子替换，保留 `.bak` 并在主文件损坏时自动恢复。
 - 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、重复和未知请求不会修改已提交状态。
@@ -80,11 +81,11 @@
 - `tests/c15_pause_result_test.tscn`：`C15_PAUSE_RESULT_OK`，覆盖暂停遮罩/面板、设置后保持暂停、八个结算矩形、学习/战斗摘要、无评级和保存失败重试门控。
 - `tests/c16_input_responsive_test.tscn`：`C16_INPUT_RESPONSIVE_OK: 6 aspect ratios`，覆盖鼠标/触摸、Android 返回、焦点过滤、SafeArea 与六种画幅。
 - `tests/c17_test_coverage_test.tscn`：`C17_TEST_COVERAGE_OK: 22 tests, 7 scenes, 12 snapshots`，覆盖测试映射、快照完整性和 Signal 生命周期。
-- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 51 verified steps`，包含结算真实写入失败和重试恢复。
+- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 69 verified steps`，包含三回合胜利门控、结算真实写入失败和重试恢复。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 51 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情打字机、暂停、行动卡、错误答案反馈、结算保存失败恢复与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 69 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情打字机、暂停、三回合战斗、敌人归零结算、保存失败恢复与返回首页。
 - 主场景无交互启动 240 帧：通过。
 - `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
 - Windows V6 Release EXE 独立启动退出码 0：通过。

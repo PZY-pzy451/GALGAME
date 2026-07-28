@@ -335,7 +335,7 @@ func _build_action_area(root: Control) -> void:
 	end_turn_button.text = "结束回合"
 	end_turn_button.visual_style = V6Button.VisualStyle.DANGER
 	end_turn_button.disabled = true
-	end_turn_button.pressed.connect(_finish_battle)
+	end_turn_button.pressed.connect(_finish_turn)
 	action_buttons.add_child(end_turn_button)
 	UIFactory.place(
 		end_turn_button,
@@ -456,12 +456,17 @@ func _on_feedback_completed() -> void:
 	emit_toast("回声已稳定，可以结束回合")
 
 
-func _finish_battle() -> void:
+func _finish_turn() -> void:
 	if phase != "TURN_END":
 		return
-	phase = "RESULT"
-	controller.set_phase(&"RESULT", "正在结算", true)
-	emit_navigation(&"result", {"save_result": true, "replace": true})
+	var next_phase := controller.complete_turn()
+	phase = str(next_phase)
+	if next_phase == &"RESULT":
+		end_turn_button.disabled = true
+		emit_navigation(&"result", {"save_result": true, "replace": true})
+	elif next_phase == &"PLANNING":
+		end_turn_button.disabled = true
+		emit_toast("敌人仍在战斗，已进入下一回合")
 
 
 func _show_item_detail(item_id: StringName) -> void:

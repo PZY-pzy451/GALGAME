@@ -31,8 +31,48 @@ func _ready() -> void:
 	_check(battle.enemy_hp == 60, "反馈结果未更新敌人 ViewState")
 	_check(not battle.end_turn_button.disabled, "回合完成后结束按钮仍不可用")
 
-	battle._finish_battle()
-	_check(routed_to == &"result", "结束战斗未请求结算页面")
+	battle._finish_turn()
+	_check(routed_to == &"", "敌人仍有生命时错误请求了结算页面")
+	_check(
+		battle.phase == "PLANNING"
+		and battle.turn == 2
+		and battle.enemy_hp == 60,
+		"首回合结束后没有保持战斗并进入第二回合"
+	)
+	_check(
+		battle.queued_items.all(
+			func(value: StringName) -> bool: return value == &""
+		)
+		and battle.energy_label.text.begins_with("3 / 3")
+		and battle.confirm_button.disabled,
+		"新回合没有清空行动队列并恢复行动资源"
+	)
+
+	for expected_hp: int in [20, 0]:
+		battle._on_hand_item_selected(&"echo_step")
+		battle._confirm_actions()
+		battle.question_overlay._submit(&"a")
+		await get_tree().create_timer(0.25).timeout
+		battle._on_feedback_completed()
+		_check(
+			battle.enemy_hp == expected_hp,
+			"后续回合伤害没有正确更新敌人生命"
+		)
+		battle._finish_turn()
+		if expected_hp > 0:
+			_check(
+				routed_to == &""
+				and battle.phase == "PLANNING"
+				and battle.turn == 3,
+				"敌人未被击败时提前结束了战斗"
+			)
+
+	_check(routed_to == &"result", "敌人生命归零后未请求结算页面")
+	_check(
+		battle.phase == "RESULT"
+		and battle.controller.is_enemy_defeated(),
+		"结算导航没有建立在敌人已被击败的状态上"
+	)
 
 	var first_audio := AudioService.play_voice(&"test_audio")
 	var overlapping_audio := AudioService.play_voice(&"test_audio_again")

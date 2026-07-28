@@ -178,6 +178,30 @@ func set_enemy_hp(value: int) -> void:
 	_publish()
 
 
+func complete_turn() -> StringName:
+	if _phase != &"TURN_END" or _input_locked:
+		_reject_action("当前阶段不能结束回合")
+		return _phase
+	if is_enemy_defeated():
+		_phase = &"RESULT"
+		_phase_label = "正在结算"
+		_input_locked = true
+		_publish()
+		return _phase
+	_turn += 1
+	_phase = &"PLANNING"
+	_phase_label = "规划阶段"
+	_input_locked = false
+	_action_queue.fill(&"")
+	_publish_queue()
+	return _phase
+
+
+func is_enemy_defeated() -> bool:
+	var enemy: Dictionary = _mock.get("enemy", {})
+	return int(enemy.get("hp", 0)) <= 0
+
+
 func set_action_resource(current: int) -> void:
 	var resource: Dictionary = _mock.get("action_resource", {})
 	var maximum := maxi(int(resource.get("maximum", 3)), 0)

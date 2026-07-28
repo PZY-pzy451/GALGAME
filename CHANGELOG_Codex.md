@@ -1,8 +1,27 @@
 # Codex Changelog
 
+## FIX-001 — 战斗胜利条件门控（2026-07-28）
+
+- 修复第一章首场战斗在敌人仍有生命时点击“结束回合”便提前进入结算的问题。
+- 将回合结束校验收敛到 `BattleScreenController.complete_turn()`；仅当敌人生命小于等于 0 时进入 `RESULT` 并锁定输入。
+- 敌人仍存活时递增回合、返回 `PLANNING`、清空行动队列并恢复行动资源，UI 只渲染控制器返回的阶段。
+- 专项战斗流和完整真实点击流均改为三回合覆盖 `100 → 60 → 20 → 0`，明确断言前两回合不能请求结算。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `BATTLE_FLOW_OK`。
+- `APP_FULL_FLOW_OK: 69 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 69 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+- Windows 修复版 EXE 启动退出码：0。
+- Android 修复版 APK：v2/v3 签名有效、仅 `arm64-v8a`。
+- Windows EXE SHA-256：`C54B8C4F65167A32CCB9F35F6F64475A43AE5B6AE2D4D0FE44A80A55E54F5320`。
+- Android APK SHA-256：`07FB33DFC053DB052E1006C8A902E29E25EA92DBB413B59B3E4E313AC60AB4A2`。
+
 ## C18 — 纵向切片联调与跨平台交付（2026-07-28）
 
-- 将启动、菜单、首页、单词书、章节、剧情、战斗、题目、反馈、结算和战后剧情串为 51 步真实 Viewport 输入用例。
+- 将启动、菜单、首页、单词书、章节、剧情、战斗、题目、反馈、结算和战后剧情串为 69 步真实 Viewport 输入用例。
 - 在结算阶段制造真实磁盘写入失败，验证页面保持、ERROR 状态、待重试快照、CommonOverlay 重试和保存成功后继续剧情的完整恢复链。
 - 测试清单升级为 22 项并增加独立 `C18_VERTICAL_SLICE_OK` 入口；全套测试最终以 `HEADLESS_SUITE_OK: 22 tests` 和退出码 0 完成。
 - Windows 导出版本更新为 6.0.0；导出的单文件 EXE 已实际 headless 启动并以退出码 0 结束。
@@ -11,12 +30,12 @@
 
 ### 验证
 
-- `C18_VERTICAL_SLICE_OK: 51 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 69 verified steps`。
 - `HEADLESS_SUITE_OK: 22 tests`。
 - Windows EXE 启动退出码：0。
 - Android：包名 `com.zhenqing.gojuisekai`、versionCode `60000`、仅 `arm64-v8a`、v2/v3 签名有效。
-- Windows EXE SHA-256：`61E6EAD8D3858615C2D86FAE2392B4A40A3B182E13FFBC816B8B652908BAB5AD`。
-- Android APK SHA-256：`E9A86AF0EAA591868833443722164391D4946C0C12B84035D8FAEBF9D448FBD9`。
+- Windows EXE SHA-256：`C54B8C4F65167A32CCB9F35F6F64475A43AE5B6AE2D4D0FE44A80A55E54F5320`。
+- Android APK SHA-256：`07FB33DFC053DB052E1006C8A902E29E25EA92DBB413B59B3E4E313AC60AB4A2`。
 
 ## C17 — 测试与快照（2026-07-27）
 

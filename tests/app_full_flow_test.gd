@@ -78,7 +78,74 @@ func _ready() -> void:
 	await _click_named(app.current_screen.feedback_overlay, "ContinueFeedbackButton")
 	await _wait_for(func() -> bool: return app.current_screen.phase == "TURN_END" and not app.current_screen.end_turn_button.disabled, "反馈结束开放回合结束")
 	await _click_named(app.current_screen, "EndTurnButton")
-	if not await _wait_route(&"result", "战斗进入结算", 5000):
+	if not await _wait_for(
+		func() -> bool:
+			return (
+				app.current_route == &"battle"
+				and app.current_screen.phase == "PLANNING"
+				and app.current_screen.turn == 2
+			),
+		"敌人未被击败时进入第二回合"
+	):
+		return _finish()
+	_check(
+		app.current_screen.enemy_hp == 60
+		and app.current_screen.queued_items.all(
+			func(value: StringName) -> bool: return value == &""
+		)
+		and app.current_screen.energy_label.text.begins_with("3 / 3"),
+		"第二回合没有保留敌人生命并重置行动资源"
+	)
+
+	for expected_hp: int in [20, 0]:
+		await _click_named(app.current_screen, "ActionItem_echo_step")
+		await _click_named(app.current_screen, "ConfirmActionsButton")
+		await _wait_for(
+			func() -> bool:
+				return (
+					app.current_screen.phase == "QUESTION"
+					and app.current_screen.question_overlay.visible
+				),
+			"后续回合进入题目阶段"
+		)
+		await _click_named(
+			app.current_screen.question_overlay,
+			"AnswerAButton"
+		)
+		await _wait_for(
+			func() -> bool:
+				return (
+					app.current_screen.phase == "FEEDBACK"
+					and app.current_screen.feedback_overlay.visible
+				),
+			"后续回合进入反馈阶段",
+			3000
+		)
+		await _click_named(
+			app.current_screen.feedback_overlay,
+			"ContinueFeedbackButton"
+		)
+		await _wait_for(
+			func() -> bool:
+				return (
+					app.current_screen.phase == "TURN_END"
+					and app.current_screen.enemy_hp == expected_hp
+				),
+			"后续回合伤害结算"
+		)
+		await _click_named(app.current_screen, "EndTurnButton")
+		if expected_hp > 0:
+			if not await _wait_for(
+				func() -> bool:
+					return (
+						app.current_route == &"battle"
+						and app.current_screen.phase == "PLANNING"
+						and app.current_screen.turn == 3
+					),
+				"敌人剩余生命时继续第三回合"
+			):
+				return _finish()
+	if not await _wait_route(&"result", "敌人生命归零后进入结算", 5000):
 		return _finish()
 
 	# Force one real disk-write failure. The result screen must stay put,
