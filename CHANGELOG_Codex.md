@@ -1,5 +1,23 @@
 # Codex Changelog
 
+## C18 — 纵向切片联调与跨平台交付（2026-07-28）
+
+- 将启动、菜单、首页、单词书、章节、剧情、战斗、题目、反馈、结算和战后剧情串为 51 步真实 Viewport 输入用例。
+- 在结算阶段制造真实磁盘写入失败，验证页面保持、ERROR 状态、待重试快照、CommonOverlay 重试和保存成功后继续剧情的完整恢复链。
+- 测试清单升级为 22 项并增加独立 `C18_VERTICAL_SLICE_OK` 入口；全套测试最终以 `HEADLESS_SUITE_OK: 22 tests` 和退出码 0 完成。
+- Windows 导出版本更新为 6.0.0；导出的单文件 EXE 已实际 headless 启动并以退出码 0 结束。
+- 新增 Android arm64 预设和 ETC2/ASTC 导入，导出 API 24–36、arm64-v8a 的签名 APK；官方 `apksigner` 验证 v2/v3 签名通过。
+- 生成 Windows、Android 和双平台统一 V6.0.0 压缩包，并通过重新解压和 EXE/APK SHA-256 对比完成完整性验证。
+
+### 验证
+
+- `C18_VERTICAL_SLICE_OK: 51 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+- Windows EXE 启动退出码：0。
+- Android：包名 `com.zhenqing.gojuisekai`、versionCode `60000`、仅 `arm64-v8a`、v2/v3 签名有效。
+- Windows EXE SHA-256：`61E6EAD8D3858615C2D86FAE2392B4A40A3B182E13FFBC816B8B652908BAB5AD`。
+- Android APK SHA-256：`E9A86AF0EAA591868833443722164391D4946C0C12B84035D8FAEBF9D448FBD9`。
+
 ## C17 — 测试与快照（2026-07-27）
 
 - 新增机器可读 `tests/test_manifest.json`，登记 21 个 headless 测试、7 个主要场景的专项/集成测试映射和 12 张 UI 状态快照。

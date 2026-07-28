@@ -2,6 +2,7 @@ extends Control
 
 const APP_SCENE := preload("res://app/bootstrap/bootstrap.tscn")
 const TEST_SAVE_PATH := "user://app_full_flow_test.json"
+const RETRY_SAVE_PATH := "user://app_full_flow_retry/save.json"
 
 var failures: Array[String] = []
 var steps: Array[String] = []
@@ -80,9 +81,93 @@ func _ready() -> void:
 	if not await _wait_route(&"result", "战斗进入结算", 5000):
 		return _finish()
 
+	# Force one real disk-write failure. The result screen must stay put,
+	# unlock safely, then continue only after CommonOverlay retry succeeds.
+	SaveService.configure_storage_path(RETRY_SAVE_PATH)
 	await _click_named(app.current_screen, "ContinueStoryButton")
-	if not await _wait_route(&"narrative", "结算继续剧情", 5000):
+	if not await _wait_for(
+		func() -> bool:
+			return (
+				app.current_route == &"result"
+				and app.overlay.is_modal_open()
+				and SaveService.current_status == SaveService.STATUS_ERROR
+			),
+		"结算保存失败后留在原页",
+		5000
+	):
 		return _finish()
+	_check(
+		app.current_screen.controller.current_view_model.save_state
+		== &"ERROR",
+		"保存失败后结算页没有进入 ERROR 状态"
+	)
+	_check(
+		SaveService.has_pending_retry(),
+		"保存失败后没有保留可重试快照"
+	)
+	var retry_directory := ProjectSettings.globalize_path(
+		RETRY_SAVE_PATH.get_base_dir()
+	)
+	var make_directory_error := DirAccess.make_dir_recursive_absolute(
+		retry_directory
+	)
+	_check(
+		make_directory_error == OK,
+		"无法创建保存重试目录：%s" % make_directory_error
+	)
+	var observed_modal_actions: Array[StringName] = []
+	app.overlay.modal_action.connect(
+		func(action: StringName) -> void:
+			observed_modal_actions.append(action)
+	)
+	var modal_error := app.overlay.find_child(
+		"ModalErrorState",
+		true,
+		false
+	) as V6StatePanel
+	_check(modal_error != null, "错误模态缺少 ModalErrorState")
+	var retry_button := (
+		modal_error.retry_button()
+		if modal_error != null
+		else null
+	)
+	var observed_retry_presses := {"value": 0}
+	if retry_button != null:
+		retry_button.pressed.connect(
+			func() -> void: observed_retry_presses.value += 1
+		)
+		await get_tree().create_timer(
+			DesignTokens.MOTION_PANEL + 0.05
+		).timeout
+		await _click_control(retry_button, "RetryButton")
+	await get_tree().process_frame
+	_check(
+		observed_modal_actions == [&"retry_save"],
+		"真实点击未发出 retry_save：%s"
+		% [observed_modal_actions]
+	)
+	_check(
+		observed_retry_presses.value == 1,
+		"RetryButton pressed 次数错误：%s"
+		% observed_retry_presses.value
+	)
+	if not await _wait_route(&"narrative", "保存重试后继续剧情", 5000):
+		failures.append(
+			"重试诊断：route=%s save=%s pending_save=%s app_busy=%s modal=%s"
+			% [
+				app.current_route,
+				SaveService.current_status,
+				SaveService.has_pending_retry(),
+				app.save_navigation_running,
+				app.overlay.is_modal_open(),
+			]
+		)
+		return _finish()
+	_check(
+		not SaveService.has_pending_retry()
+		and SaveService.current_status == SaveService.STATUS_SUCCESS,
+		"保存重试成功后仍残留失败状态"
+	)
 	_check(app.current_screen.after_battle, "结算后的剧情未收到 after_battle ViewModel")
 	if app.current_screen.controller.current_view_model.is_typing:
 		await _click_named(app.current_screen, "AdvanceButton")
@@ -156,7 +241,12 @@ func _check(condition: bool, message: String) -> void:
 func _finish() -> void:
 	_restore_default_storage()
 	if failures.is_empty():
-		print("APP_FULL_FLOW_OK: %d verified steps" % steps.size())
+		var success_label := (
+			"C18_VERTICAL_SLICE_OK"
+			if name == "C18VerticalSliceTest"
+			else "APP_FULL_FLOW_OK"
+		)
+		print("%s: %d verified steps" % [success_label, steps.size()])
 		for step in steps:
 			print("  - " + step)
 		get_tree().quit(0)
@@ -179,7 +269,15 @@ func _restore_default_storage() -> void:
 
 
 func _cleanup_test_storage() -> void:
-	for suffix: String in ["", ".bak", ".tmp", ".corrupt"]:
-		var path := TEST_SAVE_PATH + suffix
-		if FileAccess.file_exists(path):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	for base_path: String in [TEST_SAVE_PATH, RETRY_SAVE_PATH]:
+		for suffix: String in ["", ".bak", ".tmp", ".corrupt"]:
+			var path := base_path + suffix
+			if FileAccess.file_exists(path):
+				DirAccess.remove_absolute(
+					ProjectSettings.globalize_path(path)
+				)
+	var retry_directory := ProjectSettings.globalize_path(
+		RETRY_SAVE_PATH.get_base_dir()
+	)
+	if DirAccess.dir_exists_absolute(retry_directory):
+		DirAccess.remove_absolute(retry_directory)

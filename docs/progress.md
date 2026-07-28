@@ -23,9 +23,8 @@
 - [x] C14 FeedbackOverlay：正确条、三段纠音、资源浮字、底层锁、重播白名单和唯一完成。
 - [x] C15 Pause 与 Result：设置后仍暂停、学习/战斗结算、无评级、保存状态和继续门控。
 - [x] C16 输入与响应式：鼠标/触摸同语义、统一返回、有效焦点环、SafeArea 与六种画幅验证。
-- [x] C17 测试与快照：21 项一键 headless 套件、7 场景覆盖映射、Signal 去重和 12 张状态快照。
-- [ ] C18 纵向切片联调。
-- 后续任务不得跨过 C18 提前实现。
+- [x] C17 测试与快照：22 项一键 headless 套件、7 场景覆盖映射、Signal 去重和 12 张状态快照。
+- [x] C18 纵向切片联调：51 步真实输入、保存失败恢复、Windows/Android 导出与双平台交付包。
 
 ## 当前状态
 
@@ -38,6 +37,8 @@
 - [x] 修复主菜单与战斗卡片的鼠标输入拦截问题。
 - [x] 使用真实 Viewport 鼠标事件完成全流程端到端验证。
 - [x] 导出并验证 Windows x64 单文件独立运行包。
+- [x] 导出并验证 Android arm64 签名 APK。
+- [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
 
 ## 验收口径
 
@@ -45,6 +46,7 @@
 - 设计稿中的主要页面均可通过真实交互到达。
 - 界面在目标分辨率及常见窗口尺寸下无明显裁切或重叠。
 - 无 GDScript 解析错误、无启动期错误。
+- Windows/Android 产物可解包且与发布目录 SHA-256 一致。
 
 ## 完成摘要
 
@@ -56,7 +58,7 @@
 - 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、重复和未知请求不会修改已提交状态。
 - 视觉基线：`tests/snapshots/` 中保存 12 张 1920×1080 实际运行快照。
 - 输入修复：透明通用覆盖层不再拦截底层控件；行动卡片的展示子节点不再吞掉卡片点击、长按或拖放。
-- Windows 交付：`dist/五十音异世界_Windows_x64_V5.0.0.zip`，解压后双击 `五十音异世界.exe` 即可运行。
+- 跨平台交付：`dist/五十音异世界_V6.0.0_可运行包.zip`，包含 Windows x64 单文件 EXE 与 Android arm64 签名 APK。
 
 ## 验证结果
 
@@ -76,15 +78,19 @@
 - `tests/c13_question_overlay_test.tscn`：`C13_QUESTION_OVERLAY_OK`，覆盖八个题目矩形、选择/输入/排序三题型、标准/慢速音互斥、辅助状态和唯一提交锁。
 - `tests/c14_feedback_overlay_test.tscn`：`C14_FEEDBACK_OVERLAY_OK`，覆盖七个反馈矩形、底层输入阻断、正确反馈、错误三段信息、资源浮字、重播与唯一完成。
 - `tests/c15_pause_result_test.tscn`：`C15_PAUSE_RESULT_OK`，覆盖暂停遮罩/面板、设置后保持暂停、八个结算矩形、学习/战斗摘要、无评级和保存失败重试门控。
+- `tests/c16_input_responsive_test.tscn`：`C16_INPUT_RESPONSIVE_OK: 6 aspect ratios`，覆盖鼠标/触摸、Android 返回、焦点过滤、SafeArea 与六种画幅。
+- `tests/c17_test_coverage_test.tscn`：`C17_TEST_COVERAGE_OK: 22 tests, 7 scenes, 12 snapshots`，覆盖测试映射、快照完整性和 Signal 生命周期。
+- `tests/c18_vertical_slice_test.tscn`：`C18_VERTICAL_SLICE_OK: 51 verified steps`，包含结算真实写入失败和重试恢复。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 49 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情打字机、暂停、行动卡、错误答案反馈、结算与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 51 verified steps`，覆盖新旅途、设置、首页、单词书、章节、剧情打字机、暂停、行动卡、错误答案反馈、结算保存失败恢复与返回首页。
 - 主场景无交互启动 240 帧：通过。
-- `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK`。
-- Windows Release EXE 独立启动并进入首页：通过。
-- V5.0.0 ZIP 清单和 SHA-256 校验：通过。
-- 实际渲染：1920×1080、2160×1080、2340×1080、1920×1200、1440×1080 均完成；接近 4:3 的首页与战斗界面已人工检查，无核心操作裁切。
+- `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
+- Windows V6 Release EXE 独立启动退出码 0：通过。
+- Android V6 arm64 APK v2/v3 签名、Manifest、ABI 和项目资源校验：通过。
+- 三个 V6.0.0 ZIP 重新解包及 SHA-256 对比：通过。
+- 实际渲染：1920×1080、2160×1080、2400×1080、1920×1200、1440×1080、1280×720 均完成，无核心操作裁切。
 - C01 独立预览：1920×1080 实际渲染通过；1280×720、2400×1080 无错误运行。
 - C02 覆盖层：1920×1080 模态与三条 Toast 实际渲染通过；真实输入阻断、模态焦点恢复和重叠全局锁通过。
 - C03 启动页：1920×1080 加载态与错误态实际渲染通过；重试焦点、安全区版本信息和恢复说明均已人工检查。

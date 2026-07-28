@@ -22,7 +22,8 @@
     {"id": "BATTLE_FLOW", "scene": "res://tests/battle_flow_test.tscn"},
     {"id": "UI_SMOKE", "scene": "res://tests/ui_smoke.tscn"},
     {"id": "APP_FULL_FLOW", "scene": "res://tests/app_full_flow_test.tscn"},
-    {"id": "C17", "scene": "res://tests/c17_test_coverage_test.tscn"}
+    {"id": "C17", "scene": "res://tests/c17_test_coverage_test.tscn"},
+    {"id": "C18", "scene": "res://tests/c18_vertical_slice_test.tscn"}
   ],
   "major_scenes": [
     {

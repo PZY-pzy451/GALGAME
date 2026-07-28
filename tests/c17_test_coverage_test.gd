@@ -37,7 +37,7 @@ func _load_manifest() -> Dictionary:
 func _check_test_manifest(manifest: Dictionary) -> void:
 	var ids: Dictionary = {}
 	var test_entries: Array = manifest.get("headless_tests", [])
-	_expect(test_entries.size() >= 21, "headless 测试清单不完整")
+	_expect(test_entries.size() >= 22, "headless 测试清单不完整")
 	for entry_value: Variant in test_entries:
 		var entry := entry_value as Dictionary
 		var test_id := StringName(entry.get("id", ""))
@@ -201,7 +201,7 @@ func _expect(condition: bool, message: String) -> void:
 
 func _finish() -> void:
 	if failures.is_empty():
-		print("C17_TEST_COVERAGE_OK: 21 tests, 7 scenes, 12 snapshots")
+		print("C17_TEST_COVERAGE_OK: 22 tests, 7 scenes, 12 snapshots")
 		get_tree().quit(0)
 		return
 	for failure: String in failures:
