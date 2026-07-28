@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N13 — V7.0 完全静音模式（2026-07-28）
+
+- 新增静态类型 `SilentModeData`、`SilentSignatureData`、Loader 与 C11 独立数据配置，校验章节、遭遇、阶段、角色映射、四轮顺序及触觉序列。
+- `SilentModeController` 实现 `LOADING/PLAYING_CUE/AWAITING_CHOICE/FEEDBACK/COMPLETED/ERROR` 状态机；特征播报与反馈期间锁定选择，错误选择安全重播。
+- 四种同伴特征分别使用呼吸环、铠甲片、尾尖曲线和肚鸣涟漪，并配有不同振动长度与强度；完成需要四名同伴全部被辨认。
+- `SilentModeOverlay` 内没有 `Label`、`RichTextLabel`、文本输入或 `AudioStreamPlayer`；所有按钮文字为空，关闭、重试和状态反馈由 `SilentSignatureGlyph` 绘制。
+- C11 框架 Controller 只发布经过 Loader 校验的只读配置，View 发出入口 Signal，Screen 组合 Overlay；Autoload 不持有具体控件。
+- 结果载荷不包含正确率、伤害、评级、排名、物品交易或永久关系变化，战斗行动对象仍只有 `ActionItemViewModel`。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N13_SUITE_OK: 14 tests`。
+- `N13_COMPLETE_SILENCE_OK: 4 companions, haptic + visual only, C11 entry`。
+- `N08_SEION_CHAPTER_FRAMEWORK_OK`、`N10_ENCOUNTER_DATA_FRAMEWORK_OK`、`N12_WAIT_CONSENT_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`，包含首战三回合胜利门禁。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N12 — V7.0 等待与同意交互（2026-07-28）
 
 - 新增静态类型 `WaitConsentInteractionData`、Loader 与两条正史配置，覆盖 P00 未完成便签许可和 C07 白茧十次呼吸。

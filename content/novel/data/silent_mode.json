@@ -1,0 +1,40 @@
+{
+  "id": "SILENT-C11-COMPANION-RECOGNITION",
+  "chapter_id": "C11",
+  "encounter_id": "ENC-11",
+  "phase_id": "complete_silence",
+  "text_enabled": false,
+  "standard_audio_enabled": false,
+  "feedback_seconds": 0.25,
+  "signatures": [
+    {
+      "signature_id": "breath",
+      "character_id": "CHR-MIO",
+      "visual_pattern": "BREATH_RING",
+      "haptic_pattern_ms": [90, 90, 170],
+      "haptic_amplitude": 0.35
+    },
+    {
+      "signature_id": "armor",
+      "character_id": "CHR-REN",
+      "visual_pattern": "ARMOR_PLATES",
+      "haptic_pattern_ms": [180, 70, 180],
+      "haptic_amplitude": 0.8
+    },
+    {
+      "signature_id": "tail_tip",
+      "character_id": "CHR-KITSUNE",
+      "visual_pattern": "TAIL_CURVE",
+      "haptic_pattern_ms": [60, 60, 60, 60, 60],
+      "haptic_amplitude": 0.45
+    },
+    {
+      "signature_id": "stomach",
+      "character_id": "CHR-MARU",
+      "visual_pattern": "STOMACH_RIPPLE",
+      "haptic_pattern_ms": [240],
+      "haptic_amplitude": 0.65
+    }
+  ],
+  "round_order": ["breath", "armor", "tail_tip", "stomach"]
+}

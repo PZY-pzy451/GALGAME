@@ -4,6 +4,7 @@ class_name ChapterFrameworkController
 signal view_model_changed(view_model: ChapterFrameworkViewModel)
 signal navigation_requested(route: StringName, payload: Dictionary)
 signal wait_interaction_requested(interaction: Dictionary)
+signal silent_mode_requested(mode: Dictionary)
 
 var current_view_model := ChapterFrameworkViewModel.new()
 
@@ -15,12 +16,14 @@ var _framework: ChapterFrameworkData
 var _chapter: ChapterContentData
 var _wait_interactions: Array[WaitConsentInteractionData] = []
 var _wait_interaction: WaitConsentInteractionData
+var _silent_mode: SilentModeData
 var _chapter_view: Dictionary = {}
 var _state: StringName = &"LOADING"
 var _status_message: String = "正在读取章节框架…"
 var _locked: bool = false
 var _loader := ChapterFrameworkLoader.new()
 var _wait_loader := WaitConsentInteractionLoader.new()
+var _silent_loader := SilentModeLoader.new()
 
 
 func _init(
@@ -88,6 +91,17 @@ func request_wait_interaction() -> void:
 	)
 
 
+func request_silent_mode() -> void:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _silent_mode == null
+		or _requested_chapter_id != &"C11"
+	):
+		return
+	silent_mode_requested.emit(_silent_mode.to_dictionary())
+
+
 func is_locked() -> bool:
 	return _locked
 
@@ -149,6 +163,15 @@ func _load_framework() -> void:
 	_wait_interactions = _wait_interactions_from(
 		wait_payload.get("interactions", [])
 	)
+	var silent_payload := _silent_loader.load_mode()
+	if not bool(silent_payload.get("ok", false)):
+		_set_error(silent_payload.get("errors", []))
+		return
+	var silent_value: Variant = silent_payload.get("mode")
+	if not silent_value is SilentModeData:
+		_set_error(["完全静音配置未生成有效模型"])
+		return
+	_silent_mode = silent_value as SilentModeData
 	_framework = _loader.find_framework(
 		_frameworks,
 		_requested_chapter_id
@@ -171,6 +194,8 @@ func _load_framework() -> void:
 		if not chapter_wait_interactions.is_empty()
 		else null
 	)
+	if _requested_chapter_id != _silent_mode.chapter_id:
+		_silent_mode = null
 	_chapter_view = _build_chapter_view()
 	_state = &"NORMAL"
 	_status_message = "章节框架已就绪"
@@ -265,6 +290,12 @@ func _build_chapter_view() -> Dictionary:
 		"wait_interaction": (
 			_wait_interaction.to_interaction_dictionary()
 			if _wait_interaction != null
+			else {}
+		),
+		"silent_mode_configured": _silent_mode != null,
+		"silent_mode": (
+			_silent_mode.to_dictionary()
+			if _silent_mode != null
 			else {}
 		),
 		"acceptance": _chapter.acceptance,
@@ -380,6 +411,7 @@ func _set_error(errors_value: Variant) -> void:
 	_framework = null
 	_chapter = null
 	_wait_interaction = null
+	_silent_mode = null
 	_chapter_view.clear()
 	_state = &"ERROR"
 	_locked = false

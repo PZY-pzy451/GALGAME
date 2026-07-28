@@ -6,6 +6,7 @@ class_name ChapterFrameworkScreen
 var view: ChapterFrameworkView
 var controller: ChapterFrameworkController
 var wait_overlay: WaitConsentOverlay
+var silent_overlay: SilentModeOverlay
 
 
 func _background_variant() -> int:
@@ -13,6 +14,9 @@ func _background_variant() -> int:
 
 
 func _focus_default() -> void:
+	if silent_overlay != null and silent_overlay.visible:
+		silent_overlay.call_deferred("_focus_default")
+		return
 	if wait_overlay != null and wait_overlay.visible:
 		wait_overlay.call_deferred("_focus_default")
 		return
@@ -57,10 +61,22 @@ func _build(root: Control) -> void:
 	controller.wait_interaction_requested.connect(
 		_on_wait_interaction_requested
 	)
+	view.silent_mode_requested.connect(
+		controller.request_silent_mode
+	)
+	controller.silent_mode_requested.connect(
+		_on_silent_mode_requested
+	)
 	wait_overlay = WaitConsentOverlay.new()
 	wait_overlay.name = "ChapterWaitConsentOverlay"
 	root.add_child(wait_overlay)
 	wait_overlay.closed.connect(
+		func() -> void: view.focus_default()
+	)
+	silent_overlay = SilentModeOverlay.new()
+	silent_overlay.name = "ChapterSilentModeOverlay"
+	root.add_child(silent_overlay)
+	silent_overlay.dismissed.connect(
 		func() -> void: view.focus_default()
 	)
 	retry_requested.connect(controller.retry_load)
@@ -88,3 +104,7 @@ func _on_wait_interaction_requested(
 	interaction: Dictionary
 ) -> void:
 	wait_overlay.present_interaction(interaction)
+
+
+func _on_silent_mode_requested(mode: Dictionary) -> void:
+	silent_overlay.present(mode)

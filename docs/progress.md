@@ -19,7 +19,7 @@
 - [x] N10 遭遇数据框架：16 条遭遇、48 个有序阶段、目标/演出请求/完成条件/结算配置及框架展示。
 - [x] N11 多模态表达接口：音频选择、文本、排序、手势图标与证据组合共用数据 Schema、Controller 校验和结构化无评分提交。
 - [x] N12 等待与同意交互：C07 十次吸气/呼气、催促归零、P00 请求许可、有效拒绝、无倒计时与 C07 框架真实入口。
-- [ ] N13 完全静音模式。
+- [x] N13 完全静音模式：C11 关闭文字与标准音，以四种角色图形和触觉节奏完成同伴辨认。
 - [ ] N14 众声篇章节框架。
 - [ ] N15 失败记录系统。
 - [ ] N16 结局与二周目。
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N12 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–C11 的章节框架、学习配置和遭遇流程，并使用多模态表达及无倒计时等待/同意接口。
+- [x] V7.0 N00–N13 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–C11 的章节框架、学习配置和遭遇流程，并使用多模态表达、无倒计时等待/同意及 C11 完全静音接口。
 
 ## 验收口径
 
@@ -81,6 +81,7 @@
 - 遭遇框架：16 条遭遇、48 个阶段统一配置目标、演出请求、完成条件与结算；C10A 无独立遭遇，C01 三阶段与运行战斗一致。
 - 多模态表达：音频选择、文本、排序、手势图标和证据组合统一由数据配置、Controller 验证并提交结构化结果，不生成总分、评级、伤害或关系变化。
 - 等待与同意：C07 每次呼吸经过吸气/呼气并锁定重复输入，十次后才完成；催促清零；P00 同意/拒绝均为有效唯一结果且不扣永久关系。
+- 完全静音：C11 关闭文字和标准音，以吸气、铠甲、尾尖、肚鸣的图形及振动节奏辨认四名同伴；错误选择只重播，不计分或扣关系。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
 - 持久化：`SaveService` 使用 `user://shion_save.json`；schema v2 分离剧情位置、选择旗标、学习进度、关系状态和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1 并在主文件损坏时自动恢复。
@@ -123,6 +124,7 @@
 - `tests/n10_encounter_data_framework_test.tscn`：`N10_ENCOUNTER_DATA_FRAMEWORK_OK: 16 encounters, 48 phases`，覆盖唯一章节挂接、阶段完整性、C01 运行阶段对齐、关键结算护栏、异常数据拒绝、C10A 不适用与真实 Label 渲染。
 - `tests/n11_multimodal_expression_test.tscn`：`N11_MULTIMODAL_EXPRESSION_OK: 5 modes, 5 structured submissions`，覆盖五种模式、真实鼠标、音频互斥、手势图标、证据组合门控、唯一提交、非法数据拒绝与无评分载荷。
 - `tests/n12_wait_consent_interaction_test.tscn`：`N12_WAIT_CONSENT_OK: 10 breaths, valid refusal, no countdown`，覆盖十次真实呼吸、阶段输入锁、催促归零、许可双有效、无关系扣减、倒计时字段拒绝、错误重试和 C07 真实入口。
+- `tests/n13_complete_silence_mode_test.tscn`：`N13_COMPLETE_SILENCE_OK: 4 companions, haptic + visual only, C11 entry`，覆盖四种角色特征和触觉节奏、无文字/无标准音节点、错误重播、输入锁、唯一完成、非法数据拒绝与 C11 真实入口。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
@@ -137,3 +139,17 @@
 - C02 覆盖层：1920×1080 模态与三条 Toast 实际渲染通过；真实输入阻断、模态焦点恢复和重叠全局锁通过。
 - C03 启动页：1920×1080 加载态与错误态实际渲染通过；重试焦点、安全区版本信息和恢复说明均已人工检查。
 - C04 主菜单：1920×1080 无存档/有存档实际渲染通过；1280×720、2400×1080 无错误运行，关键控件自动测量误差均不超过 8px。
+
+## V7.0 N13 完全静音模式
+
+- 新增 `SilentModeData`、`SilentSignatureData`、Loader 和独立 JSON，将 C11 / ENC-11 / `complete_silence` 与四种同伴特征建立严格引用。
+- 米欧吸气、莲的铠甲、狐妖尾尖和丸丸肚鸣分别配置不同的矢量图形、振动长度与振动强度；不添加交付包外角色事实。
+- `SilentModeController` 采用有限状态机，特征播报与反馈期间锁定选择；错误选择只记录并重播当前特征，四轮正确后唯一完成。
+- `SilentModeOverlay` 不含任何文本或标准音频节点；按钮文字为空，关闭、重试、错误和完成均由绘制图形表达。
+- C11 框架提供进入静音体验的真实文本按钮；覆盖层打开后只保留图形与振动，无振动设备仍可通过视觉特征完成。
+- 完成载荷只包含稳定引用、已辨认角色、错误次数和可访问通道，不包含评分、伤害、排名、交易或永久关系变化。
+- `V7_N00_N13_SUITE_OK: 14 tests`、`N13_COMPLETE_SILENCE_OK: 4 companions, haptic + visual only, C11 entry`、`APP_FULL_FLOW_OK: 136 verified steps`、`C18_VERTICAL_SLICE_OK: 136 verified steps` 与 `HEADLESS_SUITE_OK: 22 tests` 全部通过。
+- 完整流程继续验证首战前两回合不会结算，敌人第三回合生命归零后才进入结果页。
+- `game-developer` 技能的数据驱动、有限状态机、Command 输入和 Observer Signal 原则用于 N13。
+- 用户已有的 `app/bootstrap/bootstrap.tscn` 与 `assets/themes/main_theme.tres` 修改继续保留，不纳入 N13。
+- 下一项严格按计划进入 N14 众声篇章节框架。

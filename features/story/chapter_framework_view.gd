@@ -6,6 +6,7 @@ signal catalog_requested
 signal previous_requested
 signal next_requested
 signal wait_interaction_requested
+signal silent_mode_requested
 
 var current_view_model := ChapterFrameworkViewModel.new()
 var back_button: V6Button
@@ -22,6 +23,9 @@ var encounter_label: Label
 var wait_interaction_panel: PanelContainer
 var wait_interaction_label: Label
 var wait_interaction_button: V6Button
+var silent_mode_panel: PanelContainer
+var silent_mode_label: Label
+var silent_mode_button: V6Button
 var mock_state_label: Label
 var acceptance_label: Label
 var input_lock: Control
@@ -173,9 +177,27 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	wait_interaction_button.disabled = (
 		view_model.input_locked or not wait_configured
 	)
+	var silent_configured := bool(
+		chapter.get("silent_mode_configured", false)
+	)
+	var silent_value: Variant = chapter.get("silent_mode", {})
+	var silent_mode: Dictionary = (
+		silent_value as Dictionary
+		if silent_value is Dictionary
+		else {}
+	)
+	silent_mode_panel.visible = silent_configured
+	if silent_configured:
+		silent_mode_label.text = (
+			"完全静音体验 · %s · 无文字 / 无标准音"
+			% silent_mode.get("mode_id", &"")
+		)
+	silent_mode_button.disabled = (
+		view_model.input_locked or not silent_configured
+	)
 	mock_state_label.text = (
 		"FRAMEWORK MOCK · %s\n"
-		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s"
+		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s · 静音 %s"
 	) % [
 		chapter.get("mock_status", &""),
 		chapter.get("mock_checkpoint_id", &""),
@@ -183,6 +205,7 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 		chapter.get("mock_encounter_state", &""),
 		chapter.get("mock_learning_state", &""),
 		&"CONFIGURED" if wait_configured else &"NOT_APPLICABLE",
+		&"CONFIGURED" if silent_configured else &"NOT_APPLICABLE",
 	]
 	acceptance_label.text = "章节验收语义 · %s" % str(
 		chapter.get("acceptance", "")
@@ -219,6 +242,9 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	catalog_button.disabled = view_model.input_locked
 	wait_interaction_button.disabled = (
 		view_model.input_locked or not wait_configured
+	)
+	silent_mode_button.disabled = (
+		view_model.input_locked or not silent_configured
 	)
 	input_lock.visible = view_model.input_locked
 
@@ -373,6 +399,30 @@ func _build_view() -> void:
 	wait_interaction_panel = _section_panel(wait_row)
 	wait_interaction_panel.name = "FrameworkWaitInteractionPanel"
 	content.add_child(wait_interaction_panel)
+	var silent_row := UIFactory.hbox(DesignTokens.SPACE_M)
+	silent_row.name = "FrameworkSilentModeRow"
+	silent_mode_label = _content_label(
+		"FrameworkSilentModeLabel",
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.TEXT_SECONDARY,
+		72.0
+	)
+	silent_mode_label.size_flags_horizontal = (
+		Control.SIZE_EXPAND_FILL
+	)
+	silent_row.add_child(silent_mode_label)
+	silent_mode_button = V6Button.new()
+	silent_mode_button.name = "FrameworkSilentModeButton"
+	silent_mode_button.text = "体验完全静音"
+	silent_mode_button.visual_style = V6Button.VisualStyle.PRIMARY
+	silent_mode_button.custom_minimum_size = Vector2(280.0, 72.0)
+	silent_mode_button.pressed.connect(
+		func() -> void: silent_mode_requested.emit()
+	)
+	silent_row.add_child(silent_mode_button)
+	silent_mode_panel = _section_panel(silent_row)
+	silent_mode_panel.name = "FrameworkSilentModePanel"
+	content.add_child(silent_mode_panel)
 	mock_state_label = _content_label(
 		"FrameworkMockStateLabel",
 		DesignTokens.FONT_CAPTION,
