@@ -1,6 +1,6 @@
 param(
     [string]$GodotExecutable = $env:GODOT_BIN,
-    [int]$QuitAfterFrames = 1800
+    [int]$QuitAfterFrames = 10000
 )
 
 $ErrorActionPreference = "Stop"

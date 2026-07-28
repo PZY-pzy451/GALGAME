@@ -165,6 +165,9 @@ func _entry_dictionary(
 	framework: ChapterFrameworkData
 ) -> Dictionary:
 	var is_framework := framework != null
+	var learning_unit := (
+		chapter.learning_units[0] as LearningUnitData
+	)
 	var progress := 0
 	if chapter.chapter_id == &"P00":
 		progress = _save_progress
@@ -181,9 +184,16 @@ func _entry_dictionary(
 		"progress": progress,
 		"description": chapter.core,
 		"objective": chapter.goal,
-		"scope": chapter.learning_focus,
+		"scope": "%s · 题型 %s" % [
+			learning_unit.focus,
+			" / ".join(
+				PackedStringArray(
+					learning_unit.allowed_question_modes
+				)
+			),
+		],
 		"region": "清音篇 · %s" % chapter.location,
-		"glyphs": chapter.learning_focus,
+		"glyphs": "・".join(learning_unit.kana),
 		"reward": " · ".join(
 			PackedStringArray(chapter.rewards)
 		),

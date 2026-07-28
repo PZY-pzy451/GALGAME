@@ -2,239 +2,201 @@
   {
     "chapter_id": "P00",
     "focus": "不正式考核；播放、等待、文字输入、确认、返回。",
-    "vocabulary": [
-      "おはよう",
-      "ありがとう",
-      "まって",
-      "ここ",
-      "なまえ"
-    ],
+    "kana": ["お", "あ", "ま", "こ", "な"],
+    "vocabulary": ["おはよう", "ありがとう", "まって", "ここ", "なまえ"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "只回顾播放、等待和本人确认，不计分且不要求重复发声。",
+    "review_from": [],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C01",
     "focus": "新假名「あ」；听音识别、字形选择、一次无提示提取。",
-    "vocabulary": [
-      "あ",
-      "あう",
-      "あい",
-      "あお",
-      "あさ"
-    ],
+    "kana": ["あ"],
+    "vocabulary": ["あ", "あう", "あい", "あお", "あさ"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "回顾 P00 的等待和本人确认，再完成「あ」的听音、字形与无提示提取。",
+    "review_from": ["P00_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C02",
     "focus": "い・う・え・お及元音复习；听音、排序、场景词。",
-    "vocabulary": [
-      "いえ",
-      "うえ",
-      "あお",
-      "いい",
-      "え",
-      "お"
-    ],
+    "kana": ["い", "う", "え", "お"],
+    "vocabulary": ["いえ", "うえ", "あお", "いい", "え", "お"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "把 C01 的「あ」并入五元音，以混合听辨、顺序和场景词完成复习。",
+    "review_from": ["C01_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C03",
     "focus": "か・き・く；かお、きく、くち、かく。",
-    "vocabulary": [
-      "かお",
-      "きく",
-      "くち",
-      "かく",
-      "あか"
-    ],
+    "kana": ["か", "き", "く"],
+    "vocabulary": ["かお", "きく", "くち", "かく", "あか"],
+    "question_modes": ["SELECT", "SORT"],
+    "review_direction": "在 C02 五元音上组合か・き・く，用图示与排序核对场景词。",
+    "review_from": ["C02_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C04",
     "focus": "け・こ与か行复习；こえ、ここ、きく、かく。",
-    "vocabulary": [
-      "こえ",
-      "ここ",
-      "きく",
-      "かく",
-      "いけ"
-    ],
+    "kana": ["け", "こ"],
+    "vocabulary": ["こえ", "ここ", "きく", "かく", "いけ"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "回顾 C03 的か・き・く，补全け・こ并以不完整证据完成か行复习。",
+    "review_from": ["C03_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C05",
     "focus": "さ行；かさ、あさ、すき、いす、そこ。",
-    "vocabulary": [
-      "かさ",
-      "あさ",
-      "すき",
-      "いす",
-      "そこ",
-      "しお"
-    ],
+    "kana": ["さ", "し", "す", "せ", "そ"],
+    "vocabulary": ["かさ", "あさ", "すき", "いす", "そこ", "しお"],
+    "question_modes": ["SELECT", "SORT"],
+    "review_direction": "从 C04 的か行词进入さ行，通过并排信息复习词义，不把真实恐惧判成错误。",
+    "review_from": ["C04_LEARN"],
     "emotional_safety": "high"
   },
   {
     "chapter_id": "C06",
     "focus": "た行；とき、て、した、つき、ちち。",
-    "vocabulary": [
-      "とき",
-      "て",
-      "した",
-      "つき",
-      "ちち",
-      "たつ"
-    ],
+    "kana": ["た", "ち", "つ", "て", "と"],
+    "vocabulary": ["とき", "て", "した", "つき", "ちち", "たつ"],
+    "question_modes": ["SELECT", "SORT"],
+    "review_direction": "连接 C05 的さ行场景词，以时间顺序和共同决定复习た行。",
+    "review_from": ["C05_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C07",
     "focus": "な行；なに、ねる、なか、いぬ、ぬの。",
-    "vocabulary": [
-      "なに",
-      "ねる",
-      "なか",
-      "いぬ",
-      "ぬの",
-      "この"
-    ],
+    "kana": ["な", "に", "ぬ", "ね", "の"],
+    "vocabulary": ["なに", "ねる", "なか", "いぬ", "ぬの", "この"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "从 C06 的时间词转向提问与等待，用开放输入复习な行且不追求自动正确。",
+    "review_from": ["C06_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C08",
     "focus": "は行；ふね、はな、ひと、ほし、へや。",
-    "vocabulary": [
-      "ふね",
-      "はな",
-      "ひと",
-      "ほし",
-      "へや",
-      "はは"
-    ],
+    "kana": ["は", "ひ", "ふ", "へ", "ほ"],
+    "vocabulary": ["ふね", "はな", "ひと", "ほし", "へや", "はは"],
+    "question_modes": ["SELECT", "SORT"],
+    "review_direction": "承接 C07 的な行，以路线、人物和物件的排序复习は行并保留真实损失。",
+    "review_from": ["C07_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C09",
     "focus": "ま行；みお、あめ、みみ、まえ、もの。",
-    "vocabulary": [
-      "みお",
-      "あめ",
-      "みみ",
-      "まえ",
-      "もの",
-      "うみ"
-    ],
+    "kana": ["ま", "み", "む", "め", "も"],
+    "vocabulary": ["みお", "あめ", "みみ", "まえ", "もの", "うみ"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "从 C08 的人物词进入ま行，以本人确认的名字输入复习，不要求重复说名字。",
+    "review_from": ["C08_LEARN"],
     "emotional_safety": "high"
   },
   {
     "chapter_id": "C10A",
     "focus": "や行；ゆめ、よる、やま、やる。",
-    "vocabulary": [
-      "ゆめ",
-      "よる",
-      "やま",
-      "やる",
-      "へや"
-    ],
+    "kana": ["や", "ゆ", "よ"],
+    "vocabulary": ["ゆめ", "よる", "やま", "やる", "へや"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "承接 C09 的ま行，用逐段记录与边界表达复习や行，不把合作等同于原谅。",
+    "review_from": ["C09_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C10B",
     "focus": "ら行；うた、ひかり、よる、かえる。",
-    "vocabulary": [
-      "うた",
-      "ひかり",
-      "よる",
-      "かえる",
-      "そら",
-      "これ"
-    ],
+    "kana": ["ら", "り", "る", "れ", "ろ"],
+    "vocabulary": ["うた", "ひかり", "よる", "かえる", "そら", "これ"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "从 C10A 的完整记录进入歌词排序与ら行输入，允许他人暂不接收真相。",
+    "review_from": ["C10A_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C11",
     "focus": "わ、を、ん和清音综合；句子级提取。",
-    "vocabulary": [
-      "わたし",
-      "かわ",
-      "ほん",
-      "またあう",
-      "ことば",
-      "こえ"
+    "kana": ["わ", "を", "ん"],
+    "vocabulary": ["わたし", "かわ", "ほん", "またあう", "ことば", "こえ"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "综合五元音、か至ら行与わ・を・ん，以句子级提取收束清音篇。",
+    "review_from": [
+      "C02_LEARN",
+      "C04_LEARN",
+      "C05_LEARN",
+      "C06_LEARN",
+      "C07_LEARN",
+      "C08_LEARN",
+      "C09_LEARN",
+      "C10A_LEARN",
+      "C10B_LEARN"
     ],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C12",
     "focus": "が行与清浊对比；かげ、かぎ、ごご、がんばる。",
-    "vocabulary": [
-      "かげ",
-      "かぎ",
-      "ごご",
-      "ぐあい",
-      "がんばる"
-    ],
+    "kana": ["が", "ぎ", "ぐ", "げ", "ご"],
+    "vocabulary": ["かげ", "かぎ", "ごご", "ぐあい", "がんばる"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "以 C04 的か行和 C11 清音综合为基线，成对比较か/が并允许休息。",
+    "review_from": ["C04_LEARN", "C11_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C13",
     "focus": "ざ行；じぶん、かぜ、みず、ちず。",
-    "vocabulary": [
-      "じぶん",
-      "かぜ",
-      "みず",
-      "ちず",
-      "ぞう"
-    ],
+    "kana": ["ざ", "じ", "ず", "ぜ", "ぞ"],
+    "vocabulary": ["じぶん", "かぜ", "みず", "ちず", "ぞう"],
+    "question_modes": ["SELECT", "SORT"],
+    "review_direction": "对照 C05 的さ行与 C12 清浊辨认，以地图排序复习ざ行并让拒绝保持有效。",
+    "review_from": ["C05_LEARN", "C12_LEARN"],
     "emotional_safety": "high"
   },
   {
     "chapter_id": "C14",
     "focus": "だ行与低频相似读音；だれ、でる、まど、どう。",
-    "vocabulary": [
-      "だれ",
-      "でる",
-      "まど",
-      "どう",
-      "からだ"
-    ],
+    "kana": ["だ", "ぢ", "づ", "で", "ど"],
+    "vocabulary": ["だれ", "でる", "まど", "どう", "からだ"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "对照 C06 的た行与 C13 浊音，用多种题型交叉核对低频相似读音。",
+    "review_from": ["C06_LEARN", "C13_LEARN"],
     "emotional_safety": "normal"
   },
   {
     "chapter_id": "C15",
     "focus": "ば/ぱ行与拗音入门；びょういん、からだ、いたい、やすむ。",
-    "vocabulary": [
-      "びょういん",
-      "からだ",
-      "いたい",
-      "やすむ",
-      "ぱん",
-      "ぺん"
-    ],
+    "kana": ["ば", "び", "ぶ", "べ", "ぼ", "ぱ", "ぴ", "ぷ", "ぺ", "ぽ", "びょ"],
+    "vocabulary": ["びょういん", "からだ", "いたい", "やすむ", "ぱん", "ぺん"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "以 C08 的は行和 C14 浊音为基线比较は/ば/ぱ，并把休息作为有效回答。",
+    "review_from": ["C08_LEARN", "C14_LEARN"],
     "emotional_safety": "high"
   },
   {
     "chapter_id": "C16",
     "focus": "浊音、半浊音、拗音、促音、长音和句子综合。",
-    "vocabulary": [
-      "だいじょうぶ",
-      "びょういん",
-      "いっしょ",
-      "きょう",
-      "こえ",
-      "またあう"
-    ],
+    "kana": ["が", "ざ", "だ", "ば", "ぱ", "きゃ", "っ", "ー"],
+    "vocabulary": ["だいじょうぶ", "びょういん", "いっしょ", "きょう", "こえ", "またあう"],
+    "question_modes": ["SELECT", "SORT", "INPUT"],
+    "review_direction": "综合 C12–C15 的清浊、半浊与拗音记录，以多入口句子任务保留第二种答案。",
+    "review_from": ["C12_LEARN", "C13_LEARN", "C14_LEARN", "C15_LEARN"],
     "emotional_safety": "high"
   },
   {
     "chapter_id": "E00",
     "focus": "おはよう、ありがとう、またあう句子复习，无评分。",
-    "vocabulary": [
-      "おはよう",
-      "ありがとう",
-      "またあう",
-      "まって",
-      "ここ"
-    ],
+    "kana": ["お", "あ", "ま", "こ"],
+    "vocabulary": ["おはよう", "ありがとう", "またあう", "まって", "ここ"],
+    "question_modes": ["SELECT", "INPUT"],
+    "review_direction": "回看 P00、C11 与 C16 的问候和重逢句，只做自由复习且不显示评分。",
+    "review_from": ["P00_LEARN", "C11_LEARN", "C16_LEARN"],
     "emotional_safety": "normal"
   }
 ]

@@ -393,8 +393,11 @@ func _attach_relations(
 	errors: Array[String]
 ) -> void:
 	var chapter_by_id: Dictionary = {}
-	for chapter: ChapterContentData in chapters:
+	var chapter_order: Dictionary = {}
+	for index: int in range(chapters.size()):
+		var chapter := chapters[index]
 		chapter_by_id[chapter.chapter_id] = chapter
+		chapter_order[chapter.chapter_id] = index
 	var item_by_name: Dictionary = {}
 	var item_by_id: Dictionary = {}
 	for item: ItemData in items:
@@ -406,7 +409,9 @@ func _attach_relations(
 			chapter_by_id,
 			errors
 		)
+	var learning_by_id: Dictionary = {}
 	for unit: LearningUnitData in learning_units:
+		learning_by_id[unit.unit_id] = unit
 		if not chapter_by_id.has(unit.chapter_id):
 			errors.append(
 				"%s 引用了不存在的章节 %s"
@@ -417,6 +422,21 @@ func _attach_relations(
 			chapter_by_id[unit.chapter_id] as ChapterContentData
 		)
 		chapter.learning_units.append(unit)
+	_validate_learning_review_relations(
+		learning_units,
+		learning_by_id,
+		chapter_order,
+		errors
+	)
+	for chapter: ChapterContentData in chapters:
+		if chapter.learning_units.size() != 1:
+			errors.append(
+				"%s 必须且只能关联一个学习单元，实际为 %d"
+				% [
+					chapter.chapter_id,
+					chapter.learning_units.size(),
+				]
+			)
 	for encounter: EncounterData in encounters:
 		if not chapter_by_id.has(encounter.chapter_id):
 			errors.append(
@@ -443,9 +463,6 @@ func _attach_relations(
 					item.related_chapter_ids.append(
 						chapter.chapter_id
 					)
-	var chapter_order: Dictionary = {}
-	for index: int in range(chapters.size()):
-		chapter_order[chapters[index].chapter_id] = index
 	for item: ItemData in items:
 		item.related_chapter_ids.sort_custom(
 			func(
@@ -461,6 +478,40 @@ func _attach_relations(
 			errors.append(
 				"%s 没有关联任何章节场景" % item.item_id
 			)
+
+
+func _validate_learning_review_relations(
+	learning_units: Array[LearningUnitData],
+	learning_by_id: Dictionary,
+	chapter_order: Dictionary,
+	errors: Array[String]
+) -> void:
+	for unit: LearningUnitData in learning_units:
+		var unit_order := int(
+			chapter_order.get(unit.chapter_id, -1)
+		)
+		for review_unit_id: StringName in unit.review_unit_ids:
+			var review_unit := (
+				learning_by_id.get(review_unit_id)
+				as LearningUnitData
+			)
+			if review_unit == null:
+				errors.append(
+					"%s 引用了不存在的复习单元 %s"
+					% [unit.unit_id, review_unit_id]
+				)
+				continue
+			var review_order := int(
+				chapter_order.get(
+					review_unit.chapter_id,
+					999
+				)
+			)
+			if review_order >= unit_order:
+				errors.append(
+					"%s 只能复习更早单元，不能引用 %s"
+					% [unit.unit_id, review_unit_id]
+				)
 
 
 func _resolve_item_source_ids(

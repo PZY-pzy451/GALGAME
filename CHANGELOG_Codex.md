@@ -1,5 +1,25 @@
 # Codex Changelog
 
+## N09 — V7.0 学习单元映射（2026-07-28）
+
+- 扩展静态类型 `LearningUnitData`，把目标假名、场景词汇、允许题型、复习方向、复习来源和情绪安全标签纳入统一 Schema。
+- `learning_map.json` 的 P00–E00 共 19 章均配置完整学习单元；每章必须且只能关联一个单元，单元 ID 固定为 `<chapter_id>_LEARN`。
+- 题型仅允许现有 `SELECT`、`INPUT`、`SORT`；拒绝空假名、空词汇、空题型、未知题型、重复值、自我复习、未知复习来源和指向当前/未来章节的复习依赖。
+- C10 保持 C10A や行与 C10B ら行独立映射；C11 配置 わ・を・ん和清音篇九个复习来源，后续章节沿严格向前的复习图继续承接。
+- 清音篇 Controller 将学习单元转换为只读 ViewModel，View 使用真实 Godot `Label` 展示假名、词汇、题型中文名、复习来源、复习方向和情绪安全；章节目录假名字形也改为同源映射。
+- C02–C11 的框架学习状态从 `NOT_CONFIGURED` 升级为 `CONFIGURED`；未提前实现 N10 遭遇阶段、计分、奖励或新题型。
+- 扩大框架内容面板以保持 1280×720 下下一章按钮可见可点，并把 headless 套件默认安全帧上限提高到 10000，避免完整流程被提前正常退出。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N09_SUITE_OK: 10 tests`。
+- `N09_LEARNING_UNIT_MAPPING_OK: 19 units, 3 question modes`。
+- `N00_CONTENT_SCHEMA_OK`、`C08_CHAPTER_SELECT_OK`、`N08_SEION_CHAPTER_FRAMEWORK_OK`。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N08 — V7.0 清音篇章节框架（2026-07-28）
 
 - 新增静态类型 `ChapterFrameworkData`、`ChapterFrameworkLoader` 与 `seion_chapter_framework.json`，严格配置 C02–C09、C10A、C10B、C11 共 11 个清音篇框架。

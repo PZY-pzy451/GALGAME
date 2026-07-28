@@ -9,7 +9,7 @@ class_name ChapterFrameworkData
 @export var mock_checkpoint_id: StringName = &""
 @export_range(0, 100, 1) var mock_story_progress: int = 0
 @export var mock_encounter_state: StringName = &"NOT_STARTED"
-@export var mock_learning_state: StringName = &"NOT_CONFIGURED"
+@export var mock_learning_state: StringName = &"CONFIGURED"
 
 
 static func from_dictionary(data: Dictionary) -> ChapterFrameworkData:
@@ -35,7 +35,7 @@ static func from_dictionary(data: Dictionary) -> ChapterFrameworkData:
 		data.get("mock_encounter_state", "NOT_STARTED")
 	)
 	model.mock_learning_state = StringName(
-		data.get("mock_learning_state", "NOT_CONFIGURED")
+		data.get("mock_learning_state", "CONFIGURED")
 	)
 	return model
 
@@ -58,6 +58,6 @@ func validation_errors() -> Array[String]:
 		errors.append("%s 的 Mock 剧情进度越界" % chapter_id)
 	if mock_encounter_state != &"NOT_STARTED":
 		errors.append("%s 的遭遇 Mock 必须从 NOT_STARTED 开始" % chapter_id)
-	if mock_learning_state != &"NOT_CONFIGURED":
-		errors.append("%s 的学习 Mock 必须等待 N09 配置" % chapter_id)
+	if mock_learning_state != &"CONFIGURED":
+		errors.append("%s 的学习映射必须为 CONFIGURED" % chapter_id)
 	return errors

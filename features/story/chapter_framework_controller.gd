@@ -150,6 +150,11 @@ func _build_chapter_view() -> Dictionary:
 	var index := ChapterFrameworkLoader.EXPECTED_IDS.find(
 		_framework.chapter_id
 	)
+	var learning_unit := (
+		_chapter.learning_units[0]
+		as LearningUnitData
+	)
+	var learning_view := _learning_view(learning_unit)
 	return {
 		"id": _chapter.chapter_id,
 		"title": _chapter.source_chapter,
@@ -157,7 +162,33 @@ func _build_chapter_view() -> Dictionary:
 		"location": _chapter.location,
 		"core": _chapter.core,
 		"goal": _chapter.goal,
-		"learning": _chapter.learning_focus,
+		"learning": learning_unit.focus,
+		"learning_unit_id": learning_view.get("unit_id", &""),
+		"learning_kana": learning_view.get("kana", PackedStringArray()),
+		"learning_vocabulary": learning_view.get(
+			"vocabulary",
+			PackedStringArray()
+		),
+		"learning_question_modes": learning_view.get(
+			"question_modes",
+			[]
+		),
+		"learning_question_labels": learning_view.get(
+			"question_labels",
+			PackedStringArray()
+		),
+		"learning_review_direction": learning_view.get(
+			"review_direction",
+			""
+		),
+		"learning_review_ids": learning_view.get(
+			"review_unit_ids",
+			[]
+		),
+		"learning_safety": learning_view.get(
+			"emotional_safety",
+			&"normal"
+		),
 		"encounter": _chapter.encounter_summary,
 		"acceptance": _chapter.acceptance,
 		"rewards": " · ".join(
@@ -184,6 +215,33 @@ func _build_chapter_view() -> Dictionary:
 			ChapterFrameworkLoader.EXPECTED_IDS.size()
 		),
 	}
+
+
+func _learning_view(unit: LearningUnitData) -> Dictionary:
+	var question_labels := PackedStringArray()
+	for mode: StringName in unit.allowed_question_modes:
+		question_labels.append(_question_mode_label(mode))
+	return {
+		"unit_id": unit.unit_id,
+		"kana": unit.kana.duplicate(),
+		"vocabulary": unit.vocabulary_ids.duplicate(),
+		"question_modes": unit.allowed_question_modes.duplicate(),
+		"question_labels": question_labels,
+		"review_direction": unit.review_direction,
+		"review_unit_ids": unit.review_unit_ids.duplicate(),
+		"emotional_safety": unit.emotional_safety_tag,
+	}
+
+
+func _question_mode_label(mode: StringName) -> String:
+	match mode:
+		&"SELECT":
+			return "选择"
+		&"INPUT":
+			return "输入"
+		&"SORT":
+			return "排序"
+	return str(mode)
 
 
 func _neighbor_title(chapter_id: StringName) -> String:

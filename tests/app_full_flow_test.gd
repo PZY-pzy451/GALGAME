@@ -155,9 +155,17 @@ func _ready() -> void:
 		and app.current_screen.chapter_id == &"C02"
 		and app.current_screen.view.title_label.text
 			== "第二章 没有嘴的巨人"
+		and app.current_screen.view.learning_label.text
+			.contains("C02_LEARN")
+		and app.current_screen.view.learning_label.text
+			.contains("い・う・え・お")
+		and app.current_screen.view.learning_label.text
+			.contains("选择 / 排序 / 输入")
+		and app.current_screen.view.learning_label.text
+			.contains("C01_LEARN")
 		and app.current_screen.view.mock_state_label.text
-			.contains("C02_FRAMEWORK_START"),
-		"C02 框架场景没有渲染真实章节与 Mock"
+			.contains("学习 CONFIGURED"),
+		"C02 框架没有渲染真实章节、学习映射与已配置状态"
 	)
 	await _click_named(
 		app.current_screen,
@@ -177,8 +185,12 @@ func _ready() -> void:
 		return _finish()
 	_check(
 		app.current_screen.view.title_label.text
-		== "第三章 同一张脸的城",
-		"C03 框架没有保持相邻章节数据"
+		== "第三章 同一张脸的城"
+		and app.current_screen.view.learning_label.text
+			.contains("か・き・く")
+		and app.current_screen.view.learning_label.text
+			.contains("C02_LEARN"),
+		"C03 框架没有保持相邻章节及学习复习数据"
 	)
 	await _click_named(
 		app.current_screen,

@@ -15,7 +15,7 @@
 - [x] N06 关键物品与众声录：36 件不可交易物品档案、来源规则、关联场景和首页众声录入口。
 - [x] N07 地点与章节地图：16 个地点、19 章双向关联、16 个占位 PackedScene、多入口地图与完整导航。
 - [x] N08 清音篇章节框架：C02–C11 共 11 个独立 PackedScene、严格相邻导航、Mock 起始状态及 13 条 V7 章节目录。
-- [ ] N09 学习单元映射。
+- [x] N09 学习单元映射：19 章假名/词汇/题型/复习方向配置、严格向前复习图、清音篇真实文本展示。
 - [ ] N10 遭遇数据框架。
 - [ ] N11 多模态表达接口。
 - [ ] N12 等待与同意交互。
@@ -61,7 +61,7 @@
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
-- [x] V7.0 N00–N08 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，并预览 C02–C11 的 11 个章节框架。
+- [x] V7.0 N00–N09 完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，并预览 C02–C11 的章节框架与完整学习配置。
 
 ## 验收口径
 
@@ -77,6 +77,7 @@
 - P00 序章：镜前练习 → 课堂朗读 → 两下敲击 → 便签许可 → 旧图书馆三项现实线索 → 白书问答 → 进入言界。
 - C01 第一章：静默森林 → 阿芽手势 → 听音/字形/无提示「あ」战 → 母亲回头 → 姓名框 → 火堆与圆糖。
 - 辅助流程：单词书、复习入口、众声录、公告、帮助、设置、玩家档案、13 人角色档案、状态详情。
+- 学习映射：P00–E00 共 19 单元，统一配置假名、词汇、选择/输入/排序题型、复习方向、向前复习来源与情绪安全标签。
 - 战斗流程：行动项选择/拖放 → 三槽队列 → 题目提交锁 → 正误反馈 → 敌人存活时重置下一回合 → 敌人生命归零后安全结算。
 - 通用状态：`LOADING`、`EMPTY`、`NORMAL`、`ERROR`、`LOCKED`，以及控件级禁用/焦点/按下样式。
 - 持久化：`SaveService` 使用 `user://shion_save.json`；schema v2 分离剧情位置、选择旗标、学习进度、关系状态和安全检查点，经临时文件校验后原子替换，保留 `.bak`、迁移 v1 并在主文件损坏时自动恢复。
@@ -115,10 +116,11 @@
 - `tests/n06_key_items_codex_test.tscn`：`N06_KEY_ITEMS_CODEX_OK: 36 non-tradable items with related scenes`，覆盖 36 件物品、来源解析、关联场景、不可交易规则和众声录真实文本。
 - `tests/n07_location_chapter_map_test.tscn`：`N07_LOCATION_CHAPTER_MAP_OK: 16 locations, 19 chapters, 16 scenes`，覆盖地点/章节双向关联、16 个 PackedScene、多入口地图、Controller 拒绝非法入口与真实文本渲染。
 - `tests/n08_seion_chapter_framework_test.tscn`：`N08_SEION_CHAPTER_FRAMEWORK_OK: 11 scenes, 13 catalog entries`，覆盖 11 个 PackedScene、严格前后顺序、C10A/C10B 拆分、Controller 非法请求拒绝、输入锁与真实文本渲染。
+- `tests/n09_learning_unit_mapping_test.tscn`：`N09_LEARNING_UNIT_MAPPING_OK: 19 units, 3 question modes`，覆盖一章一单元、字段完整性、题型白名单、严格向前复习引用、C02/C10A/C10B/C11 精确映射、异常数据拒绝与真实 Label 渲染。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。
-- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 136 verified steps`，覆盖新旅途、众声录、地点地图、旧图书馆 E00 占位场景、C02/C03 框架预览与目录恢复、P00、C01 战前剧情、三阶段「あ」战、保存失败恢复、姓名框、火堆与返回首页。
+- `tests/app_full_flow_test.tscn`：`APP_FULL_FLOW_OK: 136 verified steps`，覆盖新旅途、众声录、地点地图、旧图书馆 E00 占位场景、C02/C03 框架及学习映射、目录恢复、P00、C01 战前剧情、三阶段「あ」战、保存失败恢复、姓名框、火堆与返回首页。
 - 主场景无交互启动 240 帧：通过。
 - `tests/ui_snapshot_runner.tscn`：`UI_SNAPSHOTS_OK: 12 images at 1920x1080`。
 - Windows V6 Release EXE 独立启动退出码 0：通过。

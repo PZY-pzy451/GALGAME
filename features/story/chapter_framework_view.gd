@@ -56,9 +56,54 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	goal_label.text = "玩家目标\n%s" % str(
 		chapter.get("goal", "")
 	)
-	learning_label.text = "学习方向（N09 将配置单元）\n%s" % str(
-		chapter.get("learning", "")
+	var learning_kana := PackedStringArray(
+		chapter.get("learning_kana", PackedStringArray())
 	)
+	var learning_vocabulary := PackedStringArray(
+		chapter.get(
+			"learning_vocabulary",
+			PackedStringArray()
+		)
+	)
+	var question_labels := PackedStringArray(
+		chapter.get(
+			"learning_question_labels",
+			PackedStringArray()
+		)
+	)
+	var review_ids_value: Variant = chapter.get(
+		"learning_review_ids",
+		[]
+	)
+	var review_ids: Array = (
+		review_ids_value as Array
+		if review_ids_value is Array
+		else []
+	)
+	var review_source_text := "起始单元"
+	if not review_ids.is_empty():
+		review_source_text = " / ".join(
+			PackedStringArray(review_ids)
+		)
+	learning_label.text = (
+		"学习单元 · %s · 情绪安全 %s\n"
+		+ "目标假名 · %s    场景词汇 · %s\n"
+		+ "允许题型 · %s    复习来源 · %s\n"
+		+ "复习方向 · %s"
+	) % [
+		chapter.get("learning_unit_id", &""),
+		(
+			"高关注"
+			if chapter.get("learning_safety", &"normal")
+			== &"high"
+			else "常规"
+		),
+		"・".join(learning_kana),
+		"、".join(learning_vocabulary),
+		" / ".join(question_labels),
+		review_source_text,
+		chapter.get("learning_review_direction", ""),
+	]
 	encounter_label.text = "遭遇摘要（N10 将配置阶段）\n%s" % str(
 		chapter.get("encounter", "")
 	)
@@ -164,7 +209,7 @@ func _build_view() -> void:
 	UIFactory.place(
 		panel,
 		Vector2(120.0, 106.0),
-		Vector2(1584.0, 820.0)
+		Vector2(1584.0, 900.0)
 	)
 	add_child(panel)
 	var scroll := ScrollContainer.new()
@@ -222,9 +267,9 @@ func _build_view() -> void:
 
 	learning_label = _content_label(
 		"FrameworkLearningLabel",
-		DesignTokens.FONT_SMALL,
+		DesignTokens.FONT_CAPTION,
 		DesignTokens.TEXT_SECONDARY,
-		78.0
+		98.0
 	)
 	content.add_child(learning_label)
 	encounter_label = _content_label(

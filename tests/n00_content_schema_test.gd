@@ -25,6 +25,7 @@ func _ready() -> void:
 	_expect(locations.size() == 16, "地点数量不是 16")
 	_check_chapters(chapters)
 	_check_cross_references(chapters, learning, encounters)
+	_check_learning_mapping(chapters, learning)
 	_check_location_references(chapters, locations)
 	_check_item_guardrails(items)
 	_check_rejected_documents(loader)
@@ -109,6 +110,31 @@ func _check_item_guardrails(items: Array[ItemData]) -> void:
 		)
 
 
+func _check_learning_mapping(
+	chapters: Array[ChapterContentData],
+	learning: Array[LearningUnitData]
+) -> void:
+	var unit_count_by_chapter: Dictionary = {}
+	for unit: LearningUnitData in learning:
+		unit_count_by_chapter[unit.chapter_id] = int(
+			unit_count_by_chapter.get(unit.chapter_id, 0)
+		) + 1
+		_expect(
+			not unit.kana.is_empty()
+			and not unit.vocabulary_ids.is_empty()
+			and not unit.allowed_question_modes.is_empty()
+			and not unit.review_direction.is_empty(),
+			"%s 的完整学习映射缺失" % unit.unit_id
+		)
+	for chapter: ChapterContentData in chapters:
+		_expect(
+			int(unit_count_by_chapter.get(chapter.chapter_id, 0))
+			== 1
+			and chapter.learning_units.size() == 1,
+			"%s 没有且仅有一个学习单元" % chapter.chapter_id
+		)
+
+
 func _check_location_references(
 	chapters: Array[ChapterContentData],
 	locations: Array[LocationData]
@@ -158,6 +184,24 @@ func _check_rejected_documents(loader: NovelContentLoader) -> void:
 			[["LOC-INVALID"]]
 		).is_empty(),
 		"字段不足的地点未被拒绝"
+	)
+	_expect(
+		not loader.validate_document(
+			&"learning",
+			[
+				{
+					"chapter_id": "C02",
+					"focus": "测试",
+					"kana": [],
+					"vocabulary": ["いえ"],
+					"question_modes": ["VOICE"],
+					"review_direction": "",
+					"review_from": [],
+					"emotional_safety": "normal",
+				},
+			]
+		).is_empty(),
+		"不完整或未知题型的学习映射未被拒绝"
 	)
 
 
