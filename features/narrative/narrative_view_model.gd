@@ -13,6 +13,9 @@ var input_locked: bool
 var after_battle: bool
 var background_key: StringName
 var active_portrait: StringName
+var chapter_id: StringName
+var source_trace_visible: bool
+var source_trace_text: String
 
 
 func _init(
@@ -25,7 +28,10 @@ func _init(
 	input_locked_value: bool = false,
 	after_battle_value: bool = false,
 	background_key_value: StringName = &"wind_tower",
-	active_portrait_value: StringName = &"left"
+	active_portrait_value: StringName = &"left",
+	chapter_id_value: StringName = &"P00",
+	source_trace_visible_value: bool = false,
+	source_trace_text_value: String = ""
 ) -> void:
 	line_index = line_index_value
 	speaker = speaker_value
@@ -47,3 +53,6 @@ func _init(
 	after_battle = after_battle_value
 	background_key = background_key_value
 	active_portrait = active_portrait_value
+	chapter_id = chapter_id_value
+	source_trace_visible = source_trace_visible_value
+	source_trace_text = source_trace_text_value

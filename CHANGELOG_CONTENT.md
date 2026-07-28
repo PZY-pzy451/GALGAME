@@ -1,5 +1,21 @@
 # Content Changelog
 
+## N01 — 源内容追踪（2026-07-28）
+
+- 导入 `source_traceability.csv`，保留小说序章、十六章与尾声共 19 条来源记录。
+- 新增 `SourceTraceData` 与 `SourceTraceabilityLoader`，校验 CSV 表头、字段数量、唯一游戏章节 ID 及其与 N00 章节标题、页码和篇章的一致性。
+- 为剧情 ViewModel 增加开发来源信息；开发构建显示真实 Godot `Label`，发行模式完全隐藏。
+- 兼容 V6 的 `prologue` 路由 ID，并在进入战斗或返回时继续传递规范化章节 ID。
+- 将 CSV 设置为 Godot `keep` 导入方式，确保开发版导出仍可通过 `FileAccess` 读取原始追踪表。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
+- `C09_NARRATIVE_OK`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 内容阻塞：无。
+
 ## N00 — 内容 Schema 与加载器（2026-07-28）
 
 - 导入 V7.0 的 19 个章节、13 个角色、36 件物品、19 个学习单元和 16 个遭遇 JSON。

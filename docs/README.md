@@ -1,7 +1,7 @@
 # 项目文档索引
 
 - `v7/`：小说改编 V7.0 的交付说明、改编规范、N00-N17 实施计划与验收口径。
-- `../content/novel/data/`：V7.0 章节、角色、物品、学习和遭遇的运行时 JSON。
+- `../content/novel/data/`：V7.0 章节、角色、物品、学习、遭遇 JSON 与小说来源追踪 CSV。
 - `../CHANGELOG_CONTENT.md`：V7.0 小说内容实施记录。
 - `../BLOCKERS_CONTENT.md`：不得杜撰的内容阻塞项。
 - `progress.md`：当前实现状态与验证结果。

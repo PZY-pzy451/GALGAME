@@ -7,6 +7,9 @@ signal overlay_requested(kind: StringName, payload: Dictionary)
 signal toast_requested(message: String, tone: StringName)
 
 const DEFAULT_TYPING_SPEED := 38.0
+const LEGACY_CHAPTER_IDS: Dictionary = {
+	&"prologue": &"P00",
+}
 const LINES: Array[Dictionary] = [
 	{
 		"speaker": "希音",
@@ -57,12 +60,15 @@ const CHOICES: Array[Dictionary] = [
 var current_view_model: NarrativeViewModel
 var line_index: int = 0
 var after_battle: bool = false
+var chapter_id: StringName = &"P00"
 
 var _visible_characters: int = 0
 var _typing_remainder: float = 0.0
 var _choices_visible: bool = false
 var _locked: bool = false
 var _typing_speed: float = DEFAULT_TYPING_SPEED
+var _developer_mode: bool = false
+var _source_trace_text: String = ""
 
 
 func _init(
@@ -70,6 +76,13 @@ func _init(
 	typing_speed: float = DEFAULT_TYPING_SPEED
 ) -> void:
 	after_battle = bool(payload.get("after_battle", false))
+	chapter_id = _normalize_chapter_id(
+		StringName(payload.get("chapter_id", &"P00"))
+	)
+	_developer_mode = bool(
+		payload.get("developer_mode", OS.is_debug_build())
+	)
+	_source_trace_text = _resolve_source_trace_text()
 	_typing_speed = maxf(typing_speed, 1.0)
 	if after_battle:
 		line_index = maxi(int(payload.get("narrative_index", 0)), 0)
@@ -158,6 +171,7 @@ func submit_choice(choice_id: StringName) -> void:
 			&"battle",
 			{
 				"from_story": true,
+				"chapter_id": chapter_id,
 				"narrative_index": line_index,
 				"resume_node": line_index + 1,
 			}
@@ -167,6 +181,7 @@ func submit_choice(choice_id: StringName) -> void:
 		&"battle",
 		{
 			"from_story": true,
+			"chapter_id": chapter_id,
 			"approach": tag,
 			"narrative_index": line_index,
 			"resume_node": line_index + 1,
@@ -201,7 +216,10 @@ func request_back() -> void:
 		return
 	navigation_requested.emit(
 		&"back",
-		{"narrative_index": line_index}
+		{
+			"chapter_id": chapter_id,
+			"narrative_index": line_index,
+		}
 	)
 
 
@@ -234,10 +252,35 @@ func _build_view_model() -> NarrativeViewModel:
 		_locked,
 		after_battle,
 		StringName(line.get("background", &"wind_tower")),
-		StringName(line.get("portrait", &"left"))
+		StringName(line.get("portrait", &"left")),
+		chapter_id,
+		_developer_mode,
+		_source_trace_text
 	)
 
 
 func _publish() -> void:
 	current_view_model = _build_view_model()
 	view_model_changed.emit(current_view_model)
+
+
+func _normalize_chapter_id(value: StringName) -> StringName:
+	if LEGACY_CHAPTER_IDS.has(value):
+		return StringName(LEGACY_CHAPTER_IDS[value])
+	if value == &"":
+		return &"P00"
+	return value
+
+
+func _resolve_source_trace_text() -> String:
+	if not _developer_mode:
+		return ""
+	var loader := SourceTraceabilityLoader.new()
+	var payload := loader.load_all()
+	var trace := loader.find_trace(payload, chapter_id)
+	if trace != null:
+		return trace.developer_label()
+	var errors: Array = payload.get("errors", [])
+	if not errors.is_empty():
+		return "DEV SOURCE · 映射加载失败：%s" % str(errors[0])
+	return "DEV SOURCE · 未找到章节映射：%s" % chapter_id

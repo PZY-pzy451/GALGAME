@@ -22,6 +22,7 @@ var left_character: Control
 var center_character: Control
 var right_character: Control
 var top_controls: Control
+var source_trace_label: Label
 var speaker_label: Label
 var dialogue_text: RichTextLabel
 var continue_button: V6Button
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_build_background()
 	_build_characters()
 	_build_top_controls()
+	_build_source_trace()
 	_build_dialogue()
 	_build_choices()
 	_build_input_lock()
@@ -62,6 +64,8 @@ func apply_view_model(view_model: NarrativeViewModel) -> void:
 	)
 	choice_container.visible = view_model.choices_visible
 	input_lock.visible = view_model.input_locked
+	source_trace_label.text = view_model.source_trace_text
+	source_trace_label.visible = view_model.source_trace_visible
 	for action_button: Variant in action_buttons.values():
 		(action_button as V6Button).disabled = view_model.input_locked
 	for choice_id: Variant in choice_buttons:
@@ -245,6 +249,27 @@ func _build_top_controls() -> void:
 			Vector2(96.0, 64.0)
 		)
 		action_buttons[action_id] = button
+
+
+func _build_source_trace() -> void:
+	source_trace_label = UIFactory.label(
+		"",
+		18,
+		Color(DesignTokens.ACCENT_GOLD, 0.92),
+		&"bold"
+	)
+	source_trace_label.name = "SourceTraceLabel"
+	source_trace_label.z_index = 31
+	source_trace_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	source_trace_label.text_overrun_behavior = (
+		TextServer.OVERRUN_TRIM_ELLIPSIS
+	)
+	add_child(source_trace_label)
+	UIFactory.place(
+		source_trace_label,
+		Vector2(24.0, 4.0),
+		Vector2(1320.0, 46.0)
+	)
 
 
 func _build_dialogue() -> void:

@@ -1,5 +1,19 @@
 # Codex Changelog
 
+## N01 — V7.0 源内容追踪（2026-07-28）
+
+- 导入 19 条小说章节来源映射，并增加静态类型追踪模型与 CSV 加载校验器。
+- 逐条校验 `P00`、`C01-C09`、`C10A/C10B`、`C11-C16`、`E00` 与章节标题、页码和篇章的一致性。
+- 剧情页通过 ViewModel 在开发构建显示来源标签，发行模式隐藏；V6 `prologue` 路由兼容到 V7 `P00`。
+- 将追踪 CSV 设置为原样保留，避免 Godot 翻译导入器改写内容或让原始文件缺失于导出包。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `N01_SOURCE_TRACEABILITY_OK: 19 unique chapter mappings`。
+- `C09_NARRATIVE_OK`。
+- `HEADLESS_SUITE_OK: 22 tests`，现有 UI、战斗、存档与导航无回归。
+
 ## N00 — V7.0 内容 Schema 与加载器（2026-07-28）
 
 - 导入小说改编 V7.0 的章节、角色、物品、学习和遭遇 JSON。
