@@ -1,5 +1,21 @@
 # Codex Changelog
 
+## Release — V7.0.0 完整可运行包（2026-07-28）
+
+- 将客户端、内容、Windows 文件/产品版本和 Android versionName 统一升级为 7.0.0，Android versionCode 升级为 70000。
+- 使用 Godot 4.7.1 Release 模板导出 Windows x64 嵌入式 PCK 单文件 EXE 和 Android arm64 APK。
+- 生成 Windows、Android 与双平台统一三个 ZIP，并附运行/安装说明、Godot Engine 许可和 SHA-256 清单。
+- 当前工作区已有的 Bootstrap 场景与主 Theme 修改进入实际导出，但继续保留为用户未提交修改。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析、`C03_BOOTSTRAP_OK` 与 `ALL_HEADLESS_SUITES_OK: 40 tests`。
+- Windows 原始 EXE 与 ZIP 解包版均实际启动并以退出码 0 结束，文件/产品版本为 7.0.0.0。
+- Android 包名 `com.zhenqing.gojuisekai`、versionCode 70000、versionName 7.0.0、API 24–36、仅 `arm64-v8a`。
+- APK Signature Scheme v2/v3 均通过，签名者为 1；本验收包使用 Godot 本地测试证书。
+- 三个 ZIP 重新解压后，EXE/APK 哈希与导出目录完全一致。
+- 统一包 SHA-256：`934EF192E893A22B015517A8FAF20D0B29405A72AB1C2DFD827278DF7044C769`。
+
 ## N17 — V7.0 自动测试（2026-07-28）
 
 - 新增 `tests/v7_test_manifest.json`，按固定顺序收录 N00–N17 共 18 个内容测试，并记录四条跨任务验收覆盖关系。

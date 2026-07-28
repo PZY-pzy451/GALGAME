@@ -60,6 +60,7 @@
 - [x] 使用真实 Viewport 鼠标事件完成全流程端到端验证。
 - [x] 导出并验证 Windows x64 单文件独立运行包。
 - [x] 导出并验证 Android arm64 签名 APK。
+- [x] 导出 V7.0.0 Windows/Android 完整运行包，完成启动、签名、版本、ABI、解包与 SHA-256 验证。
 - [x] C00–C18 全部完成，22 项 headless 套件退出码为 0。
 - [x] V7.0 N00–N17 全部完成，可从 P00 连续游玩到 C01 火堆结束，从安全节点恢复，浏览 13 人档案、36 件关键物品、16 个地点地图，预览 C02–E00 的章节框架、学习配置、遭遇流程和白钟删除状态，永久保存五件失败记录供 C16 读取，完成众声录、空白标签、章节回看、自由复习与保留学习掌握的二周目，并用 18 项 V7/40 项完整套件自动验收。
 
@@ -89,7 +90,7 @@
 - 导航：`SceneRouter` 在淡入淡出完成后提交路由，返回栈保存页面 Payload；忙碌、普通重复和未知请求不会修改已提交状态，只有 Controller 验证并显式授权的章节框架可用新 Payload 替换同一路由。
 - 视觉基线：`tests/snapshots/` 中保存 12 张 1920×1080 实际运行快照。
 - 输入修复：透明通用覆盖层不再拦截底层控件；行动卡片的展示子节点不再吞掉卡片点击、长按或拖放。
-- 跨平台交付：`dist/五十音异世界_V6.0.0_可运行包.zip`，包含 Windows x64 单文件 EXE 与 Android arm64 签名 APK。
+- 跨平台交付：V6 历史包保留；最新为 `dist/五十音异世界_V7.0.0_完整可运行包.zip`，包含 Windows x64 单文件 EXE 与 Android arm64 签名 APK。
 
 ## 验证结果
 
@@ -132,6 +133,9 @@
 - `tests/n17_automated_acceptance_test.tscn`：`N17_AUTOMATED_ACCEPTANCE_OK: 19 mappings, 41 protected records, 4 boundaries, 6 single-submit modes`，覆盖 19 章唯一来源映射、36 件物品与 5 条失败记录不可交易、13 人关系边界零扣减及六种答案唯一提交。
 - `tools/run_v7_headless_tests.ps1`：`V7_N00_N17_SUITE_OK: 18 tests`。
 - `tools/run_all_tests.ps1`：`ALL_HEADLESS_SUITES_OK: 40 tests`。
+- V7.0.0 Windows EXE：原始导出运行 240 帧退出码 0，ZIP 解包版运行 120 帧退出码 0，文件/产品版本均为 7.0.0.0。
+- V7.0.0 Android APK：versionCode 70000、versionName 7.0.0、API 24–36、`arm64-v8a`，v2/v3 签名验证通过。
+- V7.0.0 统一包：66,036,460 字节，SHA-256 `934EF192E893A22B015517A8FAF20D0B29405A72AB1C2DFD827278DF7044C769`。
 - Godot 4.7.1 编辑器解析：通过。
 - `tests/ui_smoke.tscn`：`UI_SMOKE_OK: 7 scenes`。
 - `tests/battle_flow_test.tscn`：`BATTLE_FLOW_OK`。

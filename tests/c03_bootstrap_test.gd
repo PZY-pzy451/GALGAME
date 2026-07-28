@@ -80,9 +80,9 @@ func _check_loading_state() -> void:
 		"Bootstrap 版本显示与项目设置不一致"
 	)
 	_expect(
-		AppVersionInfo.client_version() == "6.0.0"
-		and AppVersionInfo.content_version() == "6.0.0",
-		"客户端或内容版本没有更新到 6.0.0"
+		AppVersionInfo.client_version() == "7.0.0"
+		and AppVersionInfo.content_version() == "7.0.0",
+		"客户端或内容版本没有更新到 7.0.0"
 	)
 
 

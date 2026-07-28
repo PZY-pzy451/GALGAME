@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AppVersionInfo
 
-const DEFAULT_VERSION: String = "6.0.0"
+const DEFAULT_VERSION: String = "7.0.0"
 const COMPANY_NAME: String = "沧州旅者教育科技有限公司"
 
 
