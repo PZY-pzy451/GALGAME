@@ -17,6 +17,13 @@ var _chapter: ChapterContentData
 var _wait_interactions: Array[WaitConsentInteractionData] = []
 var _wait_interaction: WaitConsentInteractionData
 var _silent_mode: SilentModeData
+var _failure_records: Array[FailureRecordData] = []
+var _failure_record_state: Dictionary = (
+	FailureRecordState.empty_state()
+)
+var _failure_record_status: StringName = &"READY"
+var _failure_record_message: String = ""
+var _pending_failure_operation: StringName = &""
 var _chapter_view: Dictionary = {}
 var _state: StringName = &"LOADING"
 var _status_message: String = "正在读取章节框架…"
@@ -25,6 +32,7 @@ var _loader := ChapterFrameworkLoader.new()
 var _voiced_loader := VoicedChapterFrameworkLoader.new()
 var _wait_loader := WaitConsentInteractionLoader.new()
 var _silent_loader := SilentModeLoader.new()
+var _failure_record_loader := FailureRecordLoader.new()
 
 
 func _init(
@@ -103,6 +111,77 @@ func request_silent_mode() -> void:
 	silent_mode_requested.emit(_silent_mode.to_dictionary())
 
 
+func request_save_failure_record(
+	record_id: StringName
+) -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _failure_record_status == &"ERROR"
+	):
+		return false
+	var record := _failure_record_loader.find_record(
+		_failure_records,
+		record_id
+	)
+	if (
+		record == null
+		or record.source_chapter_id != _requested_chapter_id
+		or FailureRecordState.has_saved(
+			_failure_record_state,
+			record_id
+		)
+	):
+		return false
+	_pending_failure_operation = &"SAVE"
+	return await _save_failure_record_update(
+		{"saved_record_ids": [record_id]},
+		"正在永久保存「%s」…" % record.display_name
+	)
+
+
+func request_read_failure_records() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _requested_chapter_id != &"C16"
+		or _failure_record_status == &"ERROR"
+		or not FailureRecordState.has_all_saved(
+			_failure_record_state
+		)
+		or FailureRecordState.c16_read_complete(
+			_failure_record_state
+		)
+	):
+		return false
+	_pending_failure_operation = &"READ_C16"
+	return await _save_failure_record_update(
+		{
+			"c16_read_record_ids": (
+				FailureRecordState.RECORD_IDS.duplicate()
+			),
+		},
+		"正在让 C16 读取五件失败记录…"
+	)
+
+
+func retry_failure_record_save() -> bool:
+	if (
+		_locked
+		or _state != &"NORMAL"
+		or _failure_record_status != &"ERROR"
+		or _pending_failure_operation == &""
+		or not SaveService.has_pending_retry()
+	):
+		return false
+	_locked = true
+	_failure_record_status = &"SAVING"
+	_failure_record_message = "正在重试保存失败记录…"
+	_rebuild_and_publish()
+	var saved: bool = await SaveService.retry_last_operation()
+	return _complete_failure_record_save(saved)
+
+
 func is_locked() -> bool:
 	return _locked
 
@@ -167,6 +246,19 @@ func _load_framework() -> void:
 		)
 	):
 		_frameworks.append(voiced_framework)
+	var failure_payload := _failure_record_loader.load_all()
+	if not bool(failure_payload.get("ok", false)):
+		_set_error(failure_payload.get("errors", []))
+		return
+	_failure_records = _failure_records_from(
+		failure_payload.get("records", [])
+	)
+	_failure_record_state = SaveService.failure_record_state()
+	if _failure_record_state.is_empty():
+		_failure_record_state = FailureRecordState.empty_state()
+	_failure_record_status = &"READY"
+	_failure_record_message = ""
+	_pending_failure_operation = &""
 	var wait_payload := _wait_loader.load_all()
 	if not bool(wait_payload.get("ok", false)):
 		_set_error(wait_payload.get("errors", []))
@@ -230,6 +322,7 @@ func _build_chapter_view() -> Dictionary:
 	)
 	var encounter_view := _encounter_view(encounter)
 	var voiced_view := _voiced_framework_view(_framework)
+	var failure_record_view := _failure_record_view()
 	return {
 		"id": _chapter.chapter_id,
 		"release_arc": _chapter.release_arc,
@@ -327,6 +420,44 @@ func _build_chapter_view() -> Dictionary:
 			"white_bell_deletion",
 			{}
 		),
+		"failure_records_configured": failure_record_view.get(
+			"configured",
+			false
+		),
+		"failure_records": failure_record_view.get(
+			"records",
+			[]
+		),
+		"failure_record_status": failure_record_view.get(
+			"status",
+			&"READY"
+		),
+		"failure_record_message": failure_record_view.get(
+			"message",
+			""
+		),
+		"failure_record_saved_count": failure_record_view.get(
+			"saved_count",
+			0
+		),
+		"failure_record_total": failure_record_view.get(
+			"total",
+			FailureRecordState.RECORD_IDS.size()
+		),
+		"failure_records_c16_mode": failure_record_view.get(
+			"c16_mode",
+			false
+		),
+		"failure_records_c16_can_read": failure_record_view.get(
+			"c16_can_read",
+			false
+		),
+		"failure_records_c16_read_complete": (
+			failure_record_view.get(
+				"c16_read_complete",
+				false
+			)
+		),
 		"acceptance": _chapter.acceptance,
 		"rewards": " · ".join(
 			PackedStringArray(_chapter.rewards)
@@ -351,6 +482,84 @@ func _build_chapter_view() -> Dictionary:
 		"navigation_total": (
 			_framework_order().size()
 		),
+	}
+
+
+func _failure_record_view() -> Dictionary:
+	var visible_records: Array[FailureRecordData] = (
+		_failure_records
+		if _requested_chapter_id == &"C16"
+		else _failure_record_loader.records_for_source(
+			_failure_records,
+			_requested_chapter_id
+		)
+	)
+	if visible_records.is_empty():
+		return {"configured": false}
+	var saved_ids := _failure_state_ids("saved_record_ids")
+	var read_ids := _failure_state_ids(
+		"c16_read_record_ids"
+	)
+	var record_views: Array[Dictionary] = []
+	for record: FailureRecordData in visible_records:
+		var saved := record.record_id in saved_ids
+		record_views.append(
+			record.to_view_dictionary(
+				saved,
+				record.record_id in read_ids,
+				(
+					record.source_chapter_id
+					== _requested_chapter_id
+					and not saved
+					and _failure_record_status == &"READY"
+				)
+			)
+		)
+	var all_saved := FailureRecordState.has_all_saved(
+		_failure_record_state
+	)
+	var read_complete := (
+		FailureRecordState.c16_read_complete(
+			_failure_record_state
+		)
+	)
+	var message := _failure_record_message
+	if message.is_empty():
+		if _requested_chapter_id == &"C16":
+			if read_complete:
+				message = "C16 已按原貌读取五件失败记录。"
+			elif all_saved:
+				message = "五件失败记录已保存，可以贴回白钟。"
+			else:
+				message = "C16 等待失败记录：%d / %d" % [
+					saved_ids.size(),
+					FailureRecordState.RECORD_IDS.size(),
+				]
+		else:
+			var local_saved := 0
+			for record: FailureRecordData in visible_records:
+				if record.record_id in saved_ids:
+					local_saved += 1
+			message = (
+				"本章失败记录已永久保存。"
+				if local_saved == visible_records.size()
+				else "保存失败本身，不把它改写成正确答案。"
+			)
+	return {
+		"configured": true,
+		"records": record_views,
+		"status": _failure_record_status,
+		"message": message,
+		"saved_count": saved_ids.size(),
+		"total": FailureRecordState.RECORD_IDS.size(),
+		"c16_mode": _requested_chapter_id == &"C16",
+		"c16_can_read": (
+			_requested_chapter_id == &"C16"
+			and all_saved
+			and not read_complete
+			and _failure_record_status == &"READY"
+		),
+		"c16_read_complete": read_complete,
 	}
 
 
@@ -444,6 +653,52 @@ func _question_mode_label(mode: StringName) -> String:
 	return str(mode)
 
 
+func _save_failure_record_update(
+	update: Dictionary,
+	message: String
+) -> bool:
+	_locked = true
+	_failure_record_status = &"SAVING"
+	_failure_record_message = message
+	_rebuild_and_publish()
+	var saved: bool = await SaveService.update_chapter_state(
+		{"failure_record_state": update}
+	)
+	return _complete_failure_record_save(saved)
+
+
+func _complete_failure_record_save(saved: bool) -> bool:
+	_locked = false
+	if saved:
+		_failure_record_state = SaveService.failure_record_state()
+		_failure_record_status = &"READY"
+		_failure_record_message = ""
+		_pending_failure_operation = &""
+	else:
+		_failure_record_status = &"ERROR"
+		_failure_record_message = (
+			"失败记录尚未保存：%s"
+			% SaveService.last_error_message
+		)
+	_rebuild_and_publish()
+	return saved
+
+
+func _rebuild_and_publish() -> void:
+	if _framework != null and _chapter != null:
+		_chapter_view = _build_chapter_view()
+	_publish()
+
+
+func _failure_state_ids(key: StringName) -> Array[StringName]:
+	var result: Array[StringName] = []
+	var value: Variant = _failure_record_state.get(key, [])
+	if value is Array:
+		for entry: Variant in value:
+			result.append(StringName(entry))
+	return result
+
+
 func _neighbor_title(chapter_id: StringName) -> String:
 	if chapter_id == &"":
 		return ""
@@ -459,6 +714,11 @@ func _set_error(errors_value: Variant) -> void:
 	_chapter = null
 	_wait_interaction = null
 	_silent_mode = null
+	_failure_records.clear()
+	_failure_record_state = FailureRecordState.empty_state()
+	_failure_record_status = &"READY"
+	_failure_record_message = ""
+	_pending_failure_operation = &""
 	_chapter_view.clear()
 	_state = &"ERROR"
 	_locked = false
@@ -500,6 +760,17 @@ func _voiced_frameworks_from(
 				result.append(
 					entry as VoicedChapterFrameworkData
 				)
+	return result
+
+
+func _failure_records_from(
+	value: Variant
+) -> Array[FailureRecordData]:
+	var result: Array[FailureRecordData] = []
+	if value is Array:
+		for entry: Variant in value:
+			if entry is FailureRecordData:
+				result.append(entry as FailureRecordData)
 	return result
 
 

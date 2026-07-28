@@ -64,6 +64,15 @@ func _build(root: Control) -> void:
 	view.silent_mode_requested.connect(
 		controller.request_silent_mode
 	)
+	view.failure_record_save_requested.connect(
+		controller.request_save_failure_record
+	)
+	view.failure_records_read_requested.connect(
+		controller.request_read_failure_records
+	)
+	view.failure_record_retry_requested.connect(
+		controller.retry_failure_record_save
+	)
 	controller.silent_mode_requested.connect(
 		_on_silent_mode_requested
 	)

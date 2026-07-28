@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ChapterSaveState
 
-const SCHEMA_VERSION: int = 2
+const SCHEMA_VERSION: int = 3
 const DEFAULT_CHAPTER_ID: StringName = &"P00"
 const DEFAULT_STORY_NODE_ID: StringName = &"P00_MIRROR_BREATHING"
 const ALLOWED_SAFE_ROUTES: Array[StringName] = [
@@ -24,6 +24,7 @@ static func new_game_snapshot() -> Dictionary:
 			"units": {},
 		},
 		"relationship_state": RelationshipState.empty_state(),
+		"failure_record_state": FailureRecordState.empty_state(),
 		"safe_checkpoint": {
 			"route": "home",
 			"chapter_id": str(DEFAULT_CHAPTER_ID),
@@ -50,16 +51,25 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		or int(version_value) > SCHEMA_VERSION
 	):
 		return {}
-	if (
-		int(version_value) < SCHEMA_VERSION
-		or not candidate.has("story_progress")
-		or not candidate.has("choice_flags")
-		or not candidate.has("learning_progress")
-		or not candidate.has("safe_checkpoint")
-	):
+	var version := int(version_value)
+	var has_structured_core := (
+		candidate.has("story_progress")
+		and candidate.has("choice_flags")
+		and candidate.has("learning_progress")
+		and candidate.has("safe_checkpoint")
+		and candidate.has("display_summary")
+	)
+	if version == 1 or not has_structured_core:
 		candidate = _migrate_legacy_snapshot(candidate)
 		if candidate.is_empty():
 			return {}
+	elif version == 2:
+		candidate["failure_record_state"] = (
+			FailureRecordState.empty_state()
+		)
+		candidate["_schema_version"] = SCHEMA_VERSION
+	elif not candidate.has("failure_record_state"):
+		return {}
 
 	var story := _normalize_story_progress(
 		candidate.get("story_progress", {})
@@ -75,6 +85,9 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 			"relationship_state",
 			RelationshipState.empty_state()
 		)
+	)
+	var failure_records := FailureRecordState.normalize(
+		candidate.get("failure_record_state", {})
 	)
 	var checkpoint := _normalize_safe_checkpoint(
 		candidate.get("safe_checkpoint", {})
@@ -95,6 +108,7 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		or flags_invalid
 		or learning.is_empty()
 		or relationships.is_empty()
+		or failure_records.is_empty()
 		or checkpoint.is_empty()
 		or display.is_empty()
 	):
@@ -105,6 +119,7 @@ static func normalize_snapshot(snapshot: Dictionary) -> Dictionary:
 		"choice_flags": flags,
 		"learning_progress": learning,
 		"relationship_state": relationships,
+		"failure_record_state": failure_records,
 		"safe_checkpoint": checkpoint,
 		"display_summary": display,
 	}
@@ -183,6 +198,18 @@ static func apply_update(
 		if relationships.is_empty():
 			return {}
 		candidate["relationship_state"] = relationships
+
+	if update.has("failure_record_state"):
+		var failure_records := FailureRecordState.merge(
+			candidate.get(
+				"failure_record_state",
+				FailureRecordState.empty_state()
+			),
+			update.get("failure_record_state")
+		)
+		if failure_records.is_empty():
+			return {}
+		candidate["failure_record_state"] = failure_records
 
 	if update.has("safe_checkpoint"):
 		var checkpoint_value: Variant = update.get(
@@ -391,6 +418,18 @@ static func relationship_state(snapshot: Dictionary) -> Dictionary:
 	)
 
 
+static func failure_record_state(snapshot: Dictionary) -> Dictionary:
+	var normalized := normalize_snapshot(snapshot)
+	return (
+		normalized.get(
+			"failure_record_state",
+			FailureRecordState.empty_state()
+		).duplicate(true)
+		if not normalized.is_empty()
+		else {}
+	)
+
+
 static func safe_checkpoint(snapshot: Dictionary) -> Dictionary:
 	var normalized := normalize_snapshot(snapshot)
 	return (
@@ -487,6 +526,7 @@ static func _migrate_legacy_snapshot(snapshot: Dictionary) -> Dictionary:
 			"units": {},
 		},
 		"relationship_state": RelationshipState.empty_state(),
+		"failure_record_state": FailureRecordState.empty_state(),
 		"safe_checkpoint": {
 			"route": str(route),
 			"chapter_id": str(chapter_id),

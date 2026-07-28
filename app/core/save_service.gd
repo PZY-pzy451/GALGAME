@@ -98,6 +98,10 @@ func relationship_state() -> Dictionary:
 	return ChapterSaveState.relationship_state(data)
 
 
+func failure_record_state() -> Dictionary:
+	return ChapterSaveState.failure_record_state(data)
+
+
 func safe_checkpoint() -> Dictionary:
 	return ChapterSaveState.safe_checkpoint(data)
 

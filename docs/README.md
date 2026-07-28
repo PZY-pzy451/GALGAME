@@ -10,7 +10,7 @@
 - `003-cross-platform-release-package.md`：V6.0 Windows/Android 运行包、签名、验证与校验值。
 - `004-battle-victory-gate.md`：首场战斗胜利门控缺陷、修复约束与验收口径。
 - `005-c01-vertical-slice.md`：C01 数据剧情、三阶段「あ」教学战、姓名框与火堆验收口径。
-- `006-chapter-state-safe-save.md`：N04 schema v2、四类章节状态、安全恢复与迁移验收口径。
+- `006-chapter-state-safe-save.md`：N04 安全存档基础与 N15 schema v3、独立状态、安全恢复及迁移验收口径。
 - `007-character-profiles-relationships.md`：N05 数据驱动角色档案、关系事件与永久关系保护规则。
 - `008-key-items-codex.md`：N06 关键物品、关联章节、不可交易规则与众声录档案。
 - `009-location-chapter-map.md`：N07 地点数据、章节关联、多入口地图与占位场景。
@@ -21,6 +21,7 @@
 - `014-wait-consent-interactions.md`：N12 的十次呼吸、请求许可、有效拒绝、无倒计时等待与输入锁约束。
 - `015-complete-silence-mode.md`：N13 的 C11 无文字/无标准音、振动节奏、角色视觉特征与四轮辨认约束。
 - `016-voiced-chapter-framework.md`：N14 的 C12–C16/E00 场景、浊音数据、跨篇导航与白钟五类删除状态骨架。
+- `017-failure-record-system.md`：N15 的五件永久失败记录、schema v3 持久化、写入重试与 C16 完整读取。
 - `PRODUCT_SPEC.md`：V6.0 产品目标、页面功能与验收要求。
 - `TECH_SPEC.md`：V6.0 分层、场景契约、输入、存档与测试约束。
 - `IMPLEMENTATION_PLAN.md`：C00-C18 的固定实施顺序。

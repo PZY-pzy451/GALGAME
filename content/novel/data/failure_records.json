@@ -1,0 +1,72 @@
+[
+  {
+    "record_id": "REC-FAILURE-PLAN",
+    "display_name": "失败计划",
+    "source_chapter_id": "C04",
+    "source_item_id": "ITM-PLAN",
+    "source_marker": "第一份失败计划",
+    "c16_marker": "失败计划",
+    "preserved_meaning": "计划失败后仍可成为共同记忆和现场修改的起点。",
+    "c16_order": 0,
+    "permanent": true,
+    "sellable": false,
+    "dismantlable": false,
+    "extractable": false
+  },
+  {
+    "record_id": "REC-WRONG-LYRICS",
+    "display_name": "错误歌词",
+    "source_chapter_id": "C10B",
+    "source_item_id": "ITM-LYRICS",
+    "source_marker": "狐音唱错整段反而暴露篡改",
+    "c16_marker": "错误歌词",
+    "preserved_meaning": "唱错的版本保留了历史被改写的可核验证据。",
+    "c16_order": 1,
+    "permanent": true,
+    "sellable": false,
+    "dismantlable": false,
+    "extractable": false
+  },
+  {
+    "record_id": "REC-ZERO-JOKE",
+    "display_name": "零分笑话",
+    "source_chapter_id": "C14",
+    "source_item_id": "",
+    "source_marker": "笑话考试中美弥零分，丸丸令全场笑",
+    "c16_marker": "零分笑话",
+    "preserved_meaning": "零分没有抹掉共同笑声，也不能成为可信度评分。",
+    "c16_order": 2,
+    "permanent": true,
+    "sellable": false,
+    "dismantlable": false,
+    "extractable": false
+  },
+  {
+    "record_id": "REC-REVERSED-MAP",
+    "display_name": "画反地图",
+    "source_chapter_id": "C08",
+    "source_item_id": "ITM-MAP",
+    "source_marker": "新地图保留弯路并建立星光航路",
+    "c16_marker": "画反地图",
+    "preserved_meaning": "地图的不完整和弯路让被遗漏的人重新可见。",
+    "c16_order": 3,
+    "permanent": true,
+    "sellable": false,
+    "dismantlable": false,
+    "extractable": false
+  },
+  {
+    "record_id": "REC-FAILED-PHOTO",
+    "display_name": "失败照片",
+    "source_chapter_id": "C14",
+    "source_item_id": "ITM-PHOTO",
+    "source_marker": "影像城拍不标准合照，秋保留原片",
+    "c16_marker": "失败合照",
+    "preserved_meaning": "不标准的原片保留了另一种关系解释，不能被重拍替代。",
+    "c16_order": 4,
+    "permanent": true,
+    "sellable": false,
+    "dismantlable": false,
+    "extractable": false
+  }
+]

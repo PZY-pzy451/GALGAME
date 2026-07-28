@@ -1,5 +1,26 @@
 # Content Changelog
 
+## N15 — 失败记录系统（2026-07-28）
+
+- 新增五件正史失败记录：C04 失败计划、C10B 错误歌词、C14 零分笑话、C08 画反地图和 C14 失败照片。
+- “失败照片”保留 C14/C16 数据中的“失败合照”来源名称；五件记录均通过来源章节、剧情标记、既有物品和 C16 列表交叉验证。
+- C04、C08、C10B、C14 框架页可永久保存各自记录；C16 只有集齐五件后才能按固定顺序完整读取。
+- 记录保存采用单调追加语义，不得出售、分解、抽取、删除或消耗，也不会改写成正确答案、评分、伤害或关系变化。
+- 存档升级为 schema v3；旧 v1/v2 存档补充空失败记录状态，原剧情、学习、关系和安全检查点保持不变。
+- N15 不提前实现 N16 的空白标签、章节回看、二周目或学习继承。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N15_SUITE_OK: 16 tests`。
+- `N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v3`。
+- `N04_CHAPTER_STATE_SAVE_OK: schema v3, separated state, safe resume, migration`。
+- `N06_KEY_ITEMS_CODEX_OK: 36 non-tradable items with related scenes`。
+- `APP_FULL_FLOW_OK: 136 verified steps`。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- V6.0 回归：`HEADLESS_SUITE_OK: 22 tests`。
+- 内容阻塞：无。
+
 ## N14 — 众声篇章节框架（2026-07-28）
 
 - C12–C16 与 E00 现在各有独立可加载场景，并通过共用 ChapterFramework 页面按 C11 → C12 → C13 → C14 → C15 → C16 → E00 连续导航。

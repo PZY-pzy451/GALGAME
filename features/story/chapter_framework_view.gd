@@ -7,6 +7,9 @@ signal previous_requested
 signal next_requested
 signal wait_interaction_requested
 signal silent_mode_requested
+signal failure_record_save_requested(record_id: StringName)
+signal failure_records_read_requested
+signal failure_record_retry_requested
 
 var current_view_model := ChapterFrameworkViewModel.new()
 var back_button: V6Button
@@ -28,6 +31,12 @@ var silent_mode_label: Label
 var silent_mode_button: V6Button
 var voiced_status_panel: PanelContainer
 var voiced_status_label: Label
+var failure_record_panel: PanelContainer
+var failure_record_status_label: Label
+var failure_record_list: VBoxContainer
+var failure_record_buttons: Dictionary = {}
+var failure_record_read_button: V6Button
+var failure_record_retry_button: V6Button
 var mock_state_label: Label
 var acceptance_label: Label
 var input_lock: Control
@@ -250,6 +259,7 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 			deletion.get("system_state", &""),
 			" / ".join(target_parts),
 		]
+	_apply_failure_record_state(chapter, view_model.input_locked)
 	mock_state_label.text = (
 		"FRAMEWORK MOCK · %s\n"
 		+ "检查点 %s · 剧情 %d%% · 遭遇 %s · 学习 %s · 等待 %s · 静音 %s · 众声 %s"
@@ -301,6 +311,29 @@ func apply_view_model(view_model: ChapterFrameworkViewModel) -> void:
 	)
 	silent_mode_button.disabled = (
 		view_model.input_locked or not silent_configured
+	)
+	for button_value: Variant in failure_record_buttons.values():
+		var failure_button := button_value as V6Button
+		if failure_button != null:
+			var can_save := bool(
+				failure_button.get_meta(&"can_save", false)
+			)
+			failure_button.disabled = (
+				view_model.input_locked or not can_save
+			)
+	failure_record_read_button.disabled = (
+		view_model.input_locked
+		or not bool(
+			chapter.get(
+				"failure_records_c16_can_read",
+				false
+			)
+		)
+	)
+	failure_record_retry_button.disabled = (
+		view_model.input_locked
+		or chapter.get("failure_record_status", &"READY")
+		!= &"ERROR"
 	)
 	input_lock.visible = view_model.input_locked
 
@@ -488,6 +521,66 @@ func _build_view() -> void:
 	voiced_status_panel = _section_panel(voiced_status_label)
 	voiced_status_panel.name = "FrameworkVoicedStatusPanel"
 	content.add_child(voiced_status_panel)
+	var failure_record_content := UIFactory.vbox(
+		DesignTokens.SPACE_XS
+	)
+	failure_record_content.name = "FrameworkFailureRecordContent"
+	failure_record_status_label = _content_label(
+		"FrameworkFailureRecordStatusLabel",
+		DesignTokens.FONT_CAPTION,
+		DesignTokens.TEXT_SECONDARY,
+		64.0
+	)
+	failure_record_content.add_child(
+		failure_record_status_label
+	)
+	failure_record_list = UIFactory.vbox(
+		DesignTokens.SPACE_XS
+	)
+	failure_record_list.name = "FrameworkFailureRecordList"
+	failure_record_content.add_child(failure_record_list)
+	var failure_actions := UIFactory.hbox(
+		DesignTokens.SPACE_S
+	)
+	failure_actions.name = "FrameworkFailureRecordActions"
+	failure_record_read_button = V6Button.new()
+	failure_record_read_button.name = (
+		"FrameworkReadFailureRecordsButton"
+	)
+	failure_record_read_button.text = "由 C16 读取五件失败记录"
+	failure_record_read_button.visual_style = (
+		V6Button.VisualStyle.PRIMARY
+	)
+	failure_record_read_button.custom_minimum_size = Vector2(
+		420.0,
+		64.0
+	)
+	failure_record_read_button.pressed.connect(
+		func() -> void: failure_records_read_requested.emit()
+	)
+	failure_actions.add_child(failure_record_read_button)
+	failure_record_retry_button = V6Button.new()
+	failure_record_retry_button.name = (
+		"FrameworkRetryFailureRecordButton"
+	)
+	failure_record_retry_button.text = "重试保存失败记录"
+	failure_record_retry_button.visual_style = (
+		V6Button.VisualStyle.SECONDARY
+	)
+	failure_record_retry_button.custom_minimum_size = Vector2(
+		320.0,
+		64.0
+	)
+	failure_record_retry_button.pressed.connect(
+		func() -> void: failure_record_retry_requested.emit()
+	)
+	failure_actions.add_child(failure_record_retry_button)
+	failure_record_content.add_child(failure_actions)
+	failure_record_panel = _section_panel(
+		failure_record_content
+	)
+	failure_record_panel.name = "FrameworkFailureRecordPanel"
+	content.add_child(failure_record_panel)
 	mock_state_label = _content_label(
 		"FrameworkMockStateLabel",
 		DesignTokens.FONT_CAPTION,
@@ -534,6 +627,153 @@ func _build_view() -> void:
 	input_lock.visible = false
 	UIFactory.full_rect(input_lock)
 	add_child(input_lock)
+
+
+func _apply_failure_record_state(
+	chapter: Dictionary,
+	input_locked_value: bool
+) -> void:
+	var configured := bool(
+		chapter.get("failure_records_configured", false)
+	)
+	failure_record_panel.visible = configured
+	if not configured:
+		return
+	var entries_value: Variant = chapter.get(
+		"failure_records",
+		[]
+	)
+	var entries: Array[Dictionary] = []
+	if entries_value is Array:
+		for entry_value: Variant in entries_value:
+			if entry_value is Dictionary:
+				entries.append(
+					(entry_value as Dictionary).duplicate(true)
+				)
+	if _failure_record_ids_changed(entries):
+		_rebuild_failure_record_buttons(entries)
+	for entry: Dictionary in entries:
+		var record_id := StringName(
+			entry.get("record_id", &"")
+		)
+		var button := failure_record_buttons.get(
+			record_id
+		) as V6Button
+		if button == null:
+			continue
+		var saved := bool(entry.get("saved", false))
+		var read_at_c16 := bool(
+			entry.get("read_at_c16", false)
+		)
+		var can_save := bool(entry.get("can_save", false))
+		button.text = "%s · %s\n%s\n%s" % [
+			entry.get("display_name", ""),
+			(
+				"C16 已读取"
+				if read_at_c16
+				else "已永久保存"
+				if saved
+				else "等待保存"
+			),
+			entry.get("source_marker", ""),
+			entry.get("preserved_meaning", ""),
+		]
+		button.set_meta(&"can_save", can_save)
+		button.disabled = input_locked_value or not can_save
+	var saved_count := int(
+		chapter.get("failure_record_saved_count", 0)
+	)
+	var total := int(
+		chapter.get(
+			"failure_record_total",
+			FailureRecordState.RECORD_IDS.size()
+		)
+	)
+	failure_record_status_label.text = (
+		"失败记录 · %d / %d · 永久保留\n%s"
+		% [
+			saved_count,
+			total,
+			chapter.get("failure_record_message", ""),
+		]
+	)
+	var c16_mode := bool(
+		chapter.get("failure_records_c16_mode", false)
+	)
+	var read_complete := bool(
+		chapter.get(
+			"failure_records_c16_read_complete",
+			false
+		)
+	)
+	failure_record_read_button.visible = c16_mode
+	failure_record_read_button.text = (
+		"C16 已读取五件失败记录"
+		if read_complete
+		else "由 C16 读取五件失败记录"
+	)
+	failure_record_read_button.disabled = (
+		input_locked_value
+		or not bool(
+			chapter.get(
+				"failure_records_c16_can_read",
+				false
+			)
+		)
+	)
+	var failure_status := StringName(
+		chapter.get("failure_record_status", &"READY")
+	)
+	failure_record_retry_button.visible = (
+		failure_status == &"ERROR"
+	)
+	failure_record_retry_button.disabled = (
+		input_locked_value or failure_status != &"ERROR"
+	)
+
+
+func _rebuild_failure_record_buttons(
+	entries: Array[Dictionary]
+) -> void:
+	for child: Node in failure_record_list.get_children():
+		failure_record_list.remove_child(child)
+		child.queue_free()
+	failure_record_buttons.clear()
+	for entry: Dictionary in entries:
+		var record_id := StringName(
+			entry.get("record_id", &"")
+		)
+		var button := V6Button.new()
+		button.name = "FailureRecordButton_%s" % (
+			str(record_id).replace("-", "_")
+		)
+		button.visual_style = V6Button.VisualStyle.SECONDARY
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.custom_minimum_size = Vector2(0.0, 108.0)
+		button.pressed.connect(
+			_on_failure_record_pressed.bind(record_id)
+		)
+		failure_record_list.add_child(button)
+		failure_record_buttons[record_id] = button
+
+
+func _failure_record_ids_changed(
+	entries: Array[Dictionary]
+) -> bool:
+	if entries.size() != failure_record_buttons.size():
+		return true
+	for entry: Dictionary in entries:
+		if not failure_record_buttons.has(
+			StringName(entry.get("record_id", &""))
+		):
+			return true
+	return false
+
+
+func _on_failure_record_pressed(
+	record_id: StringName
+) -> void:
+	failure_record_save_requested.emit(record_id)
 
 
 func _content_label(

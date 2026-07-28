@@ -1,5 +1,24 @@
 # Codex Changelog
 
+## N15 — V7.0 失败记录系统（2026-07-28）
+
+- 新增静态类型 `FailureRecordData`、`FailureRecordState`、`FailureRecordLoader` 与独立 JSON，严格建模五件永久失败记录。
+- Loader 校验稳定 ID、固定顺序、来源章节、正史标记、可选既有物品、C16 名称及不可交易规则，拒绝重复、乱序、杜撰来源和未知物品。
+- `ChapterSaveState` 升级为 schema v3，新增独立 `failure_record_state`；v1/v2 自动迁移，记录只能单调追加，C16 读取只能为空或完整五条。
+- `ChapterFrameworkController` 校验记录归属并异步调用 `SaveService`；写入期间发布输入锁，失败保留待重试快照，成功后重新读取持久状态。
+- 共用 View 动态生成真实记录按钮、来源文字、保存进度、错误重试和 C16 读取入口；Screen 只负责连接 Signal，Autoload 不持有具体控件。
+- 战斗对象仍统一为 `ActionItemViewModel`，没有新增 CardType、CardRole、EffectResolver、DeckBuilder、抽卡、支付、排名或后端。
+
+### 验证
+
+- Godot 4.7.1 headless 编辑器解析：通过。
+- `V7_N00_N15_SUITE_OK: 16 tests`。
+- `N15_FAILURE_RECORD_SYSTEM_OK: 5 permanent records, C16 read, schema v3`。
+- N04、C05、N06、N08、N14 相关回归全部通过。
+- `APP_FULL_FLOW_OK: 136 verified steps`，包含首战三回合胜利门禁。
+- `C18_VERTICAL_SLICE_OK: 136 verified steps`。
+- `HEADLESS_SUITE_OK: 22 tests`。
+
 ## N14 — V7.0 众声篇章节框架（2026-07-28）
 
 - 新增静态类型 `GlobalDeletionState`、`VoicedChapterFrameworkData`、`VoicedChapterFrameworkLoader` 与六章独立 JSON 配置。
